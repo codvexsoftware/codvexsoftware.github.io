@@ -9,10 +9,11 @@ Bu klasör, masaüstü ve mobil cihazlarda çalışan, bağımlılıksız bir st
 - brand.js: marka adı, alt başlık, logo, renkler, GitHub bağlantısı ve varsayılan dil
 - site.js: Türkçe/İngilizce içerikler, platform seçimi ve mobil menü
 - assets/mark.svg: mevcut CODVEX amblemi
+- assets/wordmark.svg: üst menü ve alt bilgi için hizalanmış vektör logo
 - .nojekyll: GitHub Pages'ın standart statik dosya sunumu için
 
 ## Marka ve alan adı değişikliği
-Marka ayarlarını brand.js'de değiştirin; yeni amblemi assets/mark.svg yerine koyun.
+Marka ayarlarını brand.js'de değiştirin; yeni amblemi assets/mark.svg yerine koyun. Tam vektör logonuzu assets/wordmark.svg yerine koyun veya wordmark ayarını null yaparak dinamik marka yazılarını kullanın.
 JavaScript kapalı tarayıcılar için index.html'deki yedek marka adını, açıklamayı ve bağlantıları da güncelleyin. Ana renklerin başlangıç değerleri styles.css içindedir.
 Site herhangi bir alan adına sabitlenmemiştir. Tüm dosyaları başka bir statik barındırma servisine taşıyabilir veya GitHub Pages üzerinde özel alan adı tanımlayabilirsiniz.
 

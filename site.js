@@ -56,6 +56,18 @@
   qa('[data-brand]').forEach(el => el.textContent=brand.name);
   qa('[data-suffix]').forEach(el => el.textContent=brand.suffix);
   qa('[data-logo]').forEach(el => el.src=brand.logo);
+  qa('[data-wordmark]').forEach(el => {
+    el.hidden = !brand.wordmark;
+    if (brand.wordmark) {
+      el.src=brand.wordmark;
+      el.alt=fullName;
+      el.addEventListener('error',()=>{
+        el.hidden=true;
+        el.parentElement.querySelectorAll('[data-brand-fallback]').forEach(part=>part.hidden=false);
+      },{once:true});
+    }
+  });
+  qa('[data-brand-fallback]').forEach(el => el.hidden=Boolean(brand.wordmark));
   q('link[rel="icon"]').href=brand.logo;
   q('meta[name="theme-color"]').content=brand.primary;
   qa('[data-github]').forEach(el => el.href=brand.github);
