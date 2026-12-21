@@ -116,7 +116,18 @@ footer .need{animation:cu .7s infinite alternate}
 
 /* Dikey telefon: tahtaya yatayda daha fazla yer ayır. */
 @media (max-width:600px) and (orientation:portrait){
-#app{padding-left:4px;padding-right:4px}
+#app{padding:5px 2px 5px;gap:3px}
+#app header .ic{width:38px;height:38px}
+#app .ttl b{font-size:26px}
+#app .volume-row{min-height:22px}
+#app .volume-control{min-height:22px;padding-block:0}
+#app .volume{height:20px}
+#app #hud{gap:5px}
+#app #next{height:46px}
+#app #msg{min-height:16px;font-size:12px;line-height:1.2}
+#app #row{gap:5px}
+#app footer{gap:5px}
+#app footer button{height:53px;border-radius:12px}
 }
 /* Geniş ekran (bilgisayar, tablet, yatay telefon): tepsi ortada büyük, bilgiler solda, düğmeler sağda */
 @media (min-width:820px) and (min-aspect-ratio:1/1){
@@ -523,8 +534,8 @@ let ang=0,shake=0,parts=[],pops=[],off=new Map(),scl=new Map(),flash=[],px=4;
 function size(){
   const b=$('stage').getBoundingClientRect();if(b.width<50)return;dpr=dprN();
   const compact=window.matchMedia('(max-width:600px) and (orientation:portrait)').matches;
-   fr=compact?10:14;
-   const lead=compact?1.65:2.05;
+   fr=compact?6:14;
+   const lead=compact?1.45:2.05;
    cell=Math.max(18,Math.floor(Math.min((b.width-fr*2)/N,(b.height-fr*2)/(N+lead))));top=Math.round(cell*lead);
   W=cell*N+fr*2;H=top+cell*N+fr*2;
   cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';
