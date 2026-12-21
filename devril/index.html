@@ -219,7 +219,7 @@ footer{gap:8px}footer button{height:52px;font-size:16px}
 
 /* Yayın sürümü Actions tarafından güncellenir; oyun kayıtları korunur. */
 if(typeof window!=='undefined'){
-window.DEVRIL_BUILD='ce817516716132431b4cab8ab5069d5a3ae3ab86';
+window.DEVRIL_BUILD='3dd9b848ff5b00bf255fd1535411449aa3105349';
 (function(){
   if(!/^https:\/\/codvexsoftware\.github\.io\/devril\/?/.test(location.href))return;
   let checking=false;
@@ -232,7 +232,7 @@ window.DEVRIL_BUILD='ce817516716132431b4cab8ab5069d5a3ae3ab86';
       if(response.ok){
         const html=await response.text();
         const match=html.match(/window\.DEVRIL_BUILD='([^']+)'/);
-        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='ce817516716132431b4cab8ab5069d5a3ae3ab86'){
+        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='3dd9b848ff5b00bf255fd1535411449aa3105349'){
           const next=new URL(location.href);next.searchParams.set('v',match[1]);next.searchParams.delete('_check');
           location.replace(next.href);
         }
@@ -452,7 +452,7 @@ const load=k=>{try{const v=localStorage.getItem(KEY+k);return v==null?mem[k]??nu
 const save=(k,v)=>{mem[k]=v;try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
 let prog=load('prog');if(!prog||!prog.st)prog={st:Array(100).fill(0),sc:Array(100).fill(0)};if(prog.coin==null)prog.coin=150;
 const PRICE={ham:30,shf:40,more:60};
-const savedVolume=load('volume');let volume=typeof savedVolume==='number'&&savedVolume>0&&savedVolume<=100?Math.round(savedVolume):100;
+const savedVolume=load('volume');let volume=typeof savedVolume==='number'&&savedVolume>=0&&savedVolume<=100?Math.round(savedVolume):100;
 let sound=load('snd')!==false,S=null,V=null,busy=false,hover=true;
 const storedMusic=load('musicVolume');
 let musicVolume=typeof storedMusic==='number'?Math.max(0,Math.min(100,storedMusic)):65;
@@ -1243,9 +1243,9 @@ $('bNew').onclick=()=>{if(busy||!S)return;const again=()=>S.D.endless?(save('end
   S.used?open(`<h2 id="dT">${t('rTitle')}</h2><p>${S.D.endless?t('rEndless'):t('rLevel')}</p>`,[[t('rYes'),again],[t('cancel'),null,1]]):again()};
 const snd=()=>{document.querySelectorAll('.snd').forEach(b=>b.setAttribute('aria-pressed',sound));
   const v=sound?volume:0;if(master)master.gain.value=v/100;
-  document.querySelectorAll('.volume').forEach(i=>{i.value=v;i.setAttribute('aria-valuetext',v+'%')});
+  document.querySelectorAll('.volume:not(.music-volume)').forEach(i=>{i.value=v;i.setAttribute('aria-valuetext',v+'%')});
   document.querySelectorAll('.volume-value').forEach(o=>o.textContent=v+'%')};
-document.querySelectorAll('.volume').forEach(i=>i.addEventListener('input',()=>{const v=Number(i.value);sound=v>0;if(sound)volume=v;save('volume',volume);save('snd',sound);snd()}));
+document.querySelectorAll('.volume:not(.music-volume)').forEach(i=>i.addEventListener('input',()=>{const v=Number(i.value);volume=v;sound=v>0;save('volume',volume);save('snd',sound);snd()}));
 let volumeOpen=false;
  const toggleVolume=()=>{volumeOpen=!volumeOpen;document.querySelectorAll('.volume-control').forEach(el=>el.hidden=!volumeOpen);document.querySelectorAll('.snd').forEach(b=>b.setAttribute('aria-expanded',String(volumeOpen)))};
  document.querySelectorAll('.volume-control').forEach(el=>el.hidden=true);
@@ -1262,7 +1262,7 @@ addEventListener('keydown',e=>{
 /* ---------- Başlat ---------- */
 function boot(d){
   applyLang(pickLang());
-  $('buildVersion').textContent='v1.0.21';
+  $('buildVersion').textContent='v1.0.22';
   snd();new ResizeObserver(size).observe($('stage'));requestAnimationFrame(frame);
   document.fonts&&document.fonts.load('20px Lalezar').then(()=>{size()}).catch(()=>{});
   const s=d&&d.S;
