@@ -292,7 +292,7 @@ footer{gap:8px}footer button{height:52px;font-size:16px}
 
 /* Yayın sürümü Actions tarafından güncellenir; oyun kayıtları korunur. */
 if(typeof window!=='undefined'){
-window.DEVRIL_BUILD='4a8ab8bc76e60a61f2e47310e7aceed4f7049477';
+window.DEVRIL_BUILD='372af207552879504b6a59319e22c5e3c2b2e29e';
 (function(){
   if(!/^https:\/\/codvexsoftware\.github\.io\/devril\/?/.test(location.href))return;
   let checking=false;
@@ -305,7 +305,7 @@ window.DEVRIL_BUILD='4a8ab8bc76e60a61f2e47310e7aceed4f7049477';
       if(response.ok){
         const html=await response.text();
         const match=html.match(/window\.DEVRIL_BUILD='([^']+)'/);
-        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='4a8ab8bc76e60a61f2e47310e7aceed4f7049477'){
+        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='372af207552879504b6a59319e22c5e3c2b2e29e'){
           const next=new URL(location.href);next.searchParams.set('v',match[1]);next.searchParams.delete('_check');
           location.replace(next.href);
         }
@@ -1427,15 +1427,14 @@ let down=false,ham=false,hamCell=null,gesture=null;
 const isPieceTap=e=>{if(!S||S.over||busy||ham)return false;const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;return x>=0&&x<=b.width&&y>=0&&y<top-fr/2};
 const cellAt=e=>{const b=cv.getBoundingClientRect(),c=Math.floor((e.clientX-b.left-fr)/cell),r=Math.floor((e.clientY-b.top-top-fr)/cell);return r>=0&&c>=0&&r<N&&c<N?[r,c]:null};
 const aim=e=>{if(!S)return false;const b=cv.getBoundingClientRect(),w=pw(S.cur);hover=true;S.col=Math.max(0,Math.min(N-w,Math.round((e.clientX-b.left-fr)/cell-w/2)));return e.clientY>b.top-40&&e.clientY<b.bottom+20};
-const gestureDown=e=>{if(e.button||down||!S||busy||S.over)return;const button=e.target.closest('button');down=true;gesture={id:e.pointerId,x:e.clientX,y:e.clientY,verticalZone:0,verticalX:e.clientX,verticalY:e.clientY,lastX:e.clientX,lastY:e.clientY,moved:false,piece:isPieceTap(e),board:!isPieceTap(e),button};try{e.target.setPointerCapture(e.pointerId)}catch(_){}if(ham)hamCell=cellAt(e);else if(gesture.board&&!busy)aim(e)};
-const gestureMove=e=>{
+cv.onpointerdown=e=>{if(e.button||down)return;down=true;gesture={id:e.pointerId,x:e.clientX,y:e.clientY,verticalZone:0,verticalX:e.clientX,verticalY:e.clientY,lastX:e.clientX,lastY:e.clientY,moved:false,piece:isPieceTap(e),board:!!cellAt(e)};try{cv.setPointerCapture(e.pointerId)}catch(_){}if(ham)hamCell=cellAt(e);else if(gesture.board&&!busy)aim(e)};
+cv.onpointermove=e=>{
  if(ham){if(down)hamCell=cellAt(e);return}
  if(!down||!gesture){if(e.pointerType==='mouse'&&!down&&S&&!busy)aim(e);return}
  if(e.pointerId!==gesture.id||!S||busy||S.over)return;
  const g=gesture,dx=e.clientX-g.x,dy=e.clientY-g.y;
  if(Math.hypot(dx,dy)>12)g.moved=true;
  if(!g.moved)return;
- if(g.button)g.board=true;
  const mx=e.clientX-g.lastX,my=e.clientY-g.lastY;
  g.lastX=e.clientX;g.lastY=e.clientY;
  // Each deliberate horizontal movement moves the aiming column and
@@ -1458,45 +1457,17 @@ const gestureMove=e=>{
  rot(vdy>0?1:-1);
  g.verticalZone=vdy>0?1:-1;
 };
-const gestureUp=e=>{
+cv.onpointerup=e=>{
  if(!down||!gesture||e.pointerId!==gesture.id)return;
  const g=gesture;down=false;gesture=null;
  if(ham){const q=cellAt(e);if(q&&!busy)useHam(...q);return}
  if(!S||busy||S.over)return;
  // Starting from the upper waiting piece never drops on release.
- if(g.button&&!g.moved)return;
  if(g.piece){if(!g.moved)rot();return}
  // Board gestures commit the previewed column and rotation on release.
  if(g.board){if(!g.moved)aim(e);play()}
 };
-const gestureCancel=()=>{down=false;gesture=null};
-// Pointer gestures may begin on the board, its surrounding game area, or controls.
-const gestureArea=e=>{
- if(!(e.target instanceof Element)||e.target.closest('input,textarea,select,[contenteditable],dialog,[role="dialog"]'))return false;
- if(e.target.closest('#stage,#tools,#hud'))return true;
- // Also accept blank space immediately around the board, not just its DOM children.
- const b=$('stage').getBoundingClientRect(),margin=Math.max(60,Math.min(110,cell*1.8));
- return e.clientX>=b.left-margin&&e.clientX<=b.right+margin&&e.clientY>=b.top-margin&&e.clientY<=b.bottom+margin;
-};
-let suppressButtonClick=null;
-document.addEventListener('pointerdown',e=>{
- if(!gestureArea(e))return;
- suppressButtonClick=null;
- gestureDown(e);
-},true);
-document.addEventListener('pointermove',e=>{if(down)gestureMove(e)},true);
-document.addEventListener('pointerup',e=>{
- if(!down||!gesture||e.pointerId!==gesture.id)return;
- const g=gesture;
- if(g.button&&g.moved)suppressButtonClick=g.button;
- gestureUp(e);
-},true);
-document.addEventListener('pointercancel',e=>{if(down&&gesture&&e.pointerId===gesture.id)gestureCancel()},true);
-document.addEventListener('click',e=>{
- if(suppressButtonClick&&suppressButtonClick.contains(e.target)){
-   e.preventDefault();e.stopImmediatePropagation();suppressButtonClick=null;
- }
-},true);
+cv.onpointercancel=()=>{down=false;gesture=null};
 cv.oncontextmenu=e=>{e.preventDefault();rot()};
 $('bRot').onclick=rot;$('bHam').onclick=toggleHam;$('bShf').onclick=useShf;$('bL').onclick=()=>tiltIt(-1);$('bR').onclick=()=>tiltIt(1);$('bHelp').onclick=help;$('mHelp').onclick=help;
 $('mLang').onclick=()=>{note(4,0,'sine',.08,.1);open(`<h2 id="dT">${t('chooseLang')}</h2>`,Object.entries(LANGS).map(([k,n])=>[n,()=>{save('lang',k);applyLang(k);showMap()},k!==lang?1:0]))};
@@ -1524,7 +1495,7 @@ addEventListener('keydown',e=>{
 /* ---------- Başlat ---------- */
 function boot(d){
   applyLang(pickLang());
-  $('buildVersion').textContent='v1.0.39';
+  $('buildVersion').textContent='v1.0.40';
   snd();new ResizeObserver(size).observe($('stage'));requestAnimationFrame(frame);
   document.fonts&&document.fonts.load('20px Lalezar').then(()=>{size()}).catch(()=>{});
   const s=d&&d.S;
