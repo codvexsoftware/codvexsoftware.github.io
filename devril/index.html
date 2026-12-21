@@ -114,6 +114,10 @@ footer .need{animation:cu .7s infinite alternate}
 #card .bt button.alt{background:var(--deep)}
 #card .gain{display:flex;justify-content:center;align-items:center;gap:6px;font-weight:800;color:#8a5a00}
 
+/* Dikey telefon: tahtaya yatayda daha fazla yer ayır. */
+@media (max-width:600px) and (orientation:portrait){
+#app{padding-left:4px;padding-right:4px}
+}
 /* Geniş ekran (bilgisayar, tablet, yatay telefon): tepsi ortada büyük, bilgiler solda, düğmeler sağda */
 @media (min-width:820px) and (min-aspect-ratio:1/1){
 #app{max-width:1240px;display:grid;grid-template-columns:clamp(170px,20vw,260px) minmax(0,1fr) clamp(140px,16vw,220px);grid-template-rows:auto auto auto 1fr auto;grid-template-areas:"hd st ft" "vo st ft" "hu st ft" "rw st ft" ". ms .";column-gap:clamp(14px,2.5vw,32px);row-gap:16px;padding:20px clamp(16px,2.5vw,32px)}
@@ -518,7 +522,10 @@ let cell=40,fr=14,top=90,W=300,H=400,dpr=1,spr={};
 let ang=0,shake=0,parts=[],pops=[],off=new Map(),scl=new Map(),flash=[],px=4;
 function size(){
   const b=$('stage').getBoundingClientRect();if(b.width<50)return;dpr=dprN();
-  cell=Math.max(18,Math.floor(Math.min((b.width-28)/N,(b.height-32)/(N+2.05))));top=Math.round(cell*2.05);
+  const compact=window.matchMedia('(max-width:600px) and (orientation:portrait)').matches;
+   fr=compact?10:14;
+   const lead=compact?1.65:2.05;
+   cell=Math.max(18,Math.floor(Math.min((b.width-fr*2)/N,(b.height-fr*2)/(N+lead))));top=Math.round(cell*lead);
   W=cell*N+fr*2;H=top+cell*N+fr*2;
   cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';
   spr={};for(const k of[0,1,2,3,4,'s1','s2',NAZAR,CUP,KANDIL,MUHUR,'ice']){const c=document.createElement('canvas');c.width=c.height=Math.ceil(cell*dpr);const y=c.getContext('2d');y.translate(c.width/2,c.width/2);art(y,k,c.width);spr[k]=c}
