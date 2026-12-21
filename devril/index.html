@@ -265,7 +265,7 @@ footer{gap:8px}footer button{height:52px;font-size:16px}
 
 /* Yayın sürümü Actions tarafından güncellenir; oyun kayıtları korunur. */
 if(typeof window!=='undefined'){
-window.DEVRIL_BUILD='3cec93d23b5b6d1753a9d9a1f1c21ddc8214b7ca';
+window.DEVRIL_BUILD='a89c69eb208efd960b396afdcc13d582eb1aaf3e';
 (function(){
   if(!/^https:\/\/codvexsoftware\.github\.io\/devril\/?/.test(location.href))return;
   let checking=false;
@@ -278,7 +278,7 @@ window.DEVRIL_BUILD='3cec93d23b5b6d1753a9d9a1f1c21ddc8214b7ca';
       if(response.ok){
         const html=await response.text();
         const match=html.match(/window\.DEVRIL_BUILD='([^']+)'/);
-        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='3cec93d23b5b6d1753a9d9a1f1c21ddc8214b7ca'){
+        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='a89c69eb208efd960b396afdcc13d582eb1aaf3e'){
           const next=new URL(location.href);next.searchParams.set('v',match[1]);next.searchParams.delete('_check');
           location.replace(next.href);
         }
@@ -1370,21 +1370,21 @@ function help(){
   <p>${t('h_keys')}</p>`,[[S?t('backToGame'):t('ok')]])}
 
 const GESTURE_GUIDE={
-tr:['Yeni Parmak Kontrolleri','👆 Üstteki bloğa dokun: 90° döndür.','↔️ Tahtada basılı tutup sağa/sola kaydır: düşeceği sütunu önizle.','↕️ Basılı tutup aşağı kaydır: saat yönünde döndür. Yukarı kaydır: dönüşü geri al.','✋ Parmağını kaldırmak bloğu düşürmez.','🎯 Tahtada istediğin sütuna bir kez dokun: bloğu düşür.','Oyuna başla'],
-en:['New Touch Controls','👆 Tap the waiting piece to rotate 90°.','↔️ Hold and swipe left/right to preview the column.','↕️ Swipe down to rotate clockwise; swipe up to reverse.','✋ Releasing your finger never drops the piece.','🎯 Tap a board column once to drop.','Play'],
-de:['Neue Touch-Steuerung','👆 Oberen Stein antippen: 90° drehen.','↔️ Auf dem Brett halten und seitlich wischen: Spalte wählen.','↕️ Nach unten: drehen. Nach oben: zurückdrehen.','✋ Loslassen lässt den Stein nicht fallen.','🎯 Einmal auf eine Spalte tippen: fallen lassen.','Spielen'],
-fr:['Nouvelles commandes tactiles','👆 Touchez la pièce du haut pour la tourner de 90°.','↔️ Maintenez et glissez à gauche/droite pour choisir la colonne.','↕️ Glissez vers le bas pour tourner, vers le haut pour inverser.','✋ Relâcher ne fait pas tomber la pièce.','🎯 Touchez une colonne pour déposer.','Jouer'],
-es:['Nuevos controles táctiles','👆 Toca la pieza superior para girarla 90°.','↔️ Mantén y desliza lateralmente para elegir columna.','↕️ Desliza abajo para girar; arriba para invertir.','✋ Soltar el dedo no deja caer la pieza.','🎯 Toca una columna una vez para soltar.','Jugar'],
-ar:['التحكم الجديد باللمس','👆 المس القطعة العلوية لتدويرها ٩٠ درجة.','↔️ اضغط واسحب يمينًا أو يسارًا لمعاينة العمود.','↕️ اسحب للأسفل للتدوير وللأعلى لعكس الدوران.','✋ رفع إصبعك لا يسقط القطعة.','🎯 المس عمودًا مرة واحدة لإسقاط القطعة.','ابدأ']
+tr:['Yeni Parmak Kontrolleri','👆 Üstteki bloğa dokun: 90° döndür.','↔️ Tahtada basılı tutup sağa/sola kaydır: düşeceği sütunu önizle.','↕️ Basılı tutup aşağı kaydır: saat yönünde döndür. Yukarı kaydır: dönüşü geri al.','✋ Tahtada kaydırıp bırakınca blok düşer; üstteki bloğu sürükleyip bırakınca düşmez.','🎯 Tahtada istediğin sütuna bir kez dokun: bloğu düşür.','Oyuna başla'],
+en:['New Touch Controls','👆 Tap the waiting piece to rotate 90°.','↔️ Hold and swipe left/right to preview the column.','↕️ Swipe down to rotate clockwise; swipe up to reverse.','✋ Releasing a board swipe drops; releasing an upper-piece drag does not.','🎯 Tap a board column once to drop.','Play'],
+de:['Neue Touch-Steuerung','👆 Oberen Stein antippen: 90° drehen.','↔️ Auf dem Brett halten und seitlich wischen: Spalte wählen.','↕️ Nach unten: drehen. Nach oben: zurückdrehen.','✋ Wischen auf dem Brett und Loslassen lässt den Stein fallen; Ziehen von oben nicht.','🎯 Einmal auf eine Spalte tippen: fallen lassen.','Spielen'],
+fr:['Nouvelles commandes tactiles','👆 Touchez la pièce du haut pour la tourner de 90°.','↔️ Maintenez et glissez à gauche/droite pour choisir la colonne.','↕️ Glissez vers le bas pour tourner, vers le haut pour inverser.','✋ Relâcher après glissement sur le plateau dépose; depuis le haut, non.','🎯 Touchez une colonne pour déposer.','Jouer'],
+es:['Nuevos controles táctiles','👆 Toca la pieza superior para girarla 90°.','↔️ Mantén y desliza lateralmente para elegir columna.','↕️ Desliza abajo para girar; arriba para invertir.','✋ Soltar tras deslizar en el tablero deja caer; desde arriba, no.','🎯 Toca una columna una vez para soltar.','Jugar'],
+ar:['التحكم الجديد باللمس','👆 المس القطعة العلوية لتدويرها ٩٠ درجة.','↔️ اضغط واسحب يمينًا أو يسارًا لمعاينة العمود.','↕️ اسحب للأسفل للتدوير وللأعلى لعكس الدوران.','✋ رفع الإصبع بعد السحب على اللوحة يسقط القطعة؛ السحب من الأعلى لا يسقطها.','🎯 المس عمودًا مرة واحدة لإسقاط القطعة.','ابدأ']
 };
-function gestureTutorial(){if(load('gestureGuideV31'))return;const a=GESTURE_GUIDE[lang]||GESTURE_GUIDE.tr;open('<h2>'+a[0]+'</h2>'+a.slice(1,6).map(q=>'<p>'+q+'</p>').join(''),[[a[6],()=>save('gestureGuideV31',true)]])}
+function gestureTutorial(){if(load('gestureGuideV32'))return;const a=GESTURE_GUIDE[lang]||GESTURE_GUIDE.tr;open('<h2>'+a[0]+'</h2>'+a.slice(1,6).map(q=>'<p>'+q+'</p>').join(''),[[a[6],()=>save('gestureGuideV32',true)]])}
 
 /* ---------- Girdi ---------- */
 let down=false,ham=false,hamCell=null,gesture=null;
 const isPieceTap=e=>{if(!S||S.over||busy||ham)return false;const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;return x>=0&&x<=b.width&&y>=0&&y<top-fr/2};
 const cellAt=e=>{const b=cv.getBoundingClientRect(),c=Math.floor((e.clientX-b.left-fr)/cell),r=Math.floor((e.clientY-b.top-top-fr)/cell);return r>=0&&c>=0&&r<N&&c<N?[r,c]:null};
 const aim=e=>{if(!S)return false;const b=cv.getBoundingClientRect(),w=pw(S.cur);hover=true;S.col=Math.max(0,Math.min(N-w,Math.round((e.clientX-b.left-fr)/cell-w/2)));return e.clientY>b.top-40&&e.clientY<b.bottom+20};
-cv.onpointerdown=e=>{if(e.button||down)return;down=true;gesture={id:e.pointerId,x:e.clientX,y:e.clientY,lastY:e.clientY,moved:false,piece:isPieceTap(e)};try{cv.setPointerCapture(e.pointerId)}catch(_){}if(ham)hamCell=cellAt(e)};
+cv.onpointerdown=e=>{if(e.button||down)return;down=true;gesture={id:e.pointerId,x:e.clientX,y:e.clientY,verticalZone:0,moved:false,piece:isPieceTap(e),board:!!cellAt(e)};try{cv.setPointerCapture(e.pointerId)}catch(_){}if(ham)hamCell=cellAt(e);else if(gesture.board&&!busy)aim(e)};
 cv.onpointermove=e=>{
  if(ham){if(down)hamCell=cellAt(e);return}
  if(!down||!gesture){if(e.pointerType==='mouse'&&!down&&S&&!busy)aim(e);return}
@@ -1394,16 +1394,23 @@ cv.onpointermove=e=>{
  if(!g.moved)return;
  if(Math.abs(dx)>Math.abs(dy)*.65||g.piece)aim(e);
  const step=Math.max(24,cell*.65);
- while(e.clientY-g.lastY>=step){rot(1);g.lastY+=step}
- while(e.clientY-g.lastY<=-step){rot(-1);g.lastY-=step}
+ // One rotation per excursion away from the original touch center.
+ // Returning to the neutral zone rearms rotation without rotating.
+ const zone=dy>=step?1:dy<=-step?-1:0;
+ if(zone===0)g.verticalZone=0;
+ else if(g.verticalZone===0){rot(zone);g.verticalZone=zone}
+ // Moving farther in the same direction or directly across without
+ // returning to center never triggers an extra rotation.
 };
 cv.onpointerup=e=>{
  if(!down||!gesture||e.pointerId!==gesture.id)return;
  const g=gesture;down=false;gesture=null;
  if(ham){const q=cellAt(e);if(q&&!busy)useHam(...q);return}
- if(!S||busy||S.over||g.moved)return;
- if(g.piece){rot();return}
- const q=cellAt(e);if(q){aim(e);play()}
+ if(!S||busy||S.over)return;
+ // Starting from the upper waiting piece never drops on release.
+ if(g.piece){if(!g.moved)rot();return}
+ // Board gestures commit the previewed column and rotation on release.
+ if(g.board){if(!g.moved)aim(e);play()}
 };
 cv.onpointercancel=()=>{down=false;gesture=null};
 cv.oncontextmenu=e=>{e.preventDefault();rot()};
@@ -1433,7 +1440,7 @@ addEventListener('keydown',e=>{
 /* ---------- Başlat ---------- */
 function boot(d){
   applyLang(pickLang());
-  $('buildVersion').textContent='v1.0.32';
+  $('buildVersion').textContent='v1.0.33';
   snd();new ResizeObserver(size).observe($('stage'));requestAnimationFrame(frame);
   document.fonts&&document.fonts.load('20px Lalezar').then(()=>{size()}).catch(()=>{});
   const s=d&&d.S;
