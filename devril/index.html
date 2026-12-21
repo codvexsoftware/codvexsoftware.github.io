@@ -842,7 +842,7 @@ function size(){
   const b=$('stage').getBoundingClientRect();if(b.width<50)return;dpr=dprN();
   const compact=window.matchMedia('(max-width:600px) and (orientation:portrait)').matches;
    fr=compact?6:14;
-   const lead=compact?1.45:2.05;
+   const lead=compact?2.15:2.05;
    cell=Math.max(18,Math.floor(Math.min((b.width-fr*2)/N,(b.height-fr*2)/(N+lead))));top=Math.round(cell*lead);
   W=cell*N+fr*2;H=top+cell*N+fr*2;
   cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';
