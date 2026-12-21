@@ -237,7 +237,7 @@ footer{gap:8px}footer button{height:52px;font-size:16px}
 
 /* Yayın sürümü Actions tarafından güncellenir; oyun kayıtları korunur. */
 if(typeof window!=='undefined'){
-window.DEVRIL_BUILD='62d9c481d12ff251dfac1a05b0c52051b2234e56';
+window.DEVRIL_BUILD='729a6913e08ee7d11615fcfbf05c303c2ae40040';
 (function(){
   if(!/^https:\/\/codvexsoftware\.github\.io\/devril\/?/.test(location.href))return;
   let checking=false;
@@ -250,7 +250,7 @@ window.DEVRIL_BUILD='62d9c481d12ff251dfac1a05b0c52051b2234e56';
       if(response.ok){
         const html=await response.text();
         const match=html.match(/window\.DEVRIL_BUILD='([^']+)'/);
-        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='62d9c481d12ff251dfac1a05b0c52051b2234e56'){
+        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='729a6913e08ee7d11615fcfbf05c303c2ae40040'){
           const next=new URL(location.href);next.searchParams.set('v',match[1]);next.searchParams.delete('_check');
           location.replace(next.href);
         }
@@ -1119,7 +1119,7 @@ function hud(){
   const stuck=!S.over&&!busy&&!R.moves(S.g,S.cur).length;
   for(const b of['bL','bR']){const e=$(b);e.classList.toggle('off',!V.tilt);e.classList.toggle('need',!!V.tilt&&stuck);e.setAttribute('aria-disabled',!V.tilt)}}
 const fromS=()=>({g:S.g,M:S.M,sc:S.score,rem:R.rem(S),tilt:S.tilt,charge:S.charge,left:S.D.moves-S.used,st:S.stage,eg:S.eGot});
-let recSaid=false,undoSnapshot=null,undoUsed=false,holdUsed=false,heldPiece=null;
+let recSaid=false,undoSnapshot=null,undoUsed=false,holdUsed=false;
 const cloneGame=()=>JSON.parse(JSON.stringify(S));
 function updateStrategy(){if(!S)return;
   $('bHold').disabled=busy||S.over||holdUsed;
@@ -1128,9 +1128,9 @@ function updateStrategy(){if(!S)return;
   $('bUndo').innerHTML='↶ Geri al <small>'+(undoUsed?'0':'1')+'</small>';
 }
 function holdPiece(){if(!S||busy||S.over||holdUsed)return;
-  const old=S.cur;S.cur=heldPiece||S.next;heldPiece=old;
-  if(S.cur===S.next)S.next=R.newPiece(S);
-  S.col=Math.min(S.col,R.N-R.pw(S.cur));holdUsed=true;drawNext();updateStrategy();msg('Taş değiştirildi',900)}
+  // Gerçek takas: sıradaki taş ele, eldeki taş sıradaki önizlemesine geçer.
+  const current=S.cur;S.cur=S.next;S.next=current;
+  S.col=Math.min(S.col,R.N-R.pw(S.cur));holdUsed=true;drawNext();updateStrategy();msg('Taşlar takas edildi',900)}
 function undoMove(){if(!undoSnapshot||undoUsed||!S||busy||S.over)return;
   S=undoSnapshot;undoSnapshot=null;undoUsed=true;V=fromS();px=S.col;ang=0;parts=[];pops=[];off.clear();scl.clear();hud();drawNext();updateStrategy();msg('Hamle geri alındı',900)}
 $('bHold').onclick=holdPiece;$('bUndo').onclick=undoMove;
@@ -1197,7 +1197,7 @@ function toggleHam(){if(busy||!S||S.over)return;if(!ham&&prog.coin<PRICE.ham){ms
   ham=!ham;hamCell=null;hud();ham?msg(t('mHam')):idle()}
 function start(L){begin(R.newGame(L))}
 function begin(s){
-  barLock=false;clearTimeout(barT);ham=false;hamCell=null;recSaid=false;undoSnapshot=null;undoUsed=false;holdUsed=false;heldPiece=null;S=s;V=fromS();busy=false;px=S.col;ang=0;parts=[];pops=[];off.clear();scl.clear();
+  barLock=false;clearTimeout(barT);ham=false;hamCell=null;recSaid=false;undoSnapshot=null;undoUsed=false;holdUsed=false;S=s;V=fromS();busy=false;px=S.col;ang=0;parts=[];pops=[];off.clear();scl.clear();
   $('map').hidden=true;$('app').hidden=false;setMusicMode('game');goalsUI();size();hud();drawNext();updateStrategy();idle();cv.focus({preventScroll:true})}
 
 /* ---------- Harita ---------- */
@@ -1308,7 +1308,7 @@ addEventListener('keydown',e=>{
 /* ---------- Başlat ---------- */
 function boot(d){
   applyLang(pickLang());
-  $('buildVersion').textContent='v1.0.27';
+  $('buildVersion').textContent='v1.0.28';
   snd();new ResizeObserver(size).observe($('stage'));requestAnimationFrame(frame);
   document.fonts&&document.fonts.load('20px Lalezar').then(()=>{size()}).catch(()=>{});
   const s=d&&d.S;
