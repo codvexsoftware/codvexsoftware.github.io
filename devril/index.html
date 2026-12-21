@@ -31,6 +31,13 @@ h1{font-size:36px;flex:1;padding-top:4px}
 #goals .bar{height:12px;border-radius:9px;background:var(--deep);overflow:hidden}
 #goals .bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:9px;transition:width .3s}
 .tot{display:flex;align-items:center;gap:4px;font:400 24px/1 Lalezar,sans-serif;padding-top:4px}
+#map .map-header{display:flex;align-items:center;gap:8px;min-width:0}
+#map .map-header h1{flex:1;min-width:0;white-space:nowrap;font-size:clamp(28px,8vw,36px)}
+#map .map-stats{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 24px;margin:14px 0 8px;padding:12px 16px;border-radius:16px;background:rgba(9,28,92,.42)}
+#map .map-stats .tot{font-size:clamp(20px,5.5vw,26px);padding:0;white-space:nowrap;gap:6px}
+#map .map-stats .tot svg{flex:none}
+@media(max-width:360px){#map>div{padding-inline:10px}#map .map-stats{gap:8px 14px;padding:10px}}
+
 .ch{background:var(--paper);color:var(--deep);border-radius:22px;padding:16px 14px 28px;margin-top:16px;box-shadow:0 6px 0 #0c1f5c}
 .ch h2{font-size:28px;display:flex;align-items:center;gap:10px;padding-top:2px}
 .ch h2 canvas{width:38px;height:38px;flex:none}
@@ -182,10 +189,11 @@ footer{gap:8px}footer button{height:52px;font-size:16px}
 </svg>
 
 <section id="map"><div>
-<header><h1>Tiltray</h1><span class="tot" id="tot"></span><span class="tot" id="coins"></span>
+<header class="map-header"><h1>Tiltray</h1>
 <button class="ic" id="mHelp" data-ta="help" aria-label="Nasıl oynanır"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 8.5a4 4 0 1 1 5.6 3.7c-1.1.5-1.6 1.2-1.6 2.3M12 19.5v.01"/></svg></button>
 <button class="ic snd" data-ta="sound" aria-label="Ses" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
 <div class="volume-row"><button class="langb" id="mLang" data-ta="language" aria-label="Dil"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3.2 3 15.8 0 19M12 2.5c-3 3.2-3 15.8 0 19"/></svg><span id="mLangC">TR</span></button><label class="volume-control"><span data-t="volume">Ses seviyesi</span><input class="volume" type="range" min="0" max="100" step="1" value="100" data-ta="volume" aria-label="Ses seviyesi"><output class="volume-value">100%</output></label><label class="volume-control music-control"><span data-music-label>Müzik</span><input class="volume music-volume" type="range" min="0" max="100" step="1" value="65" aria-label="Müzik"><output class="music-volume-value">65%</output></label></div>
+<div class="map-stats" aria-label="Oyun ilerlemesi ve puan"><span class="tot" id="tot"></span><span class="tot" id="coins"></span></div>
 <div id="chaps"><div class="ch"><h2>Oyun burada açılmıyor</h2><p style="margin-top:8px">Bu önizleme oyunu çalıştıramaz. Oyunu Claude uygulamasında ya da tarayıcıda (Safari, Chrome) aç.</p></div></div>
 </div>
 <button id="mEnd" class="endb"><b data-t="endless">Sonsuz oyun</b><span id="mRec"></span></button>
@@ -219,7 +227,7 @@ footer{gap:8px}footer button{height:52px;font-size:16px}
 
 /* Yayın sürümü Actions tarafından güncellenir; oyun kayıtları korunur. */
 if(typeof window!=='undefined'){
-window.DEVRIL_BUILD='3dd9b848ff5b00bf255fd1535411449aa3105349';
+window.DEVRIL_BUILD='8986a4d473c62866fcb5ad95c1235013b3e73cff';
 (function(){
   if(!/^https:\/\/codvexsoftware\.github\.io\/devril\/?/.test(location.href))return;
   let checking=false;
@@ -232,7 +240,7 @@ window.DEVRIL_BUILD='3dd9b848ff5b00bf255fd1535411449aa3105349';
       if(response.ok){
         const html=await response.text();
         const match=html.match(/window\.DEVRIL_BUILD='([^']+)'/);
-        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='3dd9b848ff5b00bf255fd1535411449aa3105349'){
+        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='8986a4d473c62866fcb5ad95c1235013b3e73cff'){
           const next=new URL(location.href);next.searchParams.set('v',match[1]);next.searchParams.delete('_check');
           location.replace(next.href);
         }
@@ -1262,7 +1270,7 @@ addEventListener('keydown',e=>{
 /* ---------- Başlat ---------- */
 function boot(d){
   applyLang(pickLang());
-  $('buildVersion').textContent='v1.0.22';
+  $('buildVersion').textContent='v1.0.23';
   snd();new ResizeObserver(size).observe($('stage'));requestAnimationFrame(frame);
   document.fonts&&document.fonts.load('20px Lalezar').then(()=>{size()}).catch(()=>{});
   const s=d&&d.S;
