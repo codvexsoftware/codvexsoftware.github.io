@@ -2,7 +2,7 @@
 <html lang="tr"><head><meta charset="utf-8">
 <title>Devril çini bulmacası</title>
 <meta name="claude:search" content="Devril, 100 bölümlük çini desenli bir blok ve renk eşleştirme bulmacası. Oyuncu taşları 9x9 tepsiye bırakır, aynı desenden dört taşı patlatır, tepsiyi çevirerek zincir kurar ve sınırlı hamlede bölüm hedeflerini tamamlar. Haritada on bölge, yıldızlar, kandil, nazar ve mühür gibi özel taşlar, çekiç ve karıştır güçlendiricileri, fincan, buz, altın kare, kaya, fitil ve rüzgâr engelleri var. Candy Crush ve Tetris tarzı bölümlü bulmaca oyunu.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 
@@ -65,7 +65,7 @@ h1{font-size:36px;flex:1;padding-top:4px}
 .gl canvas{width:30px;height:30px;margin-top:-2px}
 .gl.ok{background:var(--tq)}
 #nx{text-align:center;font-size:12px}
-#next{width:60px;height:52px;display:block;background:var(--paper);border-radius:12px}
+#next{width:74px;height:60px;display:block;background:var(--paper);border-radius:12px}
 #stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 #cv{display:block;touch-action:none;cursor:pointer;outline:0}
 #buildVersion{font:600 10px/1.1 monospace;color:rgba(255,255,255,.65);text-align:center;flex:none;letter-spacing:.02em}
@@ -121,14 +121,14 @@ footer .need{animation:cu .7s infinite alternate}
 
 /* Dikey telefon: tahtaya yatayda daha fazla yer ayır. */
 @media (max-width:600px) and (orientation:portrait){
-#app{padding:5px 2px 5px;gap:3px}
+#app{padding:calc(5px + env(safe-area-inset-top, 0px)) 2px calc(5px + env(safe-area-inset-bottom, 0px));gap:3px}
 #app header .ic{width:38px;height:38px}
 #app .ttl b{font-size:26px}
 #app .volume-row{min-height:22px}
 #app .volume-control{min-height:22px;padding-block:0}
 #app .volume{height:20px}
 #app #hud{gap:5px}
-#app #next{height:46px}
+#app #next{height:60px}
 #app #msg{min-height:16px;font-size:12px;line-height:1.2}
 #app #row{gap:5px}
 #app footer{gap:5px}
@@ -215,7 +215,7 @@ footer{gap:8px}footer button{height:52px;font-size:16px}
 
 /* Yayın sürümü Actions tarafından güncellenir; oyun kayıtları korunur. */
 if(typeof window!=='undefined'){
-window.DEVRIL_BUILD='01000b796282f1299451f7e2ab7c95c439f6a2cc';
+window.DEVRIL_BUILD='54ecdd583582db6c8ae8ea63aad095ab072045f4';
 (function(){
   if(!/^https:\/\/codvexsoftware\.github\.io\/devril\/?/.test(location.href))return;
   let checking=false;
@@ -228,7 +228,7 @@ window.DEVRIL_BUILD='01000b796282f1299451f7e2ab7c95c439f6a2cc';
       if(response.ok){
         const html=await response.text();
         const match=html.match(/window\.DEVRIL_BUILD='([^']+)'/);
-        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='01000b796282f1299451f7e2ab7c95c439f6a2cc'){
+        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='54ecdd583582db6c8ae8ea63aad095ab072045f4'){
           const next=new URL(location.href);next.searchParams.set('v',match[1]);next.searchParams.delete('_check');
           location.replace(next.href);
         }
@@ -887,9 +887,9 @@ const keyOf=t=>t.k===STONE?(t.hp>1?'s2':'s1'):t.k;
 function drawT(t,cx,cy,s=1,a=1,rot=0){if(s<=0)return;x.save();x.globalAlpha=a;x.translate(cx,cy);if(rot)x.rotate(rot);const d=cell*s;
   x.drawImage(spr[keyOf(t)],-d/2,-d/2,d,d);if(t.ice)x.drawImage(spr.ice,-d/2,-d/2,d,d);if(t.f)badge(x,t.f,d);x.restore()}
 function drawNext(){
-  const c=$('next'),y=c.getContext('2d');c.width=60*dpr;c.height=52*dpr;y.scale(dpr,dpr);if(!S)return;
-  const p=S.next,h=Math.max(...p.map(q=>q.y))+1,s=22;
-  for(const q of p){y.save();y.translate(30+(q.x-.5)*s,26+(q.y-(h-1)/2)*s);art(y,q.k,s);y.restore()}}
+  const c=$('next'),y=c.getContext('2d');c.width=74*dpr;c.height=60*dpr;y.scale(dpr,dpr);if(!S)return;
+  const p=S.next,h=Math.max(...p.map(q=>q.y))+1,s=27;
+  for(const q of p){y.save();y.translate(37+(q.x-.5)*s,30+(q.y-(h-1)/2)*s);art(y,q.k,s);y.restore()}}
 function will(){
   const l=land(S.g,S.cur,S.col);if(!l)return{l,hit:new Set()};
   const g=S.g.map(r=>r.slice());for(const q of l)g[q.r][q.c]={k:q.k};
@@ -1208,7 +1208,7 @@ addEventListener('keydown',e=>{
 /* ---------- Başlat ---------- */
 function boot(d){
   applyLang(pickLang());
-  $('buildVersion').textContent='v1.0.18';
+  $('buildVersion').textContent='v1.0.19';
   snd();new ResizeObserver(size).observe($('stage'));requestAnimationFrame(frame);
   document.fonts&&document.fonts.load('20px Lalezar').then(()=>{size()}).catch(()=>{});
   const s=d&&d.S;
