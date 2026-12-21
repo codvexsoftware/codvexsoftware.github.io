@@ -218,7 +218,7 @@ footer{gap:8px}footer button{height:52px;font-size:16px}
 </header>
 <div class="volume-row"><label class="volume-control"><span data-t="volume">Ses seviyesi</span><input class="volume" type="range" min="0" max="100" step="1" value="100" data-ta="volume" aria-label="Ses seviyesi"><output class="volume-value">100%</output></label><label class="volume-control music-control"><span data-music-label>Müzik</span><input class="volume music-volume" type="range" min="0" max="100" step="1" value="65" aria-label="Müzik"><output class="music-volume-value">65%</output></label></div>
 <div id="hud"><div class="mv" id="mvB"><span id="mvL">Hamle</span><b id="left">0</b></div><div id="goals" data-ta="goals" aria-label="Hedefler"></div><div id="nx"><span data-t="next">Sıradaki</span><canvas id="next"></canvas></div></div>
-<div id="strategyBar" aria-label="Strateji araçları"><button id="bHold" type="button" aria-label="Taşı sakla veya değiştir">⇄ Sakla <small>1</small></button><button id="bUndo" type="button" aria-label="Son hamleyi geri al">↶ Geri al <small>1</small></button><button id="bHint" type="button" aria-label="Hamle ipucu göster">💡 İpucu</button></div>
+<div id="strategyBar" aria-label="Strateji araçları"><button id="bHold" type="button" aria-label="Elindeki bloğu sıradaki blokla takas et">⇄ Takas <small>1</small></button><button id="bUndo" type="button" aria-label="Son hamleyi geri al">↶ Geri al <small>1</small></button></div>
 <div id="stage"><canvas id="cv" tabindex="0" role="application" data-ta="board" aria-label="Oyun tepsisi. Sol ve sağ ok taşır, yukarı ok döndürür, boşluk bırakır, Q ve E tepsiyi çevirir."></canvas><div id="msg" aria-live="polite"></div></div>
 <div id="row"><div class="sc"><span><span data-t="score">Puan</span> <b id="score">0</b></span><span id="gold"></span></div>
 <div id="boost"><button id="bHam" class="bo" data-ta="hamAria" data-p="ham" aria-label="Çekiç: dokunduğun taşı kırar, 30 altın"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 2.6l7.8 7.8-2.8 2.8-2.1-2.1-9 9a2.200 2.200 0 0 1-3.100-3.100l9-9-2.600-2.600z"/></svg><small>30</small></button><button id="bShf" class="bo" data-ta="shfAria" data-p="shf" aria-label="Karıştır: desenleri yeniden dağıtır, 40 altın"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3.500c4.500 0 6.500 10 11 10H21M3 17h3.500c1.700 0 3-1.500 4-3.300M14 9.600C15 8 16.200 7 17.500 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><small>40</small></button></div>
@@ -237,7 +237,7 @@ footer{gap:8px}footer button{height:52px;font-size:16px}
 
 /* Yayın sürümü Actions tarafından güncellenir; oyun kayıtları korunur. */
 if(typeof window!=='undefined'){
-window.DEVRIL_BUILD='09cb1ff5091f5256017edae39e64a90bad64f0a4';
+window.DEVRIL_BUILD='d11bd18dd975f6030a8713a092528407af883096';
 (function(){
   if(!/^https:\/\/codvexsoftware\.github\.io\/devril\/?/.test(location.href))return;
   let checking=false;
@@ -250,7 +250,7 @@ window.DEVRIL_BUILD='09cb1ff5091f5256017edae39e64a90bad64f0a4';
       if(response.ok){
         const html=await response.text();
         const match=html.match(/window\.DEVRIL_BUILD='([^']+)'/);
-        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='09cb1ff5091f5256017edae39e64a90bad64f0a4'){
+        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='d11bd18dd975f6030a8713a092528407af883096'){
           const next=new URL(location.href);next.searchParams.set('v',match[1]);next.searchParams.delete('_check');
           location.replace(next.href);
         }
@@ -1124,8 +1124,7 @@ const cloneGame=()=>JSON.parse(JSON.stringify(S));
 function updateStrategy(){if(!S)return;
   $('bHold').disabled=busy||S.over||holdUsed;
   $('bUndo').disabled=busy||S.over||undoUsed||!undoSnapshot;
-  $('bHint').disabled=busy||S.over;
-  $('bHold').innerHTML='⇄ Sakla <small>'+(holdUsed?'0':'1')+'</small>';
+  $('bHold').innerHTML='⇄ Takas <small>'+(holdUsed?'0':'1')+'</small>';
   $('bUndo').innerHTML='↶ Geri al <small>'+(undoUsed?'0':'1')+'</small>';
 }
 function holdPiece(){if(!S||busy||S.over||holdUsed)return;
@@ -1134,23 +1133,7 @@ function holdPiece(){if(!S||busy||S.over||holdUsed)return;
   S.col=Math.min(S.col,R.N-R.pw(S.cur));holdUsed=true;drawNext();updateStrategy();msg('Taş değiştirildi',900)}
 function undoMove(){if(!undoSnapshot||undoUsed||!S||busy||S.over)return;
   S=undoSnapshot;undoSnapshot=null;undoUsed=true;V=fromS();px=S.col;ang=0;parts=[];pops=[];off.clear();scl.clear();hud();drawNext();updateStrategy();msg('Hamle geri alındı',900)}
-function hintMove(){if(!S||busy||S.over)return;
-  let best=null;let p=S.cur;
-  for(let o=0;o<4;o++){
-    for(let c=0;c<=R.N-R.pw(p);c++){
-      const landing=R.land(S.g,p,c);if(!landing)continue;
-      const g=S.g.map(row=>row.map(t=>t?{...t}:null));
-      for(const q of landing)g[q.r][q.c]={k:q.k};
-      const gs=R.groups(g),score=gs.reduce((a,b)=>a+b.length*b.length,0);
-      if(!best||score>best.score)best={o,c,score};
-    }
-    p=R.spin(p);
-  }
-  if(!best){msg('Uygun yer yok; tepsiyi çevirmeyi dene',1800);return}
-  for(let i=0;i<best.o;i++)S.cur=R.spin(S.cur);
-  S.col=best.c;hover=true;msg(best.score?'Önerilen eşleşme gösterildi':'Olası yer gösterildi',1800);
-}
-$('bHold').onclick=holdPiece;$('bUndo').onclick=undoMove;$('bHint').onclick=hintMove;
+$('bHold').onclick=holdPiece;$('bUndo').onclick=undoMove;
 
 /* ---------- Oyun akışı ---------- */
 async function play(){
@@ -1325,7 +1308,7 @@ addEventListener('keydown',e=>{
 /* ---------- Başlat ---------- */
 function boot(d){
   applyLang(pickLang());
-  $('buildVersion').textContent='v1.0.25';
+  $('buildVersion').textContent='v1.0.26';
   snd();new ResizeObserver(size).observe($('stage'));requestAnimationFrame(frame);
   document.fonts&&document.fonts.load('20px Lalezar').then(()=>{size()}).catch(()=>{});
   const s=d&&d.S;
