@@ -159,7 +159,7 @@ footer .need{animation:cu .7s infinite alternate}
  #app .gl{font-size:18px;padding:2px 6px 2px 2px}
  #app .gl canvas{width:24px;height:24px}
  #app #nx{font-size:10px}
- #app #next{width:57px;height:45px}
+ #app #next{width:74px;height:60px}
  #app #stage{gap:1px}
  #app #msg{font-size:11px;min-height:15px;padding:0 2px}
  #app #tools{padding:0}
@@ -298,7 +298,7 @@ footer{gap:8px}footer button{height:52px;font-size:16px}
 
 /* Yayın sürümü Actions tarafından güncellenir; oyun kayıtları korunur. */
 if(typeof window!=='undefined'){
-window.DEVRIL_BUILD='80965e9fa006eb58ca60f0360d4a9e62c2d48ddb';
+window.DEVRIL_BUILD='59020522f9d93873a33cd35cde50be760fadb9bc';
 (function(){
   if(!/^https:\/\/codvexsoftware\.github\.io\/devril\/?/.test(location.href))return;
   let checking=false;
@@ -311,7 +311,7 @@ window.DEVRIL_BUILD='80965e9fa006eb58ca60f0360d4a9e62c2d48ddb';
       if(response.ok){
         const html=await response.text();
         const match=html.match(/window\.DEVRIL_BUILD='([^']+)'/);
-        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='80965e9fa006eb58ca60f0360d4a9e62c2d48ddb'){
+        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='59020522f9d93873a33cd35cde50be760fadb9bc'){
           const next=new URL(location.href);next.searchParams.set('v',match[1]);next.searchParams.delete('_check');
           location.replace(next.href);
         }
@@ -545,23 +545,49 @@ const musicTracks={
  menu:new Audio('devril_challenge_menu_demo.mp3'),
  game:new Audio('devril_challenge_oyun_demo.mp3')
 };
+// Safari on iOS ignores HTMLMediaElement.volume. Route music through Web Audio gains.
+let musicAudioContext=null,musicGains=null;
+function ensureMusicAudio(){
+ if(musicGains)return;
+ try{
+  const C=window.AudioContext||window.webkitAudioContext;
+  if(!C)return;
+  musicAudioContext=new C();
+  musicGains={};
+  for(const [key,track] of Object.entries(musicTracks)){
+   const source=musicAudioContext.createMediaElementSource(track);
+   const gain=musicAudioContext.createGain();gain.gain.value=0;
+   source.connect(gain).connect(musicAudioContext.destination);
+   musicGains[key]=gain;
+  }
+ }catch(e){musicGains=null}
+}
+function setTrackVolume(key,value){
+ const v=Math.max(0,Math.min(1,value));
+ if(musicGains&&musicGains[key])musicGains[key].gain.value=v;
+ else musicTracks[key].volume=v;
+}
+function getTrackVolume(key){
+ return musicGains&&musicGains[key]?musicGains[key].gain.value:musicTracks[key].volume;
+}
 for(const track of Object.values(musicTracks)){track.loop=true;track.preload='auto';track.volume=0}
 let musicMode='menu',musicUnlocked=false,musicFade=0;
 function setMusicMode(mode){
  musicMode=mode;
  if(!musicUnlocked||document.hidden)return;
+ ensureMusicAudio();if(musicAudioContext?.state==='suspended')musicAudioContext.resume().catch(()=>{});
  for(const [key,track] of Object.entries(musicTracks)){
   if(key===mode&&track.paused)track.play().catch(()=>{});
  }
  if(musicFade)cancelAnimationFrame(musicFade);
- const beginAt=performance.now(),from=Object.fromEntries(Object.entries(musicTracks).map(([key,track])=>[key,track.volume]));
+ const beginAt=performance.now(),from=Object.fromEntries(Object.entries(musicTracks).map(([key])=>[key,getTrackVolume(key)]));
  const duration=1300;
  function fade(now){
   const progress=Math.min(1,(now-beginAt)/duration);
   const eased=progress*progress*(3-2*progress);
   for(const [key,track] of Object.entries(musicTracks)){
    const target=key===musicMode?musicVolume/100:0;
-   track.volume=Math.max(0,Math.min(1,from[key]+(target-from[key])*eased));
+   setTrackVolume(key,from[key]+(target-from[key])*eased);
    if(progress===1&&key!==musicMode&&!track.paused)track.pause();
   }
   if(progress<1)musicFade=requestAnimationFrame(fade);else musicFade=0;
@@ -576,7 +602,7 @@ function unlockMusic(){
 // iOS Safari can keep HTMLAudioElement playing after the tab/app is backgrounded.
 function pauseBackgroundMusic(){
  if(musicFade){cancelAnimationFrame(musicFade);musicFade=0}
- for(const track of Object.values(musicTracks)){track.pause();track.volume=0}
+ for(const [key,track] of Object.entries(musicTracks)){track.pause();setTrackVolume(key,0)}
 }
 function resumeForegroundMusic(){
  if(document.hidden||!musicUnlocked)return;
@@ -598,7 +624,8 @@ document.querySelectorAll('.music-volume').forEach(input=>{
   document.querySelectorAll('.music-volume').forEach(i=>i.value=musicVolume);
   document.querySelectorAll('.music-volume-value').forEach(o=>o.textContent=musicVolume+'%');
   if(musicFade){cancelAnimationFrame(musicFade);musicFade=0}
-  for(const [key,track] of Object.entries(musicTracks))track.volume=key===musicMode?musicVolume/100:0;
+  ensureMusicAudio();if(musicAudioContext?.state==='suspended')musicAudioContext.resume().catch(()=>{});
+  for(const [key] of Object.entries(musicTracks))setTrackVolume(key,key===musicMode?musicVolume/100:0);
   if(musicUnlocked&&musicVolume>0&&musicTracks[musicMode].paused)musicTracks[musicMode].play().catch(()=>{});
  });
 });
@@ -1032,7 +1059,7 @@ function size(){
   const availableHeight=Math.max(0,b.height-$('msg').getBoundingClientRect().height-4);
   const compact=window.matchMedia('(max-width:600px) and (orientation:portrait)').matches;
    fr=compact?6:14;
-   const lead=compact?1.45:2.05;
+   const lead=compact?2.15:2.05;
    cell=Math.max(18,Math.floor(Math.min((b.width-fr*2)/N,(availableHeight-fr*2)/(N+lead))));top=Math.round(cell*lead);
   W=cell*N+fr*2;H=top+cell*N+fr*2;
   cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';
@@ -1061,7 +1088,7 @@ function frame(t){
   x.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
   const B=cell*N,cx=W/2,cy=top+fr+B/2,ready=!busy&&!S.over&&!ham,pre=ready&&hover?will():{l:null,hit:new Set()};
   const pulse=calm?.5:.5+.5*Math.sin(t/130),G=V.g,M=V.M;
-  x.save();x.translate(cx,cy);const z=1/(Math.abs(Math.cos(ang))+Math.abs(Math.sin(ang)));x.scale(z,z);x.rotate(ang);
+  x.save();x.translate(cx,cy);x.rotate(ang);
   const h=B/2+fr;
   x.fillStyle='#0c1f5c';x.beginPath();x.roundRect(-h,-h,h*2,h*2,18);x.fill();
   x.fillStyle='#fff';for(let i=0;i<4;i++){x.save();x.rotate(i*Math.PI/2);for(let j=0;j<N*2-1;j++){if(i===0)continue;const q=-B/2+cell/2*(j+1);x.beginPath();x.arc(q,-h+fr/2,j%2?2.6:1.5,0,7);x.fill()}x.restore()}
@@ -1088,7 +1115,7 @@ function frame(t){
   flash=flash.filter(f=>f.t<1);
   x.restore();
   if(ready){px+=(S.col-px)*(calm?1:Math.min(1,dt*22));const ph=Math.max(...S.cur.map(q=>q.y))+1,bob=calm?0:Math.sin(t/350)*2;
-    const previewScale=Math.min(1,(top-fr-10)/(ph*cell)),previewCell=cell*previewScale;
+    const previewScale=1,previewCell=cell;
     const pos=S.cur.map(q=>[fr+(px+q.x+.5)*cell,top-(ph-q.y-.5)*previewCell-3+bob]),cx=pos.reduce((a,p)=>a+p[0],0)/pos.length,cy=pos.reduce((a,p)=>a+p[1],0)/pos.length;
     // Döndürme animasyonu giriş yönüne göre saat yönünde veya tersine çeyrek tur döner
     let a=0,ox=0,oy=0,p=1;
@@ -1502,7 +1529,7 @@ addEventListener('keydown',e=>{
 /* ---------- Başlat ---------- */
 function boot(d){
   applyLang(pickLang());
-  $('buildVersion').textContent='v1.0.41';
+  $('buildVersion').textContent='v1.0.42';
   snd();new ResizeObserver(size).observe($('stage'));requestAnimationFrame(frame);
   document.fonts&&document.fonts.load('20px Lalezar').then(()=>{size()}).catch(()=>{});
   const s=d&&d.S;
