@@ -153,6 +153,13 @@ footer button{height:72px;font-size:18px}
 #row{gap:10px}
 footer{gap:8px}footer button{height:52px;font-size:16px}
 }
+.volume-row{gap:8px}
+.langb{display:flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:14px;background:var(--deep);color:#fff;font:800 13px/1 'Nunito Sans',sans-serif;letter-spacing:.04em;flex:none}
+[dir=rtl] .nodes{direction:ltr}
+/* Arapça: sayfa sağdan sola, ama tepsi ve Sola/Sağa düğmeleri yerinde kalır */
+[dir=rtl] footer,[dir=rtl] #stage{direction:ltr}
+[dir=rtl] footer span{direction:rtl}
+[lang=ar] body{font-family:'Nunito Sans',system-ui,'Segoe UI','Noto Sans Arabic','Geeza Pro',Tahoma,sans-serif}
 </style></head><body>
 
 <svg id="art" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1200 800" aria-hidden="true">
@@ -167,33 +174,33 @@ footer{gap:8px}footer button{height:52px;font-size:16px}
 
 <section id="map"><div>
 <header><h1>Devril</h1><span class="tot" id="tot"></span><span class="tot" id="coins"></span>
-<button class="ic" id="mHelp" aria-label="Nasıl oynanır"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 8.5a4 4 0 1 1 5.6 3.7c-1.1.5-1.6 1.2-1.6 2.3M12 19.5v.01"/></svg></button>
-<button class="ic snd" aria-label="Ses" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
-<div class="volume-row"><label class="volume-control"><span>Ses seviyesi</span><input class="volume" type="range" min="0" max="100" step="1" value="100" aria-label="Ses seviyesi"><output class="volume-value">100%</output></label></div>
+<button class="ic" id="mHelp" data-ta="help" aria-label="Nasıl oynanır"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 8.5a4 4 0 1 1 5.6 3.7c-1.1.5-1.6 1.2-1.6 2.3M12 19.5v.01"/></svg></button>
+<button class="ic snd" data-ta="sound" aria-label="Ses" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<div class="volume-row"><button class="langb" id="mLang" data-ta="language" aria-label="Dil"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3.2 3 15.8 0 19M12 2.5c-3 3.2-3 15.8 0 19"/></svg><span id="mLangC">TR</span></button><label class="volume-control"><span data-t="volume">Ses seviyesi</span><input class="volume" type="range" min="0" max="100" step="1" value="100" data-ta="volume" aria-label="Ses seviyesi"><output class="volume-value">100%</output></label></div>
 <div id="chaps"><div class="ch"><h2>Oyun burada açılmıyor</h2><p style="margin-top:8px">Bu önizleme oyunu çalıştıramaz. Oyunu Claude uygulamasında ya da tarayıcıda (Safari, Chrome) aç.</p></div></div>
 </div>
-<button id="mEnd" class="endb"><b>Sonsuz oyun</b><span id="mRec"></span></button>
+<button id="mEnd" class="endb"><b data-t="endless">Sonsuz oyun</b><span id="mRec"></span></button>
 </div></section>
 
 <div id="app" hidden>
 <header>
-<button class="ic" id="bMap" aria-label="Haritaya dön"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="ic" id="bMap" data-ta="toMap" aria-label="Haritaya dön"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
 <div class="ttl"><b id="lvT">Bölüm 1</b><span id="lvC"></span></div>
-<button class="ic snd" aria-label="Ses" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
-<button class="ic" id="bHelp" aria-label="Nasıl oynanır"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 8.5a4 4 0 1 1 5.6 3.7c-1.1.5-1.6 1.2-1.6 2.3M12 19.5v.01"/></svg></button>
-<button class="ic" id="bNew" aria-label="Bölümü baştan başlat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4M19.5 3v4.5H15"/></svg></button>
+<button class="ic snd" data-ta="sound" aria-label="Ses" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+<button class="ic" id="bHelp" data-ta="help" aria-label="Nasıl oynanır"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 8.5a4 4 0 1 1 5.6 3.7c-1.1.5-1.6 1.2-1.6 2.3M12 19.5v.01"/></svg></button>
+<button class="ic" id="bNew" data-ta="restart" aria-label="Bölümü baştan başlat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4M19.5 3v4.5H15"/></svg></button>
 </header>
-<div class="volume-row"><label class="volume-control"><span>Ses seviyesi</span><input class="volume" type="range" min="0" max="100" step="1" value="100" aria-label="Ses seviyesi"><output class="volume-value">100%</output></label></div>
-<div id="hud"><div class="mv" id="mvB"><span id="mvL">Hamle</span><b id="left">0</b></div><div id="goals" aria-label="Hedefler"></div><div id="nx">Sıradaki<canvas id="next"></canvas></div></div>
-<div id="stage"><canvas id="cv" tabindex="0" role="application" aria-label="Oyun tepsisi. Sol ve sağ ok taşır, yukarı ok döndürür, boşluk bırakır, Q ve E tepsiyi çevirir."></canvas></div>
+<div class="volume-row"><label class="volume-control"><span data-t="volume">Ses seviyesi</span><input class="volume" type="range" min="0" max="100" step="1" value="100" data-ta="volume" aria-label="Ses seviyesi"><output class="volume-value">100%</output></label></div>
+<div id="hud"><div class="mv" id="mvB"><span id="mvL">Hamle</span><b id="left">0</b></div><div id="goals" data-ta="goals" aria-label="Hedefler"></div><div id="nx"><span data-t="next">Sıradaki</span><canvas id="next"></canvas></div></div>
+<div id="stage"><canvas id="cv" tabindex="0" role="application" data-ta="board" aria-label="Oyun tepsisi. Sol ve sağ ok taşır, yukarı ok döndürür, boşluk bırakır, Q ve E tepsiyi çevirir."></canvas></div>
 <div id="msg" aria-live="polite"></div>
-<div id="row"><div class="sc"><span>Puan <b id="score">0</b></span><span id="gold"></span></div>
-<div id="boost"><button id="bHam" class="bo" aria-label="Çekiç: dokunduğun taşı kırar, 30 altın"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 2.6l7.8 7.8-2.8 2.8-2.1-2.1-9 9a2.200 2.200 0 0 1-3.100-3.100l9-9-2.600-2.600z"/></svg><small>30</small></button><button id="bShf" class="bo" aria-label="Karıştır: desenleri yeniden dağıtır, 40 altın"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3.500c4.500 0 6.500 10 11 10H21M3 17h3.500c1.700 0 3-1.500 4-3.300M14 9.600C15 8 16.200 7 17.500 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><small>40</small></button></div>
-<div id="pips"><div class="pl"><span>Çevirme</span><span class="dots" id="pDots" role="img" aria-label="Çevirme hakkı"><i></i><i></i><i></i></span></div><div class="tb" id="tBar" role="progressbar" aria-label="Sonraki çevirme hakkı" aria-valuemin="0" aria-valuemax="100"><i></i></div></div></div>
+<div id="row"><div class="sc"><span><span data-t="score">Puan</span> <b id="score">0</b></span><span id="gold"></span></div>
+<div id="boost"><button id="bHam" class="bo" data-ta="hamAria" data-p="ham" aria-label="Çekiç: dokunduğun taşı kırar, 30 altın"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 2.6l7.8 7.8-2.8 2.8-2.1-2.1-9 9a2.200 2.200 0 0 1-3.100-3.100l9-9-2.600-2.600z"/></svg><small>30</small></button><button id="bShf" class="bo" data-ta="shfAria" data-p="shf" aria-label="Karıştır: desenleri yeniden dağıtır, 40 altın"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3.500c4.500 0 6.500 10 11 10H21M3 17h3.500c1.700 0 3-1.500 4-3.300M14 9.600C15 8 16.200 7 17.500 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><small>40</small></button></div>
+<div id="pips"><div class="pl"><span data-t="tilt">Çevirme</span><span class="dots" id="pDots" role="img" aria-label="Çevirme hakkı"><i></i><i></i><i></i></span></div><div class="tb" id="tBar" role="progressbar" data-ta="tiltNext" aria-label="Sonraki çevirme hakkı" aria-valuemin="0" aria-valuemax="100"><i></i></div></div></div>
 <footer>
-<button id="bL" aria-label="Tepsiyi sola çevir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 18A8.5 8.5 0 0 0 5.5 9M4 3.5V9.5h6"/></svg>Sola</button>
-<button id="bRot" aria-label="Elindeki taşı saat yönünde döndür"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><rect x="7.2" y="10.4" width="4.2" height="4.2" rx="1" fill="currentColor" stroke="none"/><rect x="12.6" y="10.4" width="4.2" height="4.2" rx="1" fill="currentColor" stroke="none" opacity=".5"/></svg>Döndür</button>
-<button id="bR" aria-label="Tepsiyi sağa çevir">Sağa<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18A8.5 8.5 0 0 1 18.5 9M20 3.5V9.5h-6"/></svg></button>
+<button id="bL" data-ta="leftAria" aria-label="Tepsiyi sola çevir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 18A8.5 8.5 0 0 0 5.5 9M4 3.5V9.5h6"/></svg><span data-t="left">Sola</span></button>
+<button id="bRot" data-ta="rotAria" aria-label="Elindeki taşı saat yönünde döndür"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><rect x="7.2" y="10.4" width="4.2" height="4.2" rx="1" fill="currentColor" stroke="none"/><rect x="12.6" y="10.4" width="4.2" height="4.2" rx="1" fill="currentColor" stroke="none" opacity=".5"/></svg><span data-t="rotate">Döndür</span></button>
+<button id="bR" data-ta="rightAria" aria-label="Tepsiyi sağa çevir"><span data-t="right">Sağa</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18A8.5 8.5 0 0 1 18.5 9M20 3.5V9.5h-6"/></svg></button>
 </footer>
 </div>
 
@@ -410,7 +417,315 @@ const PRICE={ham:30,shf:40,more:60};
 const savedVolume=load('volume');let volume=typeof savedVolume==='number'&&savedVolume>0&&savedVolume<=100?Math.round(savedVolume):100;
 let sound=load('snd')!==false,S=null,V=null,busy=false,hover=true;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const fmt=n=>n.toLocaleString('tr-TR');
+const fmt=n=>n.toLocaleString(LOCALE[lang]||'tr-TR');
+/* ---------- Diller: tr, en, de, fr, es, ar ---------- */
+// Her metin burada. {x} yer tutucudur. Sayıya göre değişen metinler {one,two,few,many,other} biçiminde (Intl.PluralRules).
+const LANGS={tr:'Türkçe',en:'English',de:'Deutsch',fr:'Français',es:'Español',ar:'العربية'};
+const LOCALE={tr:'tr-TR',en:'en-US',de:'de-DE',fr:'fr-FR',es:'es-ES',ar:'ar-u-nu-latn'};
+const I18N={
+tr:{
+ title:"Devril çini bulmacası",help:"Nasıl oynanır",sound:"Ses",volume:"Ses seviyesi",language:"Dil",chooseLang:"Dil seç",
+ endless:"Sonsuz oyun",toMap:"Haritaya dön",restart:"Bölümü baştan başlat",moves:"Hamle",stage:"Seviye",goals:"Hedefler",next:"Sıradaki",
+ board:"Oyun tepsisi. Sol ve sağ ok taşır, yukarı ok döndürür, boşluk bırakır, Q ve E tepsiyi çevirir.",score:"Puan",
+ hamAria:"Çekiç: dokunduğun taşı kırar, {p} altın",shfAria:"Karıştır: desenleri yeniden dağıtır, {p} altın",
+ tilt:"Çevirme",tiltAria:"Çevirme hakkı",tiltCount:"Çevirme hakkı: {a}/{b}",tiltNext:"Sonraki çevirme hakkı",
+ left:"Sola",right:"Sağa",rotate:"Döndür",leftAria:"Tepsiyi sola çevir",rightAria:"Tepsiyi sağa çevir",rotAria:"Elindeki taşı saat yönünde döndür",
+ chn:["Lale bahçesi","Fincan çarşısı","Buz sarayı","Altın avlu","Taş ocağı","Fitil kulesi","Rüzgâr tepesi","Gece pazarı","Saray mutfağı","Sultan sofrası"],
+ chs:["Temel kurallar ve kaya","Fincanları dibe indir","Buzları kır","Altın kareleri temizle","Sert kaya ve kaya yağmuru","Fitiller yanmadan","Rüzgâr tepsiyi çeviriyor","Her şey bir arada","Daha az hamle, daha çok engel","Son on bölüm"],
+ colors:["mavi yıldız","kırmızı lale","sarı çiçek","turkuaz yaprak","mor çintemani"],
+ gColor:"{n} {c} patlat",gCup:"{n} fincanı tepsinin dibine indir",gStone:"{n} kaya kır",gIce:"Bütün buzları kır",gMark:"Bütün altın kareleri temizle",
+ remItem:"{n} {x}",rIce:"buz",rMark:"altın kare",rCup:"fincan",rStone:"kaya",
+ in_stone:["Kaya","Eşleşmez, yerini tutar. Yanında patlama olunca kırılır."],
+ in_cup:["Fincan","Tepsinin en alt sırasına inince toplanır. Tepsiyi çevirince “alt” da değişir!"],
+ in_ice:["Buzlu taş","Yerinden oynamaz, düşmez. İçinde ya da yanında patlama olunca buzu kırılır."],
+ in_mark:["Altın kare","Üstünde ya da hemen yanında patlama olunca temizlenir. Koyu olanlar iki kez ister."],
+ in_hard:["Sert kaya","İki darbede kırılır. Ayrıca artık arada bir gökten kaya yağıyor."],
+ in_fuse:["Fitilli taş","Sayacı her hamlede azalır. Sıfıra inmeden onu bir eşleşmeye kat, yoksa bölüm biter."],
+ in_wind:["Rüzgâr","Birkaç hamlede bir tepsiyi kendiliğinden çevirir. Alttaki sayacı izle."],
+ ex_2:["Özel taşlar","5 taşlık eşleşme kandil, 6 taşlık nazar, 7 ve fazlası mühür doğurur. Yanlarında patlama olunca etkinleşirler."],
+ ex_3:["Tepsiyi çevir","Taşlar bir kenarda yığılı. Sola ya da Sağa çevir, yığın dibe yatsın. Yukarıdaki hedeflere böyle ulaşırsın. Çevirmek hamle saymaz."],
+ ex_4:["Güçlendiriciler","Bölüm kazandıkça altın biriktir. Çekiç bir taşı kırar, karıştır desenleri yeniden dağıtır, hamle bitince 5 hamle daha alabilirsin."],
+ sKandil:"Kandil!",sNazar:"Nazar!",sMuhur:"Mühür!",sWind:"Rüzgâr!",sFuse:"Fitil yandı!",sRecord:"Yeni rekor!",sDone:"Tamam!",sChain:"{n} zincir!",sStage:"Seviye {n}",sTilt:"+1 çevirme hakkı",
+ mStuck:"Taşa yer kalmadı. Tepsiyi çevir!",mFuse:"Fitil {n} hamle sonra yanacak!",mWindR:"Rüzgâr {n} hamle sonra sağa çevirecek",mWindL:"Rüzgâr {n} hamle sonra sola çevirecek",
+ mRain1:"Bu hamleden sonra kaya yağacak",mRain:"{n} hamle sonra kaya yağacak",
+ mL3:"Kenardaki yığını dibe yatırmak için tepsiyi Sola ya da Sağa çevir.",mL1a:"Taşı sürükle ve bırak. Aynı desenden dördü birleşince patlar.",mL1b:"Sıkışınca tepsiyi çevir, taşlar yeni zemine düşer.",
+ mNoFit:"Buraya sığmıyor",mNoTilt:"Çevirme hakkın yok. Taş patlattıkça dolar.",mCelebrate:"Kutlama! Artan hamleler patlıyor",
+ mCupHam:"Fincan kırılmaz, onu dibe indir.",mTapTile:"Bir taşa dokun.",mNeedShf:"Karıştırmak için {p} altın gerekir.",mNeedHam:"Çekiç için {p} altın gerekir.",
+ mHam:"Kırmak istediğin taşa dokun. Vazgeçmek için çekice yeniden bas.",
+ level:"Bölüm {n}",endlessShort:"Sonsuz",beatRecord:"Rekorunu kır",nextStage:"Sonraki seviye {a}/{b}",recordX:"Rekor {x}",
+ newRecord:"Yeni rekor!",full:"Tepsi doldu",eSummary:"Seviye {s}, {m} hamle",longestChain:", en uzun zincir {c}",yourRecord:"Rekorun {x}.",gain:"+{n} altın",playAgain:"Tekrar oyna",
+ lastDone:"Sultan sofrası tamam!",levelDone:"Bölüm {n} tamam",allDone:"Bütün bölümleri bitirdin.",finishedIn:"{m} hamlede bitirdin",threeStar:"Üç yıldız için daha az hamlede bitir.",nextLevel:"Sonraki bölüm",
+ outMoves:"Hamle bitti",outFuse:"Fitil yandı",outOther:"Olmadı",goalsLeft:"Kalan hedefler:",plus5:"+5 hamle · {p} altın",retry:"Tekrar dene",need5:"+5 hamle için {p} altın gerekir; sende {c} var.",
+ locked:", kilitli",nStars:", {n} yıldız",cont:"Devam et",
+ eP1:"Hamle sınırı yok. Taş patlattıkça seviye atlarsın; her seviyede beşinci desen, kaya yağmuru ve üçlü taşlar gibi zorluklar gelir. Seviye atlayınca tepsideki kayalar kırılır ve bir çevirme hakkı kazanırsın. Tepsi dolunca oyun biter.",
+ eP2:"Rekorlar eşit olsun diye güçlendiriciler bu modda kapalı. Oyun bitince puanına göre altın kazanırsın.",
+ yourRecordS:"Rekorun",atStage:", seviye {s}",noRecord:"Henüz rekorun yok",contPts:"Devam et · {x} puan",newGame:"Yeni oyun",close:"Kapat",play:"Oyna",
+ hardLevel:" · zor bölüm",newX:"Yeni: {x}.",withinMoves:"hamle içinde",fuseWarn:"Fitilli taşlara dikkat.",windWarn:"Rüzgâr tepsiyi kendiliğinden çevirir.",start:"Başla",
+ h_drop:"<b>Bırak.</b> Taşı sütunun üstüne sürükleyip bırak. Süre yok, ama hamle sayın sınırlı.",
+ h_match:"<b>Birleştir.</b> Yan yana 4 aynı desen patlar. Daha büyük eşleşmeler özel taş doğurur; özel taş yanında patlama olunca etkinleşir:",
+ h_kandil:"<b>Kandil (5 taş).</b> Çevresindeki 3x3 alanı temizler.",h_nazar:"<b>Nazar (6 taş).</b> Satırını ve sütununu temizler.",h_muhur:"<b>Mühür (7 ve fazlası).</b> Yanında patlayan desenin tepsideki bütün taşlarını siler.",
+ h_boost:"<b>Güçlendiriciler.</b> Çekiç ({ham} altın) dokunduğun taşı kırar. Karıştır ({shf} altın) desenleri yeniden dağıtır. Hamle bitince {more} altına 5 hamle daha alabilirsin. Altın, bölüm kazandıkça gelir. Hiçbiri hamle saymaz.",
+ h_tilt:"<b>Çevir.</b> Tepsiyi sağa ya da sola yatır; taşlar yeni zemine düşer. Çevirmek hamle saymaz, ama hakkın sınırlı. Taş patlattıkça dolar.",
+ h_star:"<b>Yıldız.</b> Hedefleri az hamlede bitirirsen daha çok yıldız alırsın. Bölüm bitince artan her hamle bir özel taşa dönüşüp patlar.",
+ h_endless:"<b>Sonsuz oyun.</b> Haritanın altındaki düğmeden açılır. Hamle sınırı yok; seviye atladıkça zorlaşır, tepsi dolunca biter. Rekorun saklanır, yarım kalan oyununa sonra devam edebilirsin.",
+ h_keys:"Klavye: ok tuşları, boşluk ile bırak, Q ve E ile çevir.",backToGame:"Oyuna dön",ok:"Tamam",
+ rTitle:"Baştan başla?",rEndless:"Bu oyun silinir; puanın rekora sayılmaz.",rLevel:"Bu bölümdeki ilerlemen silinir.",rYes:"Baştan başla",cancel:"Vazgeç"},
+en:{
+ title:"Devril tile puzzle",help:"How to play",sound:"Sound",volume:"Volume",language:"Language",chooseLang:"Choose language",
+ endless:"Endless mode",toMap:"Back to map",restart:"Restart level",moves:"Moves",stage:"Stage",goals:"Goals",next:"Next",
+ board:"Game tray. Left and right arrows move, up arrow rotates, space drops, Q and E tilt the tray.",score:"Score",
+ hamAria:"Hammer: breaks the tile you tap, {p} gold",shfAria:"Shuffle: rearranges the patterns, {p} gold",
+ tilt:"Tilts",tiltAria:"Tilts",tiltCount:"Tilts: {a}/{b}",tiltNext:"Next tilt",
+ left:"Left",right:"Right",rotate:"Rotate",leftAria:"Tilt the tray left",rightAria:"Tilt the tray right",rotAria:"Rotate your piece clockwise",
+ chn:["Tulip Garden","Coffee Bazaar","Ice Palace","Golden Courtyard","Stone Quarry","Fuse Tower","Windy Hill","Night Market","Palace Kitchen","Sultan's Feast"],
+ chs:["Basic rules and stones","Bring the cups down","Break the ice","Clear the gold squares","Hard stones and stone rain","Before the fuses burn out","The wind tilts the tray","Everything together","Fewer moves, more obstacles","The final ten levels"],
+ colors:["blue stars","red tulips","yellow flowers","teal leaves","purple cintamanis"],
+ gColor:"Pop {n} {c}",gCup:{one:"Bring the cup to the bottom of the tray",other:"Bring {n} cups to the bottom of the tray"},gStone:"Break {n} stones",gIce:"Break all the ice",gMark:"Clear all the gold squares",
+ remItem:"{x}: {n}",rIce:"Ice",rMark:"Gold squares",rCup:"Cups",rStone:"Stones",
+ in_stone:["Stone","It doesn't match and stays put. It breaks when something pops next to it."],
+ in_cup:["Cup","It's collected when it reaches the bottom row. Tilt the tray and the “bottom” changes too!"],
+ in_ice:["Frozen tile","It never moves or falls. A pop inside or next to it breaks the ice."],
+ in_mark:["Gold square","It clears when something pops on or right next to it. Dark ones need two."],
+ in_hard:["Hard stone","It takes two hits to break. From now on, stones also rain down from time to time."],
+ in_fuse:["Fuse tile","Its counter drops every move. Match it before it hits zero, or the level is over."],
+ in_wind:["Wind","Every few moves it tilts the tray on its own. Watch the counter below."],
+ ex_2:["Special tiles","A match of 5 creates a lantern, 6 an evil eye, 7 or more a seal. They go off when something pops next to them."],
+ ex_3:["Tilt the tray","The tiles are piled up on one side. Tilt Left or Right so the pile falls flat. That's how you reach the goals up high. Tilting doesn't use a move."],
+ ex_4:["Boosters","Win levels to collect gold. The hammer breaks one tile, shuffle rearranges the patterns, and when you run out of moves you can buy 5 more."],
+ sKandil:"Lantern!",sNazar:"Evil eye!",sMuhur:"Seal!",sWind:"Wind!",sFuse:"Fuse burned out!",sRecord:"New record!",sDone:"Done!",sChain:"{n}x chain!",sStage:"Stage {n}",sTilt:"+1 tilt",
+ mStuck:"No room for this piece. Tilt the tray!",mFuse:{one:"A fuse burns out after 1 move!",other:"A fuse burns out in {n} moves!"},
+ mWindR:{one:"The wind tilts right after 1 move",other:"The wind tilts right in {n} moves"},mWindL:{one:"The wind tilts left after 1 move",other:"The wind tilts left in {n} moves"},
+ mRain1:"Stones fall after this move",mRain:"Stones fall in {n} moves",
+ mL3:"Tilt the tray Left or Right to lay the side pile down flat.",mL1a:"Drag and drop the piece. Four of the same pattern together pop.",mL1b:"When you're stuck, tilt the tray and the tiles fall onto a new floor.",
+ mNoFit:"It doesn't fit here",mNoTilt:"No tilts left. Popping tiles refills them.",mCelebrate:"Celebration! Leftover moves are popping",
+ mCupHam:"Cups can't be broken. Bring it to the bottom.",mTapTile:"Tap a tile.",mNeedShf:"Shuffle costs {p} gold.",mNeedHam:"The hammer costs {p} gold.",
+ mHam:"Tap the tile you want to break. Tap the hammer again to cancel.",
+ level:"Level {n}",endlessShort:"Endless",beatRecord:"Beat your record",nextStage:"Next stage {a}/{b}",recordX:"Record {x}",
+ newRecord:"New record!",full:"The tray is full",eSummary:{one:"Stage {s}, 1 move",other:"Stage {s}, {m} moves"},longestChain:", longest chain {c}",yourRecord:"Your record is {x}.",gain:"+{n} gold",playAgain:"Play again",
+ lastDone:"The Sultan's Feast is complete!",levelDone:"Level {n} complete",allDone:"You finished every level.",finishedIn:{one:"Finished in 1 move",other:"Finished in {m} moves"},threeStar:"Finish in fewer moves for three stars.",nextLevel:"Next level",
+ outMoves:"Out of moves",outFuse:"The fuse burned out",outOther:"Not this time",goalsLeft:"Goals left:",plus5:"+5 moves · {p} gold",retry:"Try again",need5:"+5 moves costs {p} gold; you have {c}.",
+ locked:", locked",nStars:{one:", 1 star",other:", {n} stars"},cont:"Continue",
+ eP1:"No move limit. Pop tiles to advance a stage; each stage brings new challenges like a fifth pattern, stone rain and three-tile pieces. When you advance, the stones on the tray break and you earn a tilt. The game ends when the tray fills up.",
+ eP2:"To keep records fair, boosters are off in this mode. When the game ends you earn gold based on your score.",
+ yourRecordS:"Your record",atStage:", stage {s}",noRecord:"No record yet",contPts:"Continue · {x} points",newGame:"New game",close:"Close",play:"Play",
+ hardLevel:" · hard level",newX:"New: {x}.",withinMoves:"moves to do it",fuseWarn:"Watch out for the fuse tiles.",windWarn:"The wind tilts the tray on its own.",start:"Start",
+ h_drop:"<b>Drop.</b> Drag the piece over a column and let go. There's no timer, but your moves are limited.",
+ h_match:"<b>Match.</b> Four of the same pattern side by side pop. Bigger matches create special tiles, which go off when something pops next to them:",
+ h_kandil:"<b>Lantern (5 tiles).</b> Clears the 3x3 area around it.",h_nazar:"<b>Evil eye (6 tiles).</b> Clears its row and column.",h_muhur:"<b>Seal (7 or more).</b> Removes every tile on the tray with the pattern that popped next to it.",
+ h_boost:"<b>Boosters.</b> The hammer ({ham} gold) breaks the tile you tap. Shuffle ({shf} gold) rearranges the patterns. When you run out of moves, you can buy 5 more for {more} gold. You earn gold by winning levels. None of them use a move.",
+ h_tilt:"<b>Tilt.</b> Tip the tray left or right and the tiles fall onto a new floor. Tilting doesn't use a move, but your tilts are limited. Popping tiles refills them.",
+ h_star:"<b>Stars.</b> Finish the goals in fewer moves to earn more stars. When a level ends, every leftover move turns into a special tile and pops.",
+ h_endless:"<b>Endless mode.</b> Open it from the button at the bottom of the map. There's no move limit; it gets harder as you advance and ends when the tray fills up. Your record is saved, and you can pick up an unfinished game later.",
+ h_keys:"Keyboard: arrow keys, Space to drop, Q and E to tilt.",backToGame:"Back to game",ok:"OK",
+ rTitle:"Start over?",rEndless:"This game will be deleted and won't count toward your record.",rLevel:"Your progress in this level will be lost.",rYes:"Start over",cancel:"Cancel"},
+de:{
+ title:"Devril Fliesenpuzzle",help:"Spielanleitung",sound:"Ton",volume:"Lautstärke",language:"Sprache",chooseLang:"Sprache wählen",
+ endless:"Endlosmodus",toMap:"Zur Karte",restart:"Level neu starten",moves:"Züge",stage:"Stufe",goals:"Ziele",next:"Nächster",
+ board:"Spielbrett. Pfeil links und rechts bewegen, Pfeil hoch dreht, Leertaste lässt fallen, Q und E kippen das Brett.",score:"Punkte",
+ hamAria:"Hammer: zerschlägt den angetippten Stein, {p} Gold",shfAria:"Mischen: verteilt die Muster neu, {p} Gold",
+ tilt:"Kippen",tiltAria:"Kipp-Chancen",tiltCount:"Kipp-Chancen: {a}/{b}",tiltNext:"Nächste Kipp-Chance",
+ left:"Links",right:"Rechts",rotate:"Drehen",leftAria:"Brett nach links kippen",rightAria:"Brett nach rechts kippen",rotAria:"Deinen Stein im Uhrzeigersinn drehen",
+ chn:["Tulpengarten","Kaffeebasar","Eispalast","Goldener Hof","Steinbruch","Lunten-Turm","Windiger Hügel","Nachtmarkt","Palastküche","Festmahl des Sultans"],
+ chs:["Grundregeln und Steine","Bring die Tassen nach unten","Brich das Eis","Räume die Goldfelder","Harte Steine und Steinregen","Bevor die Lunten abbrennen","Der Wind kippt das Brett","Alles zusammen","Weniger Züge, mehr Hindernisse","Die letzten zehn Level"],
+ colors:["blaue Sterne","rote Tulpen","gelbe Blumen","türkise Blätter","lila Cintamanis"],
+ gColor:"Lass {n} {c} platzen",gCup:{one:"Bring die Tasse ganz nach unten",other:"Bring {n} Tassen ganz nach unten"},gStone:"Zerschlage {n} Steine",gIce:"Brich das ganze Eis",gMark:"Räume alle Goldfelder",
+ remItem:"{x}: {n}",rIce:"Eis",rMark:"Goldfelder",rCup:"Tassen",rStone:"Steine",
+ in_stone:["Stein","Er passt zu nichts und bleibt liegen. Er zerbricht, wenn daneben etwas platzt."],
+ in_cup:["Tasse","Sie wird eingesammelt, sobald sie die unterste Reihe erreicht. Kippst du das Brett, ändert sich auch „unten“!"],
+ in_ice:["Eisstein","Er bewegt sich nicht und fällt nicht. Platzt etwas in oder neben ihm, bricht das Eis."],
+ in_mark:["Goldfeld","Es verschwindet, wenn etwas darauf oder direkt daneben platzt. Dunkle brauchen zwei Mal."],
+ in_hard:["Harter Stein","Er bricht erst beim zweiten Treffer. Außerdem regnet es ab jetzt ab und zu Steine."],
+ in_fuse:["Luntenstein","Sein Zähler sinkt mit jedem Zug. Bring ihn in eine Kombination, bevor er null erreicht, sonst ist das Level vorbei."],
+ in_wind:["Wind","Alle paar Züge kippt er das Brett von selbst. Behalte den Zähler unten im Blick."],
+ ex_2:["Spezialsteine","Eine Fünferkombination erzeugt eine Laterne, eine Sechser ein Nazar-Auge, sieben oder mehr ein Siegel. Sie lösen aus, wenn daneben etwas platzt."],
+ ex_3:["Kipp das Brett","Die Steine sind an einer Seite gestapelt. Kipp nach Links oder Rechts, damit der Stapel umfällt. So erreichst du die Ziele weit oben. Kippen kostet keinen Zug."],
+ ex_4:["Booster","Gewinne Level, um Gold zu sammeln. Der Hammer zerschlägt einen Stein, Mischen verteilt die Muster neu, und wenn dir die Züge ausgehen, kannst du 5 weitere kaufen."],
+ sKandil:"Laterne!",sNazar:"Nazar!",sMuhur:"Siegel!",sWind:"Wind!",sFuse:"Lunte abgebrannt!",sRecord:"Neuer Rekord!",sDone:"Geschafft!",sChain:"{n}er-Kette!",sStage:"Stufe {n}",sTilt:"+1 Kipp-Chance",
+ mStuck:"Kein Platz für diesen Stein. Kipp das Brett!",mFuse:{one:"Eine Lunte brennt nach 1 Zug ab!",other:"Eine Lunte brennt in {n} Zügen ab!"},
+ mWindR:{one:"Der Wind kippt nach 1 Zug nach rechts",other:"Der Wind kippt in {n} Zügen nach rechts"},mWindL:{one:"Der Wind kippt nach 1 Zug nach links",other:"Der Wind kippt in {n} Zügen nach links"},
+ mRain1:"Nach diesem Zug regnet es Steine",mRain:"In {n} Zügen regnet es Steine",
+ mL3:"Kipp das Brett nach Links oder Rechts, damit der Stapel am Rand umfällt.",mL1a:"Zieh den Stein und lass ihn los. Vier gleiche Muster nebeneinander platzen.",mL1b:"Wenn du feststeckst, kipp das Brett: Die Steine fallen auf einen neuen Boden.",
+ mNoFit:"Passt hier nicht",mNoTilt:"Keine Kipp-Chance mehr. Platzende Steine füllen sie wieder auf.",mCelebrate:"Feier! Übrige Züge platzen",
+ mCupHam:"Tassen lassen sich nicht zerschlagen. Bring sie nach unten.",mTapTile:"Tippe einen Stein an.",mNeedShf:"Mischen kostet {p} Gold.",mNeedHam:"Der Hammer kostet {p} Gold.",
+ mHam:"Tippe den Stein an, den du zerschlagen willst. Tippe erneut auf den Hammer, um abzubrechen.",
+ level:"Level {n}",endlessShort:"Endlos",beatRecord:"Brich deinen Rekord",nextStage:"Nächste Stufe {a}/{b}",recordX:"Rekord {x}",
+ newRecord:"Neuer Rekord!",full:"Das Brett ist voll",eSummary:{one:"Stufe {s}, 1 Zug",other:"Stufe {s}, {m} Züge"},longestChain:", längste Kette {c}",yourRecord:"Dein Rekord: {x}.",gain:"+{n} Gold",playAgain:"Nochmal spielen",
+ lastDone:"Das Festmahl des Sultans ist fertig!",levelDone:"Level {n} geschafft",allDone:"Du hast alle Level geschafft.",finishedIn:{one:"In 1 Zug geschafft",other:"In {m} Zügen geschafft"},threeStar:"Schaffe es in weniger Zügen für drei Sterne.",nextLevel:"Nächstes Level",
+ outMoves:"Keine Züge mehr",outFuse:"Die Lunte ist abgebrannt",outOther:"Diesmal nicht",goalsLeft:"Offene Ziele:",plus5:"+5 Züge · {p} Gold",retry:"Nochmal versuchen",need5:"+5 Züge kosten {p} Gold; du hast {c}.",
+ locked:", gesperrt",nStars:{one:", 1 Stern",other:", {n} Sterne"},cont:"Weiterspielen",
+ eP1:"Kein Zuglimit. Lass Steine platzen, um eine Stufe aufzusteigen; jede Stufe bringt neue Herausforderungen wie ein fünftes Muster, Steinregen und Dreierteile. Beim Aufstieg zerbrechen die Steine auf dem Brett und du bekommst eine Kipp-Chance. Das Spiel endet, wenn das Brett voll ist.",
+ eP2:"Damit Rekorde fair bleiben, sind Booster in diesem Modus aus. Am Ende bekommst du Gold je nach Punktzahl.",
+ yourRecordS:"Dein Rekord",atStage:", Stufe {s}",noRecord:"Noch kein Rekord",contPts:"Weiterspielen · {x} Punkte",newGame:"Neues Spiel",close:"Schließen",play:"Spielen",
+ hardLevel:" · schweres Level",newX:"Neu: {x}.",withinMoves:"Züge stehen dir zur Verfügung",fuseWarn:"Achtung, Luntensteine.",windWarn:"Der Wind kippt das Brett von selbst.",start:"Los",
+ h_drop:"<b>Fallen lassen.</b> Zieh den Stein über eine Spalte und lass los. Es gibt keine Zeitbegrenzung, aber deine Züge sind begrenzt.",
+ h_match:"<b>Kombinieren.</b> Vier gleiche Muster nebeneinander platzen. Größere Kombinationen erzeugen Spezialsteine, die auslösen, wenn daneben etwas platzt:",
+ h_kandil:"<b>Laterne (5 Steine).</b> Räumt das 3x3-Feld um sich herum.",h_nazar:"<b>Nazar-Auge (6 Steine).</b> Räumt seine Zeile und Spalte.",h_muhur:"<b>Siegel (7 oder mehr).</b> Entfernt alle Steine mit dem Muster, das daneben geplatzt ist.",
+ h_boost:"<b>Booster.</b> Der Hammer ({ham} Gold) zerschlägt den angetippten Stein. Mischen ({shf} Gold) verteilt die Muster neu. Wenn dir die Züge ausgehen, kannst du für {more} Gold 5 weitere kaufen. Gold bekommst du für gewonnene Level. Keiner davon kostet einen Zug.",
+ h_tilt:"<b>Kippen.</b> Kipp das Brett nach rechts oder links, dann fallen die Steine auf einen neuen Boden. Kippen kostet keinen Zug, aber deine Kipp-Chancen sind begrenzt. Platzende Steine füllen sie wieder auf.",
+ h_star:"<b>Sterne.</b> Je weniger Züge du für die Ziele brauchst, desto mehr Sterne bekommst du. Am Levelende wird jeder übrige Zug zu einem Spezialstein und platzt.",
+ h_endless:"<b>Endlosmodus.</b> Startet über die Schaltfläche unten auf der Karte. Kein Zuglimit; es wird mit jeder Stufe schwerer und endet, wenn das Brett voll ist. Dein Rekord wird gespeichert, und ein unterbrochenes Spiel kannst du später fortsetzen.",
+ h_keys:"Tastatur: Pfeiltasten, Leertaste zum Fallenlassen, Q und E zum Kippen.",backToGame:"Zurück zum Spiel",ok:"OK",
+ rTitle:"Neu anfangen?",rEndless:"Dieses Spiel wird gelöscht und zählt nicht für deinen Rekord.",rLevel:"Dein Fortschritt in diesem Level geht verloren.",rYes:"Neu anfangen",cancel:"Abbrechen"},
+fr:{
+ title:"Devril, puzzle de carreaux",help:"Comment jouer",sound:"Son",volume:"Volume",language:"Langue",chooseLang:"Choisir la langue",
+ endless:"Mode infini",toMap:"Retour à la carte",restart:"Recommencer le niveau",moves:"Coups",stage:"Palier",goals:"Objectifs",next:"Suivant",
+ board:"Plateau de jeu. Flèches gauche et droite pour déplacer, flèche haut pour tourner, Espace pour lâcher, Q et E pour incliner le plateau.",score:"Score",
+ hamAria:"Marteau : casse le carreau touché, {p} or",shfAria:"Mélange : redistribue les motifs, {p} or",
+ tilt:"Bascules",tiltAria:"Bascules",tiltCount:"Bascules : {a}/{b}",tiltNext:"Prochaine bascule",
+ left:"Gauche",right:"Droite",rotate:"Tourner",leftAria:"Incliner le plateau à gauche",rightAria:"Incliner le plateau à droite",rotAria:"Tourner ta pièce dans le sens horaire",
+ chn:["Jardin des tulipes","Bazar du café","Palais de glace","Cour dorée","Carrière de pierre","Tour des mèches","Colline venteuse","Marché de nuit","Cuisines du palais","Festin du sultan"],
+ chs:["Règles de base et pierres","Descends les tasses","Brise la glace","Nettoie les cases dorées","Pierres dures et pluie de pierres","Avant que les mèches brûlent","Le vent incline le plateau","Tout à la fois","Moins de coups, plus d'obstacles","Les dix derniers niveaux"],
+ colors:["étoiles bleues","tulipes rouges","fleurs jaunes","feuilles turquoise","cintamanis violets"],
+ gColor:"Fais éclater {n} {c}",gCup:{one:"Descends la tasse tout en bas du plateau",other:"Descends {n} tasses tout en bas du plateau"},gStone:"Casse {n} pierres",gIce:"Brise toute la glace",gMark:"Nettoie toutes les cases dorées",
+ remItem:"{x} : {n}",rIce:"Glace",rMark:"Cases dorées",rCup:"Tasses",rStone:"Pierres",
+ in_stone:["Pierre","Elle ne s'associe à rien et reste en place. Elle se brise quand quelque chose éclate à côté."],
+ in_cup:["Tasse","Elle est récupérée quand elle atteint la rangée du bas. Incline le plateau et le « bas » change aussi !"],
+ in_ice:["Carreau gelé","Il ne bouge pas et ne tombe pas. Un éclatement dedans ou à côté brise la glace."],
+ in_mark:["Case dorée","Elle disparaît quand quelque chose éclate dessus ou juste à côté. Les foncées en demandent deux."],
+ in_hard:["Pierre dure","Il faut deux coups pour la briser. Et désormais, il pleut parfois des pierres."],
+ in_fuse:["Carreau à mèche","Son compteur baisse à chaque coup. Fais-le entrer dans une combinaison avant zéro, sinon le niveau est perdu."],
+ in_wind:["Vent","Tous les quelques coups, il incline le plateau tout seul. Surveille le compteur en bas."],
+ ex_2:["Carreaux spéciaux","Une combinaison de 5 crée une lanterne, de 6 un œil nazar, de 7 ou plus un sceau. Ils se déclenchent quand quelque chose éclate à côté."],
+ ex_3:["Incline le plateau","Les carreaux sont empilés d'un côté. Incline à Gauche ou à Droite pour coucher la pile. C'est ainsi qu'on atteint les objectifs en hauteur. Incliner ne coûte pas de coup."],
+ ex_4:["Bonus","Gagne des niveaux pour amasser de l'or. Le marteau casse un carreau, le mélange redistribue les motifs, et quand tu n'as plus de coups, tu peux en acheter 5 de plus."],
+ sKandil:"Lanterne !",sNazar:"Nazar !",sMuhur:"Sceau !",sWind:"Vent !",sFuse:"La mèche a brûlé !",sRecord:"Nouveau record !",sDone:"Réussi !",sChain:"Chaîne x{n} !",sStage:"Palier {n}",sTilt:"+1 bascule",
+ mStuck:"Plus de place pour cette pièce. Incline le plateau !",mFuse:{one:"Une mèche brûle après 1 coup !",other:"Une mèche brûle dans {n} coups !"},
+ mWindR:{one:"Le vent incline à droite après 1 coup",other:"Le vent incline à droite dans {n} coups"},mWindL:{one:"Le vent incline à gauche après 1 coup",other:"Le vent incline à gauche dans {n} coups"},
+ mRain1:"Des pierres tombent après ce coup",mRain:"Des pierres tombent dans {n} coups",
+ mL3:"Incline le plateau à Gauche ou à Droite pour coucher la pile du bord.",mL1a:"Glisse et lâche la pièce. Quatre motifs identiques côte à côte éclatent.",mL1b:"Si tu es coincé, incline le plateau : les carreaux tombent sur un nouveau sol.",
+ mNoFit:"Ça ne rentre pas ici",mNoTilt:"Plus de bascule. Faire éclater des carreaux les recharge.",mCelebrate:"Fête ! Les coups restants éclatent",
+ mCupHam:"Les tasses ne se cassent pas. Descends-la tout en bas.",mTapTile:"Touche un carreau.",mNeedShf:"Le mélange coûte {p} or.",mNeedHam:"Le marteau coûte {p} or.",
+ mHam:"Touche le carreau à casser. Touche à nouveau le marteau pour annuler.",
+ level:"Niveau {n}",endlessShort:"Infini",beatRecord:"Bats ton record",nextStage:"Palier suivant {a}/{b}",recordX:"Record {x}",
+ newRecord:"Nouveau record !",full:"Le plateau est plein",eSummary:{one:"Palier {s}, 1 coup",other:"Palier {s}, {m} coups"},longestChain:", plus longue chaîne {c}",yourRecord:"Ton record : {x}.",gain:"+{n} or",playAgain:"Rejouer",
+ lastDone:"Le festin du sultan est prêt !",levelDone:"Niveau {n} réussi",allDone:"Tu as terminé tous les niveaux.",finishedIn:{one:"Réussi en 1 coup",other:"Réussi en {m} coups"},threeStar:"Termine en moins de coups pour trois étoiles.",nextLevel:"Niveau suivant",
+ outMoves:"Plus de coups",outFuse:"La mèche a brûlé",outOther:"Pas cette fois",goalsLeft:"Objectifs restants :",plus5:"+5 coups · {p} or",retry:"Réessayer",need5:"+5 coups coûtent {p} or ; tu en as {c}.",
+ locked:", verrouillé",nStars:{one:", 1 étoile",other:", {n} étoiles"},cont:"Continuer",
+ eP1:"Pas de limite de coups. Fais éclater des carreaux pour passer au palier suivant ; chaque palier apporte de nouveaux défis comme un cinquième motif, la pluie de pierres et des pièces de trois carreaux. À chaque palier, les pierres du plateau se brisent et tu gagnes une bascule. La partie se termine quand le plateau est plein.",
+ eP2:"Pour des records équitables, les bonus sont désactivés dans ce mode. À la fin, tu gagnes de l'or selon ton score.",
+ yourRecordS:"Ton record",atStage:", palier {s}",noRecord:"Pas encore de record",contPts:"Continuer · {x} points",newGame:"Nouvelle partie",close:"Fermer",play:"Jouer",
+ hardLevel:" · niveau difficile",newX:"Nouveau : {x}.",withinMoves:"coups pour y arriver",fuseWarn:"Attention aux carreaux à mèche.",windWarn:"Le vent incline le plateau tout seul.",start:"Jouer",
+ h_drop:"<b>Lâcher.</b> Glisse la pièce au-dessus d'une colonne et lâche-la. Pas de chrono, mais tes coups sont comptés.",
+ h_match:"<b>Associer.</b> Quatre motifs identiques côte à côte éclatent. Les plus grandes combinaisons créent des carreaux spéciaux, qui se déclenchent quand quelque chose éclate à côté :",
+ h_kandil:"<b>Lanterne (5 carreaux).</b> Nettoie la zone de 3x3 autour d'elle.",h_nazar:"<b>Œil nazar (6 carreaux).</b> Nettoie sa ligne et sa colonne.",h_muhur:"<b>Sceau (7 ou plus).</b> Retire du plateau tous les carreaux du motif qui a éclaté à côté.",
+ h_boost:"<b>Bonus.</b> Le marteau ({ham} or) casse le carreau touché. Le mélange ({shf} or) redistribue les motifs. Quand tu n'as plus de coups, tu peux en acheter 5 de plus pour {more} or. L'or se gagne en remportant des niveaux. Aucun ne coûte de coup.",
+ h_tilt:"<b>Incliner.</b> Incline le plateau à droite ou à gauche : les carreaux tombent sur un nouveau sol. Incliner ne coûte pas de coup, mais tes bascules sont limitées. Faire éclater des carreaux les recharge.",
+ h_star:"<b>Étoiles.</b> Moins tu utilises de coups, plus tu gagnes d'étoiles. À la fin d'un niveau, chaque coup restant devient un carreau spécial et éclate.",
+ h_endless:"<b>Mode infini.</b> Il s'ouvre avec le bouton en bas de la carte. Pas de limite de coups ; c'est de plus en plus dur à chaque palier, et la partie se termine quand le plateau est plein. Ton record est enregistré et tu peux reprendre une partie inachevée plus tard.",
+ h_keys:"Clavier : flèches, Espace pour lâcher, Q et E pour incliner.",backToGame:"Retour au jeu",ok:"OK",
+ rTitle:"Recommencer ?",rEndless:"Cette partie sera supprimée et ne comptera pas pour ton record.",rLevel:"Ta progression dans ce niveau sera perdue.",rYes:"Recommencer",cancel:"Annuler"},
+es:{
+ title:"Devril, puzle de azulejos",help:"Cómo jugar",sound:"Sonido",volume:"Volumen",language:"Idioma",chooseLang:"Elegir idioma",
+ endless:"Modo infinito",toMap:"Volver al mapa",restart:"Reiniciar nivel",moves:"Movimientos",stage:"Fase",goals:"Objetivos",next:"Siguiente",
+ board:"Bandeja de juego. Flechas izquierda y derecha para mover, flecha arriba para girar, espacio para soltar, Q y E para inclinar la bandeja.",score:"Puntos",
+ hamAria:"Martillo: rompe la pieza que tocas, {p} de oro",shfAria:"Mezclar: reparte de nuevo los diseños, {p} de oro",
+ tilt:"Giros",tiltAria:"Giros",tiltCount:"Giros: {a}/{b}",tiltNext:"Próximo giro",
+ left:"Izquierda",right:"Derecha",rotate:"Girar",leftAria:"Inclinar la bandeja a la izquierda",rightAria:"Inclinar la bandeja a la derecha",rotAria:"Girar tu pieza en el sentido de las agujas del reloj",
+ chn:["Jardín de tulipanes","Bazar del café","Palacio de hielo","Patio dorado","Cantera","Torre de mechas","Colina ventosa","Mercado nocturno","Cocina del palacio","Banquete del sultán"],
+ chs:["Reglas básicas y piedras","Baja las tazas","Rompe el hielo","Limpia las casillas doradas","Piedras duras y lluvia de piedras","Antes de que se quemen las mechas","El viento inclina la bandeja","Todo a la vez","Menos movimientos, más obstáculos","Los diez últimos niveles"],
+ colors:["estrellas azules","tulipanes rojos","flores amarillas","hojas turquesa","cintamanis morados"],
+ gColor:"Haz estallar {n} {c}",gCup:{one:"Lleva la taza al fondo de la bandeja",other:"Lleva {n} tazas al fondo de la bandeja"},gStone:"Rompe {n} piedras",gIce:"Rompe todo el hielo",gMark:"Limpia todas las casillas doradas",
+ remItem:"{x}: {n}",rIce:"Hielo",rMark:"Casillas doradas",rCup:"Tazas",rStone:"Piedras",
+ in_stone:["Piedra","No combina con nada y no se mueve. Se rompe cuando algo estalla a su lado."],
+ in_cup:["Taza","Se recoge al llegar a la fila de abajo. Si inclinas la bandeja, ¡también cambia dónde está «abajo»!"],
+ in_ice:["Pieza congelada","No se mueve ni cae. Un estallido dentro o a su lado rompe el hielo."],
+ in_mark:["Casilla dorada","Desaparece cuando algo estalla encima o justo al lado. Las oscuras necesitan dos."],
+ in_hard:["Piedra dura","Hacen falta dos golpes para romperla. Además, a partir de ahora de vez en cuando llueven piedras."],
+ in_fuse:["Pieza con mecha","Su contador baja con cada movimiento. Inclúyela en una combinación antes de que llegue a cero o perderás el nivel."],
+ in_wind:["Viento","Cada pocos movimientos inclina la bandeja por sí solo. Vigila el contador de abajo."],
+ ex_2:["Piezas especiales","Una combinación de 5 crea un farol, de 6 un ojo turco y de 7 o más un sello. Se activan cuando algo estalla a su lado."],
+ ex_3:["Inclina la bandeja","Las piezas están amontonadas en un lado. Inclina a la Izquierda o a la Derecha para que el montón se tumbe. Así llegarás a los objetivos de arriba. Inclinar no gasta movimientos."],
+ ex_4:["Potenciadores","Gana niveles para juntar oro. El martillo rompe una pieza, mezclar reparte de nuevo los diseños y, cuando te quedes sin movimientos, puedes comprar 5 más."],
+ sKandil:"¡Farol!",sNazar:"¡Ojo turco!",sMuhur:"¡Sello!",sWind:"¡Viento!",sFuse:"¡Se quemó la mecha!",sRecord:"¡Nuevo récord!",sDone:"¡Hecho!",sChain:"¡Cadena x{n}!",sStage:"Fase {n}",sTilt:"+1 giro",
+ mStuck:"No hay sitio para esta pieza. ¡Inclina la bandeja!",mFuse:{one:"¡Una mecha se quema tras 1 movimiento!",other:"¡Una mecha se quema en {n} movimientos!"},
+ mWindR:{one:"El viento inclinará a la derecha tras 1 movimiento",other:"El viento inclinará a la derecha en {n} movimientos"},mWindL:{one:"El viento inclinará a la izquierda tras 1 movimiento",other:"El viento inclinará a la izquierda en {n} movimientos"},
+ mRain1:"Lloverán piedras tras este movimiento",mRain:"Lloverán piedras en {n} movimientos",
+ mL3:"Inclina la bandeja a la Izquierda o a la Derecha para tumbar el montón del borde.",mL1a:"Arrastra y suelta la pieza. Cuatro diseños iguales juntos estallan.",mL1b:"Si te atascas, inclina la bandeja: las piezas caen sobre un suelo nuevo.",
+ mNoFit:"No cabe aquí",mNoTilt:"No te quedan giros. Hacer estallar piezas los recarga.",mCelebrate:"¡Celebración! Los movimientos que sobran estallan",
+ mCupHam:"Las tazas no se rompen. Llévala al fondo.",mTapTile:"Toca una pieza.",mNeedShf:"Mezclar cuesta {p} de oro.",mNeedHam:"El martillo cuesta {p} de oro.",
+ mHam:"Toca la pieza que quieres romper. Vuelve a tocar el martillo para cancelar.",
+ level:"Nivel {n}",endlessShort:"Infinito",beatRecord:"Supera tu récord",nextStage:"Siguiente fase {a}/{b}",recordX:"Récord {x}",
+ newRecord:"¡Nuevo récord!",full:"La bandeja está llena",eSummary:{one:"Fase {s}, 1 movimiento",other:"Fase {s}, {m} movimientos"},longestChain:", cadena más larga {c}",yourRecord:"Tu récord: {x}.",gain:"+{n} de oro",playAgain:"Jugar otra vez",
+ lastDone:"¡El banquete del sultán está listo!",levelDone:"Nivel {n} superado",allDone:"Has terminado todos los niveles.",finishedIn:{one:"Superado en 1 movimiento",other:"Superado en {m} movimientos"},threeStar:"Termina en menos movimientos para conseguir tres estrellas.",nextLevel:"Siguiente nivel",
+ outMoves:"Sin movimientos",outFuse:"Se quemó la mecha",outOther:"Esta vez no",goalsLeft:"Objetivos pendientes:",plus5:"+5 movimientos · {p} de oro",retry:"Reintentar",need5:"+5 movimientos cuestan {p} de oro; tienes {c}.",
+ locked:", bloqueado",nStars:{one:", 1 estrella",other:", {n} estrellas"},cont:"Continuar",
+ eP1:"Sin límite de movimientos. Haz estallar piezas para subir de fase; cada fase trae nuevos retos como un quinto diseño, la lluvia de piedras y piezas de tres. Al subir de fase, las piedras de la bandeja se rompen y ganas un giro. La partida termina cuando la bandeja se llena.",
+ eP2:"Para que los récords sean justos, los potenciadores están desactivados en este modo. Al terminar ganas oro según tu puntuación.",
+ yourRecordS:"Tu récord",atStage:", fase {s}",noRecord:"Aún no tienes récord",contPts:"Continuar · {x} puntos",newGame:"Partida nueva",close:"Cerrar",play:"Jugar",
+ hardLevel:" · nivel difícil",newX:"Nuevo: {x}.",withinMoves:"movimientos para lograrlo",fuseWarn:"Cuidado con las piezas con mecha.",windWarn:"El viento inclina la bandeja por sí solo.",start:"Empezar",
+ h_drop:"<b>Suelta.</b> Arrastra la pieza sobre una columna y suéltala. No hay tiempo límite, pero tus movimientos sí lo tienen.",
+ h_match:"<b>Combina.</b> Cuatro diseños iguales juntos estallan. Las combinaciones más grandes crean piezas especiales, que se activan cuando algo estalla a su lado:",
+ h_kandil:"<b>Farol (5 piezas).</b> Limpia el área de 3x3 a su alrededor.",h_nazar:"<b>Ojo turco (6 piezas).</b> Limpia su fila y su columna.",h_muhur:"<b>Sello (7 o más).</b> Quita de la bandeja todas las piezas del diseño que estalló a su lado.",
+ h_boost:"<b>Potenciadores.</b> El martillo ({ham} de oro) rompe la pieza que tocas. Mezclar ({shf} de oro) reparte de nuevo los diseños. Si te quedas sin movimientos, puedes comprar 5 más por {more} de oro. El oro se gana superando niveles. Ninguno gasta movimientos.",
+ h_tilt:"<b>Inclina.</b> Inclina la bandeja a la derecha o a la izquierda y las piezas caerán sobre un suelo nuevo. Inclinar no gasta movimientos, pero tus giros son limitados. Hacer estallar piezas los recarga.",
+ h_star:"<b>Estrellas.</b> Cuantos menos movimientos uses, más estrellas ganarás. Al final del nivel, cada movimiento que sobre se convierte en una pieza especial y estalla.",
+ h_endless:"<b>Modo infinito.</b> Se abre con el botón de la parte inferior del mapa. No hay límite de movimientos; se vuelve más difícil con cada fase y termina cuando la bandeja se llena. Tu récord se guarda y puedes retomar una partida sin terminar más tarde.",
+ h_keys:"Teclado: flechas, espacio para soltar, Q y E para inclinar.",backToGame:"Volver al juego",ok:"Aceptar",
+ rTitle:"¿Empezar de nuevo?",rEndless:"Esta partida se borrará y no contará para tu récord.",rLevel:"Perderás tu progreso en este nivel.",rYes:"Empezar de nuevo",cancel:"Cancelar"},
+ar:{
+ title:"ديفريل، لغز البلاط",help:"طريقة اللعب",sound:"الصوت",volume:"مستوى الصوت",language:"اللغة",chooseLang:"اختر اللغة",
+ endless:"اللعب اللانهائي",toMap:"العودة إلى الخريطة",restart:"إعادة المرحلة من البداية",moves:"الحركات",stage:"الدرجة",goals:"الأهداف",next:"التالية",
+ board:"صينية اللعب. السهمان الأيسر والأيمن للتحريك، والسهم العلوي للتدوير، والمسافة للإسقاط، وQ وE لإمالة الصينية.",score:"النقاط",
+ hamAria:"المطرقة: تكسر القطعة التي تلمسها، {p} ذهبة",shfAria:"الخلط: يعيد توزيع النقوش، {p} ذهبة",
+ tilt:"الإمالة",tiltAria:"فرص الإمالة",tiltCount:"فرص الإمالة: {a}/{b}",tiltNext:"فرصة الإمالة التالية",
+ left:"يسارًا",right:"يمينًا",rotate:"تدوير",leftAria:"إمالة الصينية إلى اليسار",rightAria:"إمالة الصينية إلى اليمين",rotAria:"تدوير قطعتك باتجاه عقارب الساعة",
+ chn:["حديقة التوليب","سوق القهوة","قصر الجليد","الفناء الذهبي","مقلع الحجارة","برج الفتائل","تلّة الريح","سوق الليل","مطبخ القصر","مأدبة السلطان"],
+ chs:["القواعد الأساسية والحجارة","أنزِل الفناجين","اكسر الجليد","نظّف المربعات الذهبية","الحجارة الصلبة ومطر الحجارة","قبل أن تحترق الفتائل","الريح تُميل الصينية","كل شيء معًا","حركات أقل وعقبات أكثر","المراحل العشر الأخيرة"],
+ colors:["النجوم الزرقاء","زهور التوليب الحمراء","الزهور الصفراء","الأوراق الفيروزية","زخارف تشينتاماني البنفسجية"],
+ gColor:"فجّر {n} من {c}",gCup:"أنزِل الفناجين إلى أسفل الصينية: {n}",gStone:"اكسر الحجارة: {n}",gIce:"اكسر كل الجليد",gMark:"نظّف كل المربعات الذهبية",
+ remItem:"{x}: {n}",rIce:"الجليد",rMark:"المربعات الذهبية",rCup:"الفناجين",rStone:"الحجارة",
+ in_stone:["الحجر","لا يتطابق مع شيء ويبقى في مكانه. ينكسر عندما ينفجر شيء بجانبه."],
+ in_cup:["الفنجان","يُجمع عندما يصل إلى الصف السفلي. أمِل الصينية فيتغيّر «الأسفل» أيضًا!"],
+ in_ice:["القطعة المتجمدة","لا تتحرك ولا تسقط. انفجار داخلها أو بجانبها يكسر الجليد."],
+ in_mark:["المربع الذهبي","يُنظَّف عندما ينفجر شيء فوقه أو بجانبه مباشرة. الداكن منه يحتاج إلى مرتين."],
+ in_hard:["الحجر الصلب","ينكسر بضربتين. ومن الآن ستمطر السماء حجارة بين حين وآخر."],
+ in_fuse:["قطعة الفتيل","ينقص عدّادها مع كل حركة. أدخِلها في تطابق قبل أن يصل إلى الصفر، وإلا انتهت المرحلة."],
+ in_wind:["الريح","تُميل الصينية من تلقاء نفسها كل بضع حركات. راقب العدّاد في الأسفل."],
+ ex_2:["القطع الخاصة","تطابق 5 قطع يصنع قنديلًا، و6 قطع عين النظر، و7 أو أكثر ختمًا. تعمل عندما ينفجر شيء بجانبها."],
+ ex_3:["أمِل الصينية","القطع مكدّسة على جانب واحد. أمِل الصينية يسارًا أو يمينًا ليستلقي الكوم. هكذا تصل إلى الأهداف في الأعلى. الإمالة لا تُحتسب حركة."],
+ ex_4:["المعزّزات","اجمع الذهب بالفوز بالمراحل. المطرقة تكسر قطعة، والخلط يعيد توزيع النقوش، وعندما تنفد حركاتك يمكنك شراء 5 حركات إضافية."],
+ sKandil:"قنديل!",sNazar:"عين النظر!",sMuhur:"ختم!",sWind:"ريح!",sFuse:"احترق الفتيل!",sRecord:"رقم قياسي جديد!",sDone:"أحسنت!",sChain:"سلسلة ×{n}!",sStage:"الدرجة {n}",sTilt:"+1 فرصة إمالة",
+ mStuck:"لا مكان لهذه القطعة. أمِل الصينية!",mFuse:{one:"سيحترق فتيل بعد حركة واحدة!",two:"سيحترق فتيل بعد حركتين!",few:"سيحترق فتيل بعد {n} حركات!",other:"سيحترق فتيل بعد {n} حركة!"},
+ mWindR:{one:"ستُميل الريح الصينية يمينًا بعد حركة واحدة",two:"ستُميل الريح الصينية يمينًا بعد حركتين",few:"ستُميل الريح الصينية يمينًا بعد {n} حركات",other:"ستُميل الريح الصينية يمينًا بعد {n} حركة"},
+ mWindL:{one:"ستُميل الريح الصينية يسارًا بعد حركة واحدة",two:"ستُميل الريح الصينية يسارًا بعد حركتين",few:"ستُميل الريح الصينية يسارًا بعد {n} حركات",other:"ستُميل الريح الصينية يسارًا بعد {n} حركة"},
+ mRain1:"ستمطر حجارة بعد هذه الحركة",mRain:{two:"ستمطر حجارة بعد حركتين",few:"ستمطر حجارة بعد {n} حركات",other:"ستمطر حجارة بعد {n} حركة"},
+ mL3:"أمِل الصينية يسارًا أو يمينًا ليستلقي الكوم الذي على الحافة.",mL1a:"اسحب القطعة وأفلِتها. تنفجر أربع قطع متشابهة متجاورة.",mL1b:"إذا علقت، أمِل الصينية فتسقط القطع على أرضية جديدة.",
+ mNoFit:"لا تتسع هنا",mNoTilt:"لا توجد فرص إمالة. تفجير القطع يعيد ملأها.",mCelebrate:"احتفال! الحركات المتبقية تنفجر",
+ mCupHam:"الفناجين لا تُكسر. أنزِله إلى الأسفل.",mTapTile:"المس قطعة.",mNeedShf:"الخلط يكلّف {p} ذهبة.",mNeedHam:"المطرقة تكلّف {p} ذهبة.",
+ mHam:"المس القطعة التي تريد كسرها. المس المطرقة مرة أخرى للإلغاء.",
+ level:"المرحلة {n}",endlessShort:"لانهائي",beatRecord:"حطّم رقمك القياسي",nextStage:"الدرجة التالية {a}/{b}",recordX:"الرقم القياسي {x}",
+ newRecord:"رقم قياسي جديد!",full:"امتلأت الصينية",eSummary:"الدرجة {s}، عدد الحركات {m}",longestChain:"، أطول سلسلة {c}",yourRecord:"رقمك القياسي {x}.",gain:"+{n} ذهبة",playAgain:"العب مجددًا",
+ lastDone:"اكتملت مأدبة السلطان!",levelDone:"اكتملت المرحلة {n}",allDone:"أنهيت كل المراحل.",finishedIn:"أنهيتها، عدد الحركات {m}",threeStar:"أنهِها بحركات أقل لتحصل على ثلاث نجوم.",nextLevel:"المرحلة التالية",
+ outMoves:"نفدت الحركات",outFuse:"احترق الفتيل",outOther:"ليس هذه المرة",goalsLeft:"الأهداف المتبقية:",plus5:"+5 حركات · {p} ذهبة",retry:"حاول مجددًا",need5:"تكلّف الحركات الخمس الإضافية {p} ذهبة، ولديك {c}.",
+ locked:"، مقفلة",nStars:"، النجوم: {n}",cont:"تابع",
+ eP1:"لا حدّ للحركات. فجّر القطع لتنتقل إلى الدرجة التالية؛ كل درجة تجلب تحديات جديدة مثل نقش خامس ومطر الحجارة وقطع من ثلاث خانات. عند الانتقال تنكسر الحجارة على الصينية وتكسب فرصة إمالة. تنتهي اللعبة عندما تمتلئ الصينية.",
+ eP2:"لتبقى الأرقام القياسية عادلة، المعزّزات متوقفة في هذا النمط. في النهاية تكسب ذهبًا حسب نقاطك.",
+ yourRecordS:"رقمك القياسي",atStage:"، الدرجة {s}",noRecord:"لا رقم قياسي بعد",contPts:"تابع · {x} نقطة",newGame:"لعبة جديدة",close:"إغلاق",play:"العب",
+ hardLevel:" · مرحلة صعبة",newX:"جديد: {x}.",withinMoves:"عدد الحركات المتاحة",fuseWarn:"انتبه لقطع الفتيل.",windWarn:"الريح تُميل الصينية من تلقاء نفسها.",start:"ابدأ",
+ h_drop:"<b>أسقِط.</b> اسحب القطعة فوق عمود وأفلِتها. لا يوجد وقت محدد، لكن حركاتك محدودة.",
+ h_match:"<b>طابِق.</b> تنفجر أربع قطع متشابهة متجاورة. التطابقات الأكبر تصنع قطعًا خاصة تعمل عندما ينفجر شيء بجانبها:",
+ h_kandil:"<b>القنديل (5 قطع).</b> ينظّف مساحة 3×3 حوله.",h_nazar:"<b>عين النظر (6 قطع).</b> تنظّف صفها وعمودها.",h_muhur:"<b>الختم (7 أو أكثر).</b> يزيل من الصينية كل قطع النقش الذي انفجر بجانبه.",
+ h_boost:"<b>المعزّزات.</b> المطرقة ({ham} ذهبة) تكسر القطعة التي تلمسها. الخلط ({shf} ذهبة) يعيد توزيع النقوش. وعندما تنفد حركاتك يمكنك شراء 5 حركات إضافية مقابل {more} ذهبة. تكسب الذهب بالفوز بالمراحل. لا يُحتسب أيٌّ منها حركة.",
+ h_tilt:"<b>أمِل.</b> أمِل الصينية يمينًا أو يسارًا فتسقط القطع على أرضية جديدة. الإمالة لا تُحتسب حركة، لكن فرصها محدودة، ويعيد تفجير القطع ملأها.",
+ h_star:"<b>النجوم.</b> كلما أنهيت الأهداف بحركات أقل حصلت على نجوم أكثر. عند انتهاء المرحلة تتحول كل حركة متبقية إلى قطعة خاصة وتنفجر.",
+ h_endless:"<b>اللعب اللانهائي.</b> يُفتح من الزر أسفل الخريطة. لا حدّ للحركات؛ تزداد الصعوبة مع كل درجة وتنتهي اللعبة عندما تمتلئ الصينية. يُحفظ رقمك القياسي، ويمكنك متابعة لعبة غير مكتملة لاحقًا.",
+ h_keys:"لوحة المفاتيح: الأسهم، والمسافة للإسقاط، وQ وE للإمالة.",backToGame:"العودة إلى اللعبة",ok:"حسنًا",
+ rTitle:"البدء من جديد؟",rEndless:"ستُحذف هذه اللعبة ولن تُحتسب لرقمك القياسي.",rLevel:"سيضيع تقدّمك في هذه المرحلة.",rYes:"ابدأ من جديد",cancel:"إلغاء"}};
+let lang='tr',PL=new Intl.PluralRules('tr');
+// t('anahtar',{yer:tutucu}); sayıya bağlı metinlerde o.n, o.m ya da o.c kullanılır
+function t(k,o={}){let v=(I18N[lang]||{})[k];if(v==null)v=I18N.tr[k];
+  if(v&&typeof v==='object'&&!Array.isArray(v)){const n=o.n??o.m??o.c??0,c=PL.select(n);v=v[c]??v.other??Object.values(v)[0]}
+  return typeof v==='string'?v.replace(/\{(\w+)\}/g,(_,x)=>o[x]??''):v}
+function pickLang(){const s=load('lang');if(s&&I18N[s])return s;
+  for(const l of(navigator.languages||[navigator.language||''])){const c=String(l).slice(0,2).toLowerCase();if(I18N[c])return c}
+  return 'en'}
+function applyLang(l){
+  lang=I18N[l]?l:'tr';PL=new Intl.PluralRules(lang);const h=document.documentElement;h.lang=lang;h.dir=lang==='ar'?'rtl':'ltr';document.title=t('title');
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ta,{p:PRICE[e.dataset.p]})));
+  const c=$('mLangC');if(c)c.textContent=lang.toUpperCase();
+  buildIntro()}
+
 
 /* ---------- Ses ---------- */
 let ac,master;const SC=[0,2,4,7,9,12,14,16,19,21,24];
@@ -429,7 +744,7 @@ const buzz=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
 
 /* ---------- Çizim: taşlar ve simgeler ---------- */
 const COL=[['#2450c8','#16358f'],['#e0442f','#a62b1b'],['#f2b02e','#bf7d0c'],['#17a3ad','#0d727b'],['#7a2f74','#521a4e']];
-const CNAME=['mavi yıldız','kırmızı lale','sarı çiçek','turkuaz yaprak','mor çintemani'];
+
 const petal=(x,a,l,w)=>{x.save();x.rotate(a);x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(w,-l*.55,0,-l);x.quadraticCurveTo(-w,-l*.55,0,0);x.fill();x.restore()};
 const MOTIF=[
   (x,d)=>{for(const a of[0,Math.PI/4]){x.save();x.rotate(a);x.fillRect(-.21,-.21,.42,.42);x.restore()}x.fillStyle=d;x.beginPath();x.arc(0,0,.1,0,7);x.fill()},
@@ -513,19 +828,11 @@ function ico(key,px){ // HTML içinde kullanılan küçük simge
 const fillIcons=root=>root.querySelectorAll('[data-ic]').forEach(e=>{const k=e.dataset.ic,n=+k;e.replaceWith(ico(isNaN(n)?k:n,+e.dataset.px||34))});
 const GICO={cup:CUP,stone:'s1',ice:'iceT',mark:'mark'};
 const gIcon=q=>q.t==='color'?q.k:GICO[q.t];
-const gText=q=>q.t==='color'?`${q.n} ${CNAME[q.k]} patlat`:q.t==='cup'?`${q.n} fincanı tepsinin dibine indir`:q.t==='stone'?`${q.n} kaya kır`:q.t==='ice'?'Bütün buzları kır':'Bütün altın kareleri temizle';
-const EXTRA={
-  3:['tilt','Tepsiyi çevir','Taşlar bir kenarda yığılı. Sola ya da Sağa çevir, yığın dibe yatsın. Yukarıdaki hedeflere böyle ulaşırsın. Çevirmek hamle saymaz.'],
-  2:[KANDIL,'Özel taşlar','5 taşlık eşleşme kandil, 6 taşlık nazar, 7 ve fazlası mühür doğurur. Yanlarında patlama olunca etkinleşirler.'],
-  4:['coin','Güçlendiriciler','Bölüm kazandıkça altın biriktir. Çekiç bir taşı kırar, karıştır desenleri yeniden dağıtır, hamle bitince 5 hamle daha alabilirsin.']};
-const INTRO={
-  stone:['s1','Kaya','Eşleşmez, yerini tutar. Yanında patlama olunca kırılır.'],
-  cup:[CUP,'Fincan','Tepsinin en alt sırasına inince toplanır. Tepsiyi çevirince “alt” da değişir!'],
-  ice:['iceT','Buzlu taş','Yerinden oynamaz, düşmez. İçinde ya da yanında patlama olunca buzu kırılır.'],
-  mark:['mark','Altın kare','Üstünde ya da hemen yanında patlama olunca temizlenir. Koyu olanlar iki kez ister.'],
-  hard:['s2','Sert kaya','İki darbede kırılır. Ayrıca artık arada bir gökten kaya yağıyor.'],
-  fuse:['fuse','Fitilli taş','Sayacı her hamlede azalır. Sıfıra inmeden onu bir eşleşmeye kat, yoksa bölüm biter.'],
-  wind:['wind','Rüzgâr','Birkaç hamlede bir tepsiyi kendiliğinden çevirir. Alttaki sayacı izle.']};
+const gText=q=>q.t==='color'?t('gColor',{n:q.n,c:t('colors')[q.k]}):q.t==='cup'?t('gCup',{n:q.n}):q.t==='stone'?t('gStone',{n:q.n}):q.t==='ice'?t('gIce'):t('gMark');
+const remText=(q,n)=>t('remItem',{n,x:q.t==='color'?t('colors')[q.k]:t({ice:'rIce',mark:'rMark',cup:'rCup',stone:'rStone'}[q.t])});
+const EXTRA={3:['tilt'],2:[KANDIL],4:['coin']};
+const INTRO={stone:['s1'],cup:[CUP],ice:['iceT'],mark:['mark'],hard:['s2'],fuse:['fuse'],wind:['wind']};
+function buildIntro(){for(const k in EXTRA)EXTRA[k].splice(1,2,...t('ex_'+k));for(const k in INTRO)INTRO[k].splice(1,2,...t('in_'+k))}
 
 /* ---------- Sahne ---------- */
 const cv=$('cv'),x=cv.getContext('2d');
@@ -637,9 +944,9 @@ async function run(ph){
       buzz(Math.min(60,12*ch));
       if(!res.groups.length)note(4,0,'square',.06,.12);
       const m=res.groups[0],mid=m?m[m.length>>1]:p.at||[4,4];say('+'+p.pt,mid[0],mid[1],Math.min(54,24+ch*4));
-      if(ch>1)say(ch+' zincir!',Math.max(1,mid[0]-1.2),N>>1,Math.min(64,32+ch*6),'#ffd23f');
+      if(ch>1)say(t('sChain',{n:ch}),Math.max(1,mid[0]-1.2),N>>1,Math.min(64,32+ch*6),'#ffd23f');
       sync(p);
-      for(const [r,c,k] of res.born)say({[KANDIL]:'Kandil!',[NAZAR]:'Nazar!',[MUHUR]:'Mühür!'}[k],r-.7,c,26,'#ffd23f');
+      for(const [r,c,k] of res.born)say({[KANDIL]:t('sKandil'),[NAZAR]:t('sNazar'),[MUHUR]:t('sMuhur')}[k],r-.7,c,26,'#ffd23f');
       if(res.born.length){const bi=res.born.map(([r,c])=>p.g[r][c].id);bi.forEach(i=>scl.set(i,0));
         await tween(170,q=>bi.forEach(i=>scl.set(i,q<.7?q/.7*1.25:1.25-(q-.7)/.3*.25)));scl.clear()}
     }
@@ -647,37 +954,37 @@ async function run(ph){
       const ids=p.cells.map(q=>q[2]);await tween(220,q=>ids.forEach(i=>scl.set(i,1+.3*Math.sin(q*Math.PI))));scl.clear();
       V.g=p.g;for(const [r,c] of p.cells){burst(r,c,CUP,14);say('+150',r-.6,c,30,'#f6c445')}
       [4,7,9].forEach((i,j)=>note(i,j*.07,'sine',.15,.35));sync(p);await wait(120)}
-    else if(p.t==='stage'){say('Seviye '+p.n,3,N>>1,58,'#ffd23f');[0,2,4,5,7].forEach((i,j)=>note(i,j*.08,'triangle',.14,.4));if(!calm)for(let i=0;i<N;i++)burst(0,i,i%5);sync(p);await wait(450)}
+    else if(p.t==='stage'){say(t('sStage',{n:p.n}),3,N>>1,58,'#ffd23f');[0,2,4,5,7].forEach((i,j)=>note(i,j*.08,'triangle',.14,.4));if(!calm)for(let i=0;i<N;i++)burst(0,i,i%5);sync(p);await wait(450)}
     else if(p.t==='spark'){V.g=p.g;const [r,c,id]=p.cell;scl.set(id,0);burst(r,c,2,8);note(Math.min(10,p.i));
       await tween(130,q=>scl.set(id,q<.6?q/.6*1.35:1.35-(q-.6)/.4*.35));scl.clear()}
     else if(p.t==='shuffle'){const ids=p.g0.flat().filter(t=>t&&t.k<5&&!t.ice).map(t=>t.id);let sw=false;note(2,0,'sine',.1,.2);note(5,.1,'sine',.1,.2);
       await tween(420,q=>{if(q>.5&&!sw){sw=true;V.g=p.g}ids.forEach(i=>scl.set(i,Math.abs(1-2*q)*.8+.2))});scl.clear();V.g=p.g}
     else if(p.t==='tilt'){
       V.g=p.g0;V.M=p.M0;note(3,0,'sine',.14,.3);note(6,.1,'sine',.12,.3);
-      if(p.auto){say('Rüzgâr!',N/2-1,N>>1,44,'#bdf3f7');thud(90)}
+      if(p.auto){say(t('sWind'),N/2-1,N>>1,44,'#bdf3f7');thud(90)}
       await tween(p.auto?520:380,q=>{ang=p.d*Math.PI/2*(q<.5?4*q**3:1-((2-2*q)**3)/2)});
       ang=0;V.g=p.g;V.M=p.M}
     else if(p.t==='tick'){V.g=p.g;
-      if(p.boom){const [r,c]=p.boom;burst(r,c,1,24);flash.push({r,c,t:0});if(!calm)shake=18;thud(60);buzz(120);say('Fitil yandı!',r,c,40,'#ffd23f');await wait(500)}
+      if(p.boom){const [r,c]=p.boom;burst(r,c,1,24);flash.push({r,c,t:0});if(!calm)shake=18;thud(60);buzz(120);say(t('sFuse'),r,c,40,'#ffd23f');await wait(500)}
       else note(0,0,'square',.03,.05)}
     if(p.left!=null)V.left=p.left;if(p.sc!=null)sync(p);
   }}
 function sync(p){if(p&&p.sc!=null){if(p.tilt>V.tilt)gainFx(p.tilt);V.sc=p.sc;V.rem=p.rem;V.tilt=p.tilt;V.charge=p.charge;if(p.st!=null){V.st=p.st;V.eg=p.eg}}hud();
-  const b=(prog.best||{}).sc||0;if(S&&S.D.endless&&!recSaid&&b&&V.sc>b){recSaid=true;say('Yeni rekor!',2,N>>1,44,'#ffd23f');[0,4,7,12].forEach((i,j)=>note(i,j*.07,'triangle',.12,.3))}}
+  const b=(prog.best||{}).sc||0;if(S&&S.D.endless&&!recSaid&&b&&V.sc>b){recSaid=true;say(t('sRecord'),2,N>>1,44,'#ffd23f');[0,4,7,12].forEach((i,j)=>note(i,j*.07,'triangle',.12,.3))}}
 
 /* ---------- Ekran bilgileri ---------- */
 let msgT;
 const msg=(s,ms)=>{clearTimeout(msgT);$('msg').textContent=s;if(ms)msgT=setTimeout(idle,ms)};
 function idle(){
   if(!S||S.over)return;
-  if(!R.moves(S.g,S.cur).length)return msg('Taşa yer kalmadı. Tepsiyi çevir!');
+  if(!R.moves(S.g,S.cur).length)return msg(t('mStuck'));
   const a=[],fz=S.g.flat().filter(t=>t&&t.f).map(t=>t.f);
-  if(fz.length&&Math.min(...fz)<=3)a.push(`Fitil ${Math.min(...fz)} hamle sonra yanacak!`);
-  if(S.D.wind)a.push(`Rüzgâr ${S.windN} hamle sonra ${S.windDir>0?'sağa':'sola'} çevirecek`);
-  if(S.D.rain)a.push(S.rainN===1?'Bu hamleden sonra kaya yağacak':`${S.rainN} hamle sonra kaya yağacak`);
-  if(!a.length&&S.L===3&&S.used<6)a.push('Kenardaki yığını dibe yatırmak için tepsiyi Sola ya da Sağa çevir.');
-  if(!a.length&&S.L<3&&S.used<4)a.push('Taşı sürükle ve bırak. Aynı desenden dördü birleşince patlar.');
-  if(!a.length&&S.L<3&&S.used<8)a.push('Sıkışınca tepsiyi çevir, taşlar yeni zemine düşer.');
+  if(fz.length&&Math.min(...fz)<=3)a.push(t('mFuse',{n:Math.min(...fz)}));
+  if(S.D.wind)a.push(t(S.windDir>0?'mWindR':'mWindL',{n:S.windN}));
+  if(S.D.rain)a.push(S.rainN===1?t('mRain1'):t('mRain',{n:S.rainN}));
+  if(!a.length&&S.L===3&&S.used<6)a.push(t('mL3'));
+  if(!a.length&&S.L<3&&S.used<4)a.push(t('mL1a'));
+  if(!a.length&&S.L<3&&S.used<8)a.push(t('mL1b'));
   msg(a.join(' · '))}
 function goalsUI(){
   const el=$('goals');el.innerHTML='';
@@ -685,15 +992,15 @@ function goalsUI(){
   S.D.goals.forEach((q,i)=>{const d=document.createElement('div');d.className='gl';d.title=gText(q);d.append(ico(gIcon(q),30));const b=document.createElement('span');b.id='g'+i;d.append(b);el.append(d)})}
 function hud(){
   if(!S)return;
-  const E=S.D.endless;$('boost').hidden=E;$('mvL').textContent=E?'Seviye':'Hamle';
-  $('lvT').textContent=E?'Sonsuz':'Bölüm '+S.L;$('lvC').textContent=E?'Rekorunu kır':R.CHN[S.D.ch];
+  const E=S.D.endless;$('boost').hidden=E;$('mvL').textContent=E?t('stage'):t('moves');
+  $('lvT').textContent=E?t('endlessShort'):t('level',{n:S.L});$('lvC').textContent=E?t('beatRecord'):t('chn')[S.D.ch];
   $('left').textContent=E?V.st:V.left;$('mvB').classList.toggle('low',!E&&V.left<=5);
   if(E&&$('eBar')){const G=R.eGoal(V.st),b=(prog.best||{}).sc||0;$('eBar').style.width=Math.min(100,V.eg/G*100)+'%';
-    $('eTx').textContent=`Sonraki seviye ${Math.min(V.eg,G)}/${G}`+(b?` · Rekor ${fmt(Math.max(b,V.sc))}`:'')}
+    $('eTx').textContent=t('nextStage',{a:Math.min(V.eg,G),b:G})+(b?' · '+t('recordX',{x:fmt(Math.max(b,V.sc))}):'')}
   $('score').textContent=fmt(V.sc);$('gold').innerHTML=coin(15)+fmt(prog.coin);
   $('bHam').className='bo'+(ham?' on':'')+(prog.coin<PRICE.ham?' no':'');$('bShf').className='bo'+(prog.coin<PRICE.shf?' no':'');
   V.rem.forEach((n,i)=>{const e=$('g'+i);if(!e)return;e.textContent=n?n:'✓';e.parentNode.classList.toggle('ok',!n)});
-  [...$('pDots').children].forEach((e,i)=>e.classList.toggle('on',i<V.tilt));$('pDots').setAttribute('aria-label',`Çevirme hakkı: ${V.tilt}/${R.MAXT}`);
+  [...$('pDots').children].forEach((e,i)=>e.classList.toggle('on',i<V.tilt));$('pDots').setAttribute('aria-label',t('tiltCount',{a:V.tilt,b:R.MAXT}));
   const tb=$('tBar'),full=V.tilt>=R.MAXT,pc=full?100:Math.round(V.charge/R.TEVERY*100);
   if(!barLock){tb.firstChild.style.width=pc+'%';tb.classList.toggle('full',full);tb.setAttribute('aria-valuenow',pc)}
   const stuck=!S.over&&!busy&&!R.moves(S.g,S.cur).length;
@@ -705,12 +1012,12 @@ let recSaid=false;
 async function play(){
   if(busy||!S||S.over)return;
   const ph=R.place(S);
-  if(!ph){if(!calm)shake=6;note(0,0,'sine',.12,.12);msg('Buraya sığmıyor',1200);return}
+  if(!ph){if(!calm)shake=6;note(0,0,'sine',.12,.12);msg(t('mNoFit'),1200);return}
   busy=true;V.left=S.D.moves-S.used;hud();
   await run(ph);finish()}
 async function tiltIt(d){
   if(busy||!S||S.over)return;
-  if(!S.tilt){msg('Çevirme hakkın yok. Taş patlattıkça dolar.',1600);return}
+  if(!S.tilt){msg(t('mNoTilt'),1600);return}
   busy=true;const ph=R.tilt(S,d);V.tilt=S.tilt;hud();await run(ph);finish()}
 // Yeni çevirme hakkı: çubuk dolup parlar, yuva büyür, çevirme düğmeleri ışıldar. Hiçbir şeyi engellemez.
 let barLock=false,barT;
@@ -720,7 +1027,7 @@ function gainFx(n){
   for(const e of[tb,dot,$('bL'),$('bR')]){if(!e)continue;const c=e===tb?'gain':e===dot?'new':'glow';e.classList.remove(c);void e.offsetWidth;e.classList.add(c)}
   barT=setTimeout(()=>{barLock=false;tb.classList.add('nt');tb.classList.remove('gain');hud();requestAnimationFrame(()=>requestAnimationFrame(()=>tb.classList.remove('nt')))},calm?0:700);
   setTimeout(()=>{dot&&dot.classList.remove('new');$('bL').classList.remove('glow');$('bR').classList.remove('glow')},1400);
-  say('+1 çevirme hakkı',.6,N>>1,30,'#8fe9ee');[4,7,11].forEach((i,j)=>note(i,j*.06,'sine',.1,.3));buzz([15,40,15])}
+  say(t('sTilt'),.6,N>>1,30,'#8fe9ee');[4,7,11].forEach((i,j)=>note(i,j*.06,'sine',.1,.3));buzz([15,40,15])}
 function finish(){busy=false;if(S.tilt>V.tilt)gainFx(S.tilt);Object.assign(V,fromS());hud();drawNext();idle();if(S.D.endless)save('endless',S.over?null:S);if(S.over)end()}
 let rotA=null;
 function handCenter(){const ph=Math.max(...S.cur.map(q=>q.y))+1,p=S.cur.map(q=>[fr+(px+q.x+.5)*cell,top-(ph-q.y-.5)*cell-3]);return[p.reduce((a,q)=>a+q[0],0)/p.length,p.reduce((a,q)=>a+q[1],0)/p.length]}
@@ -732,34 +1039,34 @@ async function end(){
     const best=prog.best||{sc:0,st:0},rec=S.score>best.sc,gain=Math.min(60,Math.floor(S.score/500));
     if(rec)prog.best={sc:S.score,st:S.stage};prog.coin+=gain;save('prog',prog);save('endless',null);hud();
     (rec?[0,4,7,12]:[5,4,2,0]).forEach((i,j)=>note(i,j*.14,'triangle',.14,.4));
-    open(`<h2 id="dT">${rec?'Yeni rekor!':'Tepsi doldu'}</h2><div class="n" style="text-align:center">${fmt(S.score)}</div>
-      <p style="text-align:center">Seviye ${S.stage}, ${S.used} hamle${S.chain>1?', en uzun zincir '+S.chain:''}.${!rec?'<br>Rekorun '+fmt(best.sc)+'.':''}</p>${gain?`<p class="gain">${coin(22)}+${gain} altın</p>`:''}`,
-      [['Tekrar oyna',()=>begin(R.newEndless())],['Haritaya dön',showMap,1]]);return}
+    open(`<h2 id="dT">${rec?t('newRecord'):t('full')}</h2><div class="n" style="text-align:center">${fmt(S.score)}</div>
+      <p style="text-align:center">${t('eSummary',{s:S.stage,m:S.used})}${S.chain>1?t('longestChain',{c:S.chain}):''}.${!rec?'<br>'+t('yourRecord',{x:fmt(best.sc)}):''}</p>${gain?`<p class="gain">${coin(22)}${t('gain',{n:gain})}</p>`:''}`,
+      [[t('playAgain'),()=>begin(R.newEndless())],[t('toMap'),showMap,1]]);return}
   if(S.won){
-    busy=true;const st=R.stars(S);[0,4,7,12].forEach((i,j)=>note(i,j*.09,'triangle',.15,.4));say('Tamam!',3,N>>1,64,'#ffd23f');await wait(700);
-    if(S.D.moves>S.used){msg('Kutlama! Artan hamleler patlıyor');spd=.55;await run(R.celebrate(S));spd=1;await wait(300)}
+    busy=true;const st=R.stars(S);[0,4,7,12].forEach((i,j)=>note(i,j*.09,'triangle',.15,.4));say(t('sDone'),3,N>>1,64,'#ffd23f');await wait(700);
+    if(S.D.moves>S.used){msg(t('mCelebrate'));spd=.55;await run(R.celebrate(S));spd=1;await wait(300)}
     V.left=0;V.sc=S.score;hud();msg('');busy=false;
     const gain=st*10+(prog.st[L-1]?0:20);prog.coin+=gain;
     prog.st[L-1]=Math.max(prog.st[L-1],st);prog.sc[L-1]=Math.max(prog.sc[L-1],S.score);save('prog',prog);hud();
     const last=L===100;
-    open(`<h2 id="dT">${last?'Sultan sofrası tamam!':'Bölüm '+L+' tamam'}</h2><div class="stars">${[1,2,3].map(i=>star(i<=st)).join('')}</div>
-      <div class="n" style="text-align:center">${fmt(S.score)}</div><p style="text-align:center">${last?'Bütün bölümleri bitirdin.':S.used+' hamlede bitirdin'+(S.chain>2?', en uzun zincir '+S.chain:'')+'.'}${st<3?'<br>Üç yıldız için daha az hamlede bitir.':''}</p><p class="gain">${coin(22)}+${gain} altın</p>`,
-      last?[['Haritaya dön',showMap]]:[['Sonraki bölüm',()=>pre(L+1)],['Haritaya dön',showMap,1]]);
+    open(`<h2 id="dT">${last?t('lastDone'):t('levelDone',{n:L})}</h2><div class="stars">${[1,2,3].map(i=>star(i<=st)).join('')}</div>
+      <div class="n" style="text-align:center">${fmt(S.score)}</div><p style="text-align:center">${last?t('allDone'):t('finishedIn',{m:S.used})+(S.chain>2?t('longestChain',{c:S.chain}):'')+'.'}${st<3?'<br>'+t('threeStar'):''}</p><p class="gain">${coin(22)}${t('gain',{n:gain})}</p>`,
+      last?[[t('toMap'),showMap]]:[[t('nextLevel'),()=>pre(L+1)],[t('toMap'),showMap,1]]);
   }else{
     [5,4,2,0].forEach((i,j)=>note(i,j*.16,'triangle',.14,.4));
-    const why={moves:'Hamle bitti',full:'Tepsi doldu',fuse:'Fitil yandı'}[S.why]||'Olmadı';
+    const why={moves:t('outMoves'),full:t('full'),fuse:t('outFuse')}[S.why]||t('outOther');
     const left=S.D.goals.map((q,i)=>[q,R.rem(S)[i]]).filter(a=>a[1]);
-    open(`<h2 id="dT">${why}</h2><p class="sub">Bölüm ${L}</p><p>Kalan hedefler:</p><ul>${left.map(([q,n])=>`<li><i data-ic="${gIcon(q)}"></i>${q.t==='ice'?n+' buz':q.t==='mark'?n+' altın kare':q.t==='cup'?n+' fincan':q.t==='stone'?n+' kaya':n+' '+CNAME[q.k]}</li>`).join('')}</ul>`,
-      S.why==='moves'&&prog.coin>=PRICE.more?[[`+5 hamle · ${PRICE.more} altın`,more],['Tekrar dene',()=>start(L),1],['Haritaya dön',showMap,1]]:[['Tekrar dene',()=>start(L)],['Haritaya dön',showMap,1]]);
-    if(S.why==='moves'&&prog.coin<PRICE.more)$('card').querySelector('ul').insertAdjacentHTML('afterend',`<p>+5 hamle için ${PRICE.more} altın gerekir; sende ${prog.coin} var.</p>`)}}
+    open(`<h2 id="dT">${why}</h2><p class="sub">${t('level',{n:L})}</p><p>${t('goalsLeft')}</p><ul>${left.map(([q,n])=>`<li><i data-ic="${gIcon(q)}"></i>${remText(q,n)}</li>`).join('')}</ul>`,
+      S.why==='moves'&&prog.coin>=PRICE.more?[[t('plus5',{p:PRICE.more}),more],[t('retry'),()=>start(L),1],[t('toMap'),showMap,1]]:[[t('retry'),()=>start(L)],[t('toMap'),showMap,1]]);
+    if(S.why==='moves'&&prog.coin<PRICE.more)$('card').querySelector('ul').insertAdjacentHTML('afterend',`<p>${t('need5',{p:PRICE.more,c:prog.coin})}</p>`)}}
 function more(){if(!S||prog.coin<PRICE.more||!R.extra(S,5))return;prog.coin-=PRICE.more;save('prog',prog);V.left=S.D.moves-S.used;note(4);note(7,.08);hud();idle();cv.focus({preventScroll:true})}
 const pay=k=>{if(prog.coin<PRICE[k])return false;prog.coin-=PRICE[k];save('prog',prog);return true};
-async function useHam(r,c){const t=S.g[r]&&S.g[r][c];if(!t||t.k===CUP){msg(t?'Fincan kırılmaz, onu dibe indir.':'Bir taşa dokun.',1500);return}
+async function useHam(r,c){const q=S.g[r]&&S.g[r][c];if(!q||q.k===CUP){msg(q?t('mCupHam'):t('mTapTile'),1500);return}
   if(!pay('ham'))return;ham=false;hamCell=null;busy=true;thud(120);buzz(30);const ph=R.hammer(S,r,c);await run(ph);finish()}
-async function useShf(){if(busy||!S||S.over)return;if(prog.coin<PRICE.shf){msg(`Karıştırmak için ${PRICE.shf} altın gerekir.`,1600);return}
+async function useShf(){if(busy||!S||S.over)return;if(prog.coin<PRICE.shf){msg(t('mNeedShf',{p:PRICE.shf}),1600);return}
   ham=false;pay('shf');busy=true;hud();await run(R.shuffle(S));finish()}
-function toggleHam(){if(busy||!S||S.over)return;if(!ham&&prog.coin<PRICE.ham){msg(`Çekiç için ${PRICE.ham} altın gerekir.`,1600);return}
-  ham=!ham;hamCell=null;hud();ham?msg('Kırmak istediğin taşa dokun. Vazgeçmek için çekice yeniden bas.'):idle()}
+function toggleHam(){if(busy||!S||S.over)return;if(!ham&&prog.coin<PRICE.ham){msg(t('mNeedHam',{p:PRICE.ham}),1600);return}
+  ham=!ham;hamCell=null;hud();ham?msg(t('mHam')):idle()}
 function start(L){begin(R.newGame(L))}
 function begin(s){
   barLock=false;clearTimeout(barT);ham=false;hamCell=null;recSaid=false;S=s;V=fromS();busy=false;px=S.col;ang=0;parts=[];pops=[];off.clear();scl.clear();
@@ -769,20 +1076,20 @@ function begin(s){
 const coin=n=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12.6" r="10.4" fill="#bf7d0c"/><circle cx="12" cy="11.6" r="10" fill="#f6c445"/><circle cx="12" cy="11.6" r="6.8" fill="none" stroke="#fff2c2" stroke-width="1.3"/><path d="M12 7.6l4 4-4 4-4-4z" fill="#bf7d0c"/></svg>`;
 const star=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="${on?'#f6c445':'#c9d3e3'}" stroke="${on?'#bf7d0c':'#aab8cf'}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 const CHI=[1,CUP,'iceT','mark','s2','fuse','wind',NAZAR,2,CUP];
-const CHS=['Temel kurallar ve kaya','Fincanları dibe indir','Buzları kır','Altın kareleri temizle','Sert kaya ve kaya yağmuru','Fitiller yanmadan','Rüzgâr tepsiyi çeviriyor','Her şey bir arada','Daha az hamle, daha çok engel','Son on bölüm'];
+
 const curL=()=>{const i=prog.st.findIndex(s=>!s);return i<0?100:i+1};
 function showMap(){
   close();S=null;$('app').hidden=true;$('map').hidden=false;
   const c=curL(),tot=prog.st.reduce((a,b)=>a+b,0);
   $('tot').innerHTML=star(1).replace('<svg','<svg width="26" height="26"')+fmt(tot)+'/300';$('coins').innerHTML=coin(24)+fmt(prog.coin);
-  $('chaps').innerHTML=R.CHN.map((n,ch)=>{
+  $('chaps').innerHTML=t('chn').map((n,ch)=>{
     const ord=[1,2,3,4,5,10,9,8,7,6].map(i=>ch*10+i);
-    return `<section class="ch"><h2><i data-ic="${CHI[ch]}" data-px="38"></i>${ch+1}. ${n}</h2><p>${CHS[ch]}</p><div class="nodes"><i style="top:23px;left:10%;right:10%;height:8px"></i><i style="top:107px;left:10%;right:10%;height:8px"></i><i style="top:27px;height:84px;right:calc(10% - 4px);width:8px"></i>${ord.map(L=>{
+    return `<section class="ch"><h2><i data-ic="${CHI[ch]}" data-px="38"></i>${ch+1}. ${n}</h2><p>${t('chs')[ch]}</p><div class="nodes"><i style="top:23px;left:10%;right:10%;height:8px"></i><i style="top:107px;left:10%;right:10%;height:8px"></i><i style="top:27px;height:84px;right:calc(10% - 4px);width:8px"></i>${ord.map(L=>{
       const s=prog.st[L-1],lk=L>c,cls=['nd',L%10?'':'boss',lk?'lk':'',L===c?'cur':''].join(' ');
-      return `<button class="${cls}" data-l="${L}" ${lk?'aria-disabled="true"':''} aria-label="Bölüm ${L}${lk?', kilitli':s?', '+s+' yıldız':''}">${L}${s?`<span class="st">${[1,2,3].map(i=>star(i<=s)).join('')}</span>`:''}</button>`}).join('')}</div></section>`}).join('');
+      return `<button class="${cls}" data-l="${L}" ${lk?'aria-disabled="true"':''} aria-label="${t('level',{n:L})}${lk?t('locked'):s?t('nStars',{n:s}):''}">${L}${s?`<span class="st">${[1,2,3].map(i=>star(i<=s)).join('')}</span>`:''}</button>`}).join('')}</div></section>`}).join('');
   fillIcons($('chaps'));
   const best=prog.best||{sc:0,st:0},sv=load('endless');
-  $('mRec').textContent=sv?'Devam et':best.sc?'Rekor '+fmt(best.sc):'Rekorunu kır';
+  $('mRec').textContent=sv?t('cont'):best.sc?t('recordX',{x:fmt(best.sc)}):t('beatRecord');
   const eb=$('mEnd');eb.querySelector('canvas')?.remove();eb.prepend(ico(NAZAR,34));
   const cur=$('chaps').querySelector('.cur');if(cur)cur.scrollIntoView({block:'center'});
   idleMsg=null}
@@ -790,22 +1097,22 @@ let idleMsg=null;
 $('chaps').onclick=e=>{const b=e.target.closest('.nd');if(!b||b.classList.contains('lk'))return;note(4,0,'sine',.08,.1);pre(+b.dataset.l)};
 function endless(){
   const best=prog.best||{sc:0,st:0},sv=load('endless');
-  open(`<h2 id="dT">Sonsuz oyun</h2><p>Hamle sınırı yok. Taş patlattıkça seviye atlarsın; her seviyede beşinci desen, kaya yağmuru ve üçlü taşlar gibi zorluklar gelir. Seviye atlayınca tepsideki kayalar kırılır ve bir çevirme hakkı kazanırsın. Tepsi dolunca oyun biter.</p>
+  open(`<h2 id="dT">${t('endless')}</h2><p>Hamle sınırı yok. Taş patlattıkça seviye atlarsın; her seviyede beşinci desen, kaya yağmuru ve üçlü taşlar gibi zorluklar gelir. Seviye atlayınca tepsideki kayalar kırılır ve bir çevirme hakkı kazanırsın. Tepsi dolunca oyun biter.</p>
     <p>Rekorlar eşit olsun diye güçlendiriciler bu modda kapalı. Oyun bitince puanına göre altın kazanırsın.</p>
-    <div class="n" style="text-align:center">${fmt(best.sc)}</div><p style="text-align:center;margin-top:0">${best.sc?'Rekorun'+(best.st?', seviye '+best.st:''):'Henüz rekorun yok'}</p>`,
-    sv&&sv.g?[[`Devam et · ${fmt(sv.score)} puan`,()=>resume(sv)],['Yeni oyun',()=>{save('endless',null);begin(R.newEndless())},1],['Kapat',null,1]]
-            :[['Oyna',()=>begin(R.newEndless())],['Kapat',null,1]])}
+    <div class="n" style="text-align:center">${fmt(best.sc)}</div><p style="text-align:center;margin-top:0">${best.sc?t('yourRecordS')+(best.st?t('atStage',{s:best.st}):''):t('noRecord')}</p>`,
+    sv&&sv.g?[[t('contPts',{x:fmt(sv.score)}),()=>resume(sv)],[t('newGame'),()=>{save('endless',null);begin(R.newEndless())},1],[t('close'),null,1]]
+            :[[t('play'),()=>begin(R.newEndless())],[t('close'),null,1]])}
 function resume(s){R.setUid(1+Math.max(0,...s.g.flat().map(q=>q?q.id:0)));begin(s)}
 $('mEnd').onclick=()=>{note(4,0,'sine',.08,.1);endless()};
 function pre(L){
   if(L>100)return showMap();
   const D=R.level(L),I=INTRO[D.intro]||EXTRA[L];
-  open(`<h2 id="dT">Bölüm ${L}</h2><p class="sub">${R.CHN[D.ch]}${D.boss?' · zor bölüm':''}</p>
-    ${I?`<div class="new"><i data-ic="${I[0]}" data-px="48"></i><p><b>Yeni: ${I[1]}.</b> ${I[2]}</p></div>`:''}
+  open(`<h2 id="dT">${t('level',{n:L})}</h2><p class="sub">${t('chn')[D.ch]}${D.boss?t('hardLevel'):''}</p>
+    ${I?`<div class="new"><i data-ic="${I[0]}" data-px="48"></i><p><b>${t('newX',{x:I[1]})}</b> ${I[2]}</p></div>`:''}
     <ul>${D.goals.map(q=>`<li><i data-ic="${gIcon(q)}"></i>${gText(q)}</li>`).join('')}
-    <li><b style="font:400 30px/1 Lalezar,sans-serif;width:34px;text-align:center;color:#c9351f">${D.moves}</b>hamle içinde</li></ul>
-    ${D.fuses&&!D.intro?'<p>Fitilli taşlara dikkat.</p>':''}${D.wind&&!D.intro?'<p>Rüzgâr tepsiyi kendiliğinden çevirir.</p>':''}`,
-    [['Başla',()=>start(L)],['Haritaya dön',showMap,1]]);
+    <li><b style="font:400 30px/1 Lalezar,sans-serif;width:34px;text-align:center;color:#c9351f">${D.moves}</b>${t('withinMoves')}</li></ul>
+    ${D.fuses&&!D.intro?'<p>'+t('fuseWarn')+'</p>':''}${D.wind&&!D.intro?'<p>'+t('windWarn')+'</p>':''}`,
+    [[t('start'),()=>start(L)],[t('toMap'),showMap,1]]);
 }
 
 /* ---------- Pencereler ---------- */
@@ -818,18 +1125,18 @@ const close=()=>$('dlg').classList.remove('on');
 const isOpen=()=>$('dlg').classList.contains('on');
 function help(){
   const u=Math.max(curL(),S?S.L:0),items=Object.entries(INTRO).filter(([k])=>u>=({stone:6,cup:11,ice:21,mark:31,hard:41,fuse:51,wind:61})[k]);
-  open(`<h2 id="dT">Nasıl oynanır</h2>
-  <p><b>Bırak.</b> Taşı sütunun üstüne sürükleyip bırak. Süre yok, ama hamle sayın sınırlı.</p>
-  <p><b>Birleştir.</b> Yan yana 4 aynı desen patlar. Daha büyük eşleşmeler özel taş doğurur; özel taş yanında patlama olunca etkinleşir:</p>
-  <ul><li><i data-ic="${KANDIL}"></i><span><b>Kandil (5 taş).</b> Çevresindeki 3x3 alanı temizler.</span></li>
-  <li><i data-ic="${NAZAR}"></i><span><b>Nazar (6 taş).</b> Satırını ve sütununu temizler.</span></li>
-  <li><i data-ic="${MUHUR}"></i><span><b>Mühür (7 ve fazlası).</b> Yanında patlayan desenin tepsideki bütün taşlarını siler.</span></li></ul>
-  <p><b>Güçlendiriciler.</b> Çekiç (${PRICE.ham} altın) dokunduğun taşı kırar. Karıştır (${PRICE.shf} altın) desenleri yeniden dağıtır. Hamle bitince ${PRICE.more} altına 5 hamle daha alabilirsin. Altın, bölüm kazandıkça gelir. Hiçbiri hamle saymaz.</p>
-  <p><b>Çevir.</b> Tepsiyi sağa ya da sola yatır; taşlar yeni zemine düşer. Çevirmek hamle saymaz, ama hakkın sınırlı. Taş patlattıkça dolar.</p>
-  <p><b>Yıldız.</b> Hedefleri az hamlede bitirirsen daha çok yıldız alırsın. Bölüm bitince artan her hamle bir özel taşa dönüşüp patlar.</p>
+  open(`<h2 id="dT">${t('help')}</h2>
+  <p>${t('h_drop')}</p>
+  <p>${t('h_match')}</p>
+  <ul><li><i data-ic="${KANDIL}"></i><span>${t('h_kandil')}</span></li>
+  <li><i data-ic="${NAZAR}"></i><span>${t('h_nazar')}</span></li>
+  <li><i data-ic="${MUHUR}"></i><span>${t('h_muhur')}</span></li></ul>
+  <p>${t('h_boost',{ham:PRICE.ham,shf:PRICE.shf,more:PRICE.more})}</p>
+  <p>${t('h_tilt')}</p>
+  <p>${t('h_star')}</p>
   ${items.length?'<ul>'+items.map(([,a])=>`<li><i data-ic="${a[0]}"></i><span><b>${a[1]}.</b> ${a[2]}</span></li>`).join('')+'</ul>':''}
-  <p><b>Sonsuz oyun.</b> Haritanın altındaki düğmeden açılır. Hamle sınırı yok; seviye atladıkça zorlaşır, tepsi dolunca biter. Rekorun saklanır, yarım kalan oyununa sonra devam edebilirsin.</p>
-  <p>Klavye: ok tuşları, boşluk ile bırak, Q ve E ile çevir.</p>`,[[S?'Oyuna dön':'Tamam']])}
+  <p>${t('h_endless')}</p>
+  <p>${t('h_keys')}</p>`,[[S?t('backToGame'):t('ok')]])}
 
 /* ---------- Girdi ---------- */
 let down=false,ham=false,hamCell=null;
@@ -841,9 +1148,10 @@ cv.onpointerup=e=>{if(!down)return;down=false;if(ham){const q=cellAt(e);if(q&&!b
 cv.onpointercancel=()=>down=false;
 cv.oncontextmenu=e=>{e.preventDefault();rot()};
 $('bRot').onclick=rot;$('bHam').onclick=toggleHam;$('bShf').onclick=useShf;$('bL').onclick=()=>tiltIt(-1);$('bR').onclick=()=>tiltIt(1);$('bHelp').onclick=help;$('mHelp').onclick=help;
+$('mLang').onclick=()=>{note(4,0,'sine',.08,.1);open(`<h2 id="dT">${t('chooseLang')}</h2>`,Object.entries(LANGS).map(([k,n])=>[n,()=>{save('lang',k);applyLang(k);showMap()},k!==lang?1:0]))};
 $('bMap').onclick=()=>{if(!busy)showMap()};
 $('bNew').onclick=()=>{if(busy||!S)return;const again=()=>S.D.endless?(save('endless',null),begin(R.newEndless())):start(S.L);
-  S.used?open(`<h2 id="dT">Baştan başla?</h2><p>${S.D.endless?'Bu oyun silinir; puanın rekora sayılmaz.':'Bu bölümdeki ilerlemen silinir.'}</p>`,[['Baştan başla',again],['Vazgeç',null,1]]):again()};
+  S.used?open(`<h2 id="dT">${t('rTitle')}</h2><p>${S.D.endless?t('rEndless'):t('rLevel')}</p>`,[[t('rYes'),again],[t('cancel'),null,1]]):again()};
 const snd=()=>{document.querySelectorAll('.snd').forEach(b=>b.setAttribute('aria-pressed',sound));
   const v=sound?volume:0;if(master)master.gain.value=v/100;
   document.querySelectorAll('.volume').forEach(i=>{i.value=v;i.setAttribute('aria-valuetext',v+'%')});
@@ -861,6 +1169,7 @@ addEventListener('keydown',e=>{
 
 /* ---------- Başlat ---------- */
 function boot(d){
+  applyLang(pickLang());
   snd();new ResizeObserver(size).observe($('stage'));requestAnimationFrame(frame);
   document.fonts&&document.fonts.load('20px Lalezar').then(()=>{size()}).catch(()=>{});
   const s=d&&d.S;
