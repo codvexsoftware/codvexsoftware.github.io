@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<title>Devril çini bulmacası</title>
-<meta name="claude:search" content="Devril, 100 bölümlük çini desenli bir blok ve renk eşleştirme bulmacası. Oyuncu taşları 9x9 tepsiye bırakır, aynı desenden dört taşı patlatır, tepsiyi çevirerek zincir kurar ve sınırlı hamlede bölüm hedeflerini tamamlar. Haritada on bölge, yıldızlar, kandil, nazar ve mühür gibi özel taşlar, çekiç ve karıştır güçlendiricileri, fincan, buz, altın kare, kaya, fitil ve rüzgâr engelleri var. Candy Crush ve Tetris tarzı bölümlü bulmaca oyunu.">
+<title>Tiltray: Tile Match Puzzle</title>
+<meta name="claude:search" content="Tiltray (eski adı Devril), 100 bölümlük çini desenli bir blok ve renk eşleştirme bulmacası. Oyuncu taşları 9x9 tepsiye bırakır, aynı desenden dört taşı patlatır, tepsiyi çevirerek zincir kurar ve sınırlı hamlede bölüm hedeflerini tamamlar. Haritada on bölge, yıldızlar, kandil, nazar ve mühür gibi özel taşlar, çekiç ve karıştır güçlendiricileri, fincan, buz, altın kare, kaya, fitil ve rüzgâr engelleri var. Candy Crush ve Tetris tarzı bölümlü bulmaca oyunu.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -178,7 +178,7 @@ footer{gap:8px}footer button{height:52px;font-size:16px}
 </svg>
 
 <section id="map"><div>
-<header><h1>Devril</h1><span class="tot" id="tot"></span><span class="tot" id="coins"></span>
+<header><h1>Tiltray</h1><span class="tot" id="tot"></span><span class="tot" id="coins"></span>
 <button class="ic" id="mHelp" data-ta="help" aria-label="Nasıl oynanır"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 8.5a4 4 0 1 1 5.6 3.7c-1.1.5-1.6 1.2-1.6 2.3M12 19.5v.01"/></svg></button>
 <button class="ic snd" data-ta="sound" aria-label="Ses" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
 <div class="volume-row"><button class="langb" id="mLang" data-ta="language" aria-label="Dil"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3.2 3 15.8 0 19M12 2.5c-3 3.2-3 15.8 0 19"/></svg><span id="mLangC">TR</span></button><label class="volume-control"><span data-t="volume">Ses seviyesi</span><input class="volume" type="range" min="0" max="100" step="1" value="100" data-ta="volume" aria-label="Ses seviyesi"><output class="volume-value">100%</output></label></div>
@@ -215,7 +215,7 @@ footer{gap:8px}footer button{height:52px;font-size:16px}
 
 /* Yayın sürümü Actions tarafından güncellenir; oyun kayıtları korunur. */
 if(typeof window!=='undefined'){
-window.DEVRIL_BUILD='54ecdd583582db6c8ae8ea63aad095ab072045f4';
+window.DEVRIL_BUILD='8bb82360a5527c0da471b469e7ccd31e7005c157';
 (function(){
   if(!/^https:\/\/codvexsoftware\.github\.io\/devril\/?/.test(location.href))return;
   let checking=false;
@@ -228,7 +228,7 @@ window.DEVRIL_BUILD='54ecdd583582db6c8ae8ea63aad095ab072045f4';
       if(response.ok){
         const html=await response.text();
         const match=html.match(/window\.DEVRIL_BUILD='([^']+)'/);
-        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='54ecdd583582db6c8ae8ea63aad095ab072045f4'){
+        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='8bb82360a5527c0da471b469e7ccd31e7005c157'){
           const next=new URL(location.href);next.searchParams.set('v',match[1]);next.searchParams.delete('_check');
           location.replace(next.href);
         }
@@ -458,7 +458,7 @@ const LANGS={tr:'Türkçe',en:'English',de:'Deutsch',fr:'Français',es:'Español
 const LOCALE={tr:'tr-TR',en:'en-US',de:'de-DE',fr:'fr-FR',es:'es-ES',ar:'ar-u-nu-latn'};
 const I18N={
 tr:{
- title:"Devril çini bulmacası",help:"Nasıl oynanır",sound:"Ses",volume:"Ses seviyesi",language:"Dil",chooseLang:"Dil seç",
+ title:"Tiltray: Çini Eşleştirme Oyunu",help:"Nasıl oynanır",sound:"Ses",volume:"Ses seviyesi",language:"Dil",chooseLang:"Dil seç",
  endless:"Sonsuz oyun",toMap:"Haritaya dön",restart:"Bölümü baştan başlat",moves:"Hamle",stage:"Seviye",goals:"Hedefler",next:"Sıradaki",
  board:"Oyun tepsisi. Sol ve sağ ok taşır, yukarı ok döndürür, boşluk bırakır, Q ve E tepsiyi çevirir.",score:"Puan",
  hamAria:"Çekiç: dokunduğun taşı kırar, {p} altın",shfAria:"Karıştır: desenleri yeniden dağıtır, {p} altın",
@@ -505,7 +505,7 @@ tr:{
  h_keys:"Klavye: ok tuşları, boşluk ile bırak, Q ve E ile çevir.",backToGame:"Oyuna dön",ok:"Tamam",
  rTitle:"Baştan başla?",rEndless:"Bu oyun silinir; puanın rekora sayılmaz.",rLevel:"Bu bölümdeki ilerlemen silinir.",rYes:"Baştan başla",cancel:"Vazgeç"},
 en:{
- title:"Devril tile puzzle",help:"How to play",sound:"Sound",volume:"Volume",language:"Language",chooseLang:"Choose language",
+ title:"Tiltray: Tile Match Puzzle",help:"How to play",sound:"Sound",volume:"Volume",language:"Language",chooseLang:"Choose language",
  endless:"Endless mode",toMap:"Back to map",restart:"Restart level",moves:"Moves",stage:"Stage",goals:"Goals",next:"Next",
  board:"Game tray. Left and right arrows move, up arrow rotates, space drops, Q and E tilt the tray.",score:"Score",
  hamAria:"Hammer: breaks the tile you tap, {p} gold",shfAria:"Shuffle: rearranges the patterns, {p} gold",
@@ -553,7 +553,7 @@ en:{
  h_keys:"Keyboard: arrow keys, Space to drop, Q and E to tilt.",backToGame:"Back to game",ok:"OK",
  rTitle:"Start over?",rEndless:"This game will be deleted and won't count toward your record.",rLevel:"Your progress in this level will be lost.",rYes:"Start over",cancel:"Cancel"},
 de:{
- title:"Devril Fliesenpuzzle",help:"Spielanleitung",sound:"Ton",volume:"Lautstärke",language:"Sprache",chooseLang:"Sprache wählen",
+ title:"Tiltray: Fliesen-Puzzle",help:"Spielanleitung",sound:"Ton",volume:"Lautstärke",language:"Sprache",chooseLang:"Sprache wählen",
  endless:"Endlosmodus",toMap:"Zur Karte",restart:"Level neu starten",moves:"Züge",stage:"Stufe",goals:"Ziele",next:"Nächster",
  board:"Spielbrett. Pfeil links und rechts bewegen, Pfeil hoch dreht, Leertaste lässt fallen, Q und E kippen das Brett.",score:"Punkte",
  hamAria:"Hammer: zerschlägt den angetippten Stein, {p} Gold",shfAria:"Mischen: verteilt die Muster neu, {p} Gold",
@@ -601,7 +601,7 @@ de:{
  h_keys:"Tastatur: Pfeiltasten, Leertaste zum Fallenlassen, Q und E zum Kippen.",backToGame:"Zurück zum Spiel",ok:"OK",
  rTitle:"Neu anfangen?",rEndless:"Dieses Spiel wird gelöscht und zählt nicht für deinen Rekord.",rLevel:"Dein Fortschritt in diesem Level geht verloren.",rYes:"Neu anfangen",cancel:"Abbrechen"},
 fr:{
- title:"Devril, puzzle de carreaux",help:"Comment jouer",sound:"Son",volume:"Volume",language:"Langue",chooseLang:"Choisir la langue",
+ title:"Tiltray : puzzle de tuiles",help:"Comment jouer",sound:"Son",volume:"Volume",language:"Langue",chooseLang:"Choisir la langue",
  endless:"Mode infini",toMap:"Retour à la carte",restart:"Recommencer le niveau",moves:"Coups",stage:"Palier",goals:"Objectifs",next:"Suivant",
  board:"Plateau de jeu. Flèches gauche et droite pour déplacer, flèche haut pour tourner, Espace pour lâcher, Q et E pour incliner le plateau.",score:"Score",
  hamAria:"Marteau : casse le carreau touché, {p} or",shfAria:"Mélange : redistribue les motifs, {p} or",
@@ -649,7 +649,7 @@ fr:{
  h_keys:"Clavier : flèches, Espace pour lâcher, Q et E pour incliner.",backToGame:"Retour au jeu",ok:"OK",
  rTitle:"Recommencer ?",rEndless:"Cette partie sera supprimée et ne comptera pas pour ton record.",rLevel:"Ta progression dans ce niveau sera perdue.",rYes:"Recommencer",cancel:"Annuler"},
 es:{
- title:"Devril, puzle de azulejos",help:"Cómo jugar",sound:"Sonido",volume:"Volumen",language:"Idioma",chooseLang:"Elegir idioma",
+ title:"Tiltray: puzle de fichas",help:"Cómo jugar",sound:"Sonido",volume:"Volumen",language:"Idioma",chooseLang:"Elegir idioma",
  endless:"Modo infinito",toMap:"Volver al mapa",restart:"Reiniciar nivel",moves:"Movimientos",stage:"Fase",goals:"Objetivos",next:"Siguiente",
  board:"Bandeja de juego. Flechas izquierda y derecha para mover, flecha arriba para girar, espacio para soltar, Q y E para inclinar la bandeja.",score:"Puntos",
  hamAria:"Martillo: rompe la pieza que tocas, {p} de oro",shfAria:"Mezclar: reparte de nuevo los diseños, {p} de oro",
@@ -697,7 +697,7 @@ es:{
  h_keys:"Teclado: flechas, espacio para soltar, Q y E para inclinar.",backToGame:"Volver al juego",ok:"Aceptar",
  rTitle:"¿Empezar de nuevo?",rEndless:"Esta partida se borrará y no contará para tu récord.",rLevel:"Perderás tu progreso en este nivel.",rYes:"Empezar de nuevo",cancel:"Cancelar"},
 ar:{
- title:"ديفريل، لغز البلاط",help:"طريقة اللعب",sound:"الصوت",volume:"مستوى الصوت",language:"اللغة",chooseLang:"اختر اللغة",
+ title:"Tiltray: لغز مطابقة البلاط",help:"طريقة اللعب",sound:"الصوت",volume:"مستوى الصوت",language:"اللغة",chooseLang:"اختر اللغة",
  endless:"اللعب اللانهائي",toMap:"العودة إلى الخريطة",restart:"إعادة المرحلة من البداية",moves:"الحركات",stage:"الدرجة",goals:"الأهداف",next:"التالية",
  board:"صينية اللعب. السهمان الأيسر والأيمن للتحريك، والسهم العلوي للتدوير، والمسافة للإسقاط، وQ وE لإمالة الصينية.",score:"النقاط",
  hamAria:"المطرقة: تكسر القطعة التي تلمسها، {p} ذهبة",shfAria:"الخلط: يعيد توزيع النقوش، {p} ذهبة",
@@ -1208,7 +1208,7 @@ addEventListener('keydown',e=>{
 /* ---------- Başlat ---------- */
 function boot(d){
   applyLang(pickLang());
-  $('buildVersion').textContent='v1.0.19';
+  $('buildVersion').textContent='v1.0.20';
   snd();new ResizeObserver(size).observe($('stage'));requestAnimationFrame(frame);
   document.fonts&&document.fonts.load('20px Lalezar').then(()=>{size()}).catch(()=>{});
   const s=d&&d.S;
