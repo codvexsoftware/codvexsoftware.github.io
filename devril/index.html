@@ -47,6 +47,7 @@ h1{font-size:36px;flex:1;padding-top:4px}
 .volume-control{display:flex;align-items:center;gap:8px;font-size:13px;color:#fff;background:var(--deep);border-radius:14px;padding:3px 10px;max-width:100%;min-height:28px}
 .volume{width:clamp(100px,30vw,160px);height:22px;margin:0;accent-color:var(--gold);cursor:pointer;touch-action:pan-y}
 .volume-value{min-width:39px;text-align:right;font-variant-numeric:tabular-nums}
+.volume-control[hidden]{display:none!important}
 #app{height:100%;max-width:600px;margin:auto;padding:10px 16px 12px;display:flex;flex-direction:column;gap:8px}
 .ttl{flex:1;line-height:1.1}
 .ttl b{font:400 30px/1 Lalezar,sans-serif;display:block;padding-top:4px}
@@ -1157,7 +1158,10 @@ const snd=()=>{document.querySelectorAll('.snd').forEach(b=>b.setAttribute('aria
   document.querySelectorAll('.volume').forEach(i=>{i.value=v;i.setAttribute('aria-valuetext',v+'%')});
   document.querySelectorAll('.volume-value').forEach(o=>o.textContent=v+'%')};
 document.querySelectorAll('.volume').forEach(i=>i.addEventListener('input',()=>{const v=Number(i.value);sound=v>0;if(sound)volume=v;save('volume',volume);save('snd',sound);snd()}));
-document.querySelectorAll('.snd').forEach(b=>b.onclick=()=>{sound=!sound;save('snd',sound);snd();note(4)});
+let volumeOpen=false;
+ const toggleVolume=()=>{volumeOpen=!volumeOpen;document.querySelectorAll('.volume-control').forEach(el=>el.hidden=!volumeOpen);document.querySelectorAll('.snd').forEach(b=>b.setAttribute('aria-expanded',String(volumeOpen)))};
+ document.querySelectorAll('.volume-control').forEach(el=>el.hidden=true);
+ document.querySelectorAll('.snd').forEach(b=>{b.setAttribute('aria-expanded','false');b.onclick=toggleVolume});
 addEventListener('keydown',e=>{
   if(isOpen()){if(e.key==='Escape'&&!(S&&S.over))close();return}
   if(ham&&e.key==='Escape'){toggleHam();return}
