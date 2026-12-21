@@ -191,6 +191,28 @@ footer{gap:8px}footer button{height:52px;font-size:16px}
 #bonusGoal{font:600 12px system-ui,sans-serif;color:#ffe39a;text-align:center;margin:3px 0}
 #card .perf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
 #card .perf span{background:#eaf0ff;border-radius:9px;padding:9px;text-align:center;font:600 13px system-ui,sans-serif;color:#183a80}
+.ic.daily{position:relative;color:#ffd23f}
+.ic.daily.dot:after{content:"";position:absolute;top:2px;right:2px;width:11px;height:11px;border-radius:50%;background:#e0442f;box-shadow:0 0 0 2px var(--deep)}
+#card .dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:400 22px/1.1 Lalezar,sans-serif;margin:16px 0 8px}
+#card .dh span{font:800 13px/1 'Nunito Sans',sans-serif;color:#c9351f}
+#card .days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+#card .dd{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:10px;background:#e4e9f4;font-size:12px;font-weight:800}
+#card .dd small{font-size:10px;font-weight:700;opacity:.75;white-space:nowrap}
+#card .dd.got{opacity:.45}
+#card .dd.now{background:#ffe7a1;box-shadow:inset 0 0 0 2px #f2b02e;opacity:1}
+#card .dclaim{width:100%;height:46px;margin-top:10px;border-radius:14px;background:#c9351f;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px}
+#card .dnote{font-size:13px;color:#3a4a7a;text-align:center}
+#card .dq{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:#e4e9f4;margin-top:6px}
+#card .dq>div{flex:1;min-width:0}
+#card .dq b{font-size:14px;font-weight:800;display:block}
+#card .dq small{font-size:12px;color:#3a4a7a;font-weight:700}
+#card .dq .bar{height:7px;border-radius:4px;background:#c9d3e3;overflow:hidden;margin:4px 0 2px}
+#card .dq .bar i{display:block;height:100%;background:#17a3ad}
+#card .dq button{flex:none;display:flex;align-items:center;gap:4px;height:36px;padding:0 10px;border-radius:12px;background:#c9351f;color:#fff;font-weight:800}
+#card .dq button:disabled{background:#aab8cf;cursor:default}
+#card .dq.got{opacity:.55}
+#card .dq .ok{flex:none;width:36px;text-align:center;font-weight:900;color:#17a3ad;font-size:20px}
+#card .dq.all{background:#ffe7a1}
 </style></head><body>
 
 <svg id="art" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1200 800" aria-hidden="true">
@@ -205,6 +227,7 @@ footer{gap:8px}footer button{height:52px;font-size:16px}
 
 <section id="map"><div>
 <header class="map-header"><h1>Tiltray</h1>
+<button class="ic daily" id="mDaily" data-ta="dailyBtn" aria-label="Günlük"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><path d="M2.5 9h19M12 9v11.5"/><path d="M12 9c-2-4.5-6.5-4.5-6.5-2S9 9 12 9zm0 0c2-4.5 6.5-4.5 6.5-2S15 9 12 9z"/></svg></button>
 <button class="ic" id="mHelp" data-ta="help" aria-label="Nasıl oynanır"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 8.5a4 4 0 1 1 5.6 3.7c-1.1.5-1.6 1.2-1.6 2.3M12 19.5v.01"/></svg></button>
 <button class="ic snd" data-ta="sound" aria-label="Ses" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
 <div class="volume-row"><button class="langb" id="mLang" data-ta="language" aria-label="Dil"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3.2 3 15.8 0 19M12 2.5c-3 3.2-3 15.8 0 19"/></svg><span id="mLangC">TR</span></button><label class="volume-control"><span data-t="volume">Ses seviyesi</span><input class="volume" type="range" min="0" max="100" step="1" value="100" data-ta="volume" aria-label="Ses seviyesi"><output class="volume-value">100%</output></label><label class="volume-control music-control"><span data-music-label>Müzik</span><input class="volume music-volume" type="range" min="0" max="100" step="1" value="65" aria-label="Müzik"><output class="music-volume-value">65%</output></label></div>
@@ -242,7 +265,7 @@ footer{gap:8px}footer button{height:52px;font-size:16px}
 
 /* Yayın sürümü Actions tarafından güncellenir; oyun kayıtları korunur. */
 if(typeof window!=='undefined'){
-window.DEVRIL_BUILD='a93f4a8c7663c7035c0f91b7119645e7668f704a';
+window.DEVRIL_BUILD='0c06e9ef849e25e19e0947aea193afed20a0a2f3';
 (function(){
   if(!/^https:\/\/codvexsoftware\.github\.io\/devril\/?/.test(location.href))return;
   let checking=false;
@@ -255,7 +278,7 @@ window.DEVRIL_BUILD='a93f4a8c7663c7035c0f91b7119645e7668f704a';
       if(response.ok){
         const html=await response.text();
         const match=html.match(/window\.DEVRIL_BUILD='([^']+)'/);
-        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='a93f4a8c7663c7035c0f91b7119645e7668f704a'){
+        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='0c06e9ef849e25e19e0947aea193afed20a0a2f3'){
           const next=new URL(location.href);next.searchParams.set('v',match[1]);next.searchParams.delete('_check');
           location.replace(next.href);
         }
@@ -270,7 +293,7 @@ window.DEVRIL_BUILD='a93f4a8c7663c7035c0f91b7119645e7668f704a';
 
 // Devril oyun kuralları. Ekrandan bağımsızdır; tools/calibrate.js ve testler de bu dosyayı kullanır.
 // CAL: her bölüm için [tepsi düzeni, hamle sınırı, 3 yıldız sınırı, 2 yıldız sınırı]. tools/calibrate.js üretir.
-const CAL=/*CAL*/[[0,13,5,9],[0,12,5,7],[0,25,12,18],[0,20,9,14],[0,14,7,9],[0,12,5,7],[0,16,7,11],[0,18,8,13],[0,20,13,14],[0,32,17,26],[0,28,14,23],[1,21,10,19],[2,35,18,29],[0,16,7,11],[0,11,4,8],[0,1,0,0],[2,23,11,14],[0,1,0,0],[1,33,17,33],[3,32,22,26],[0,20,13,16],[1,37,19,33],[1,6,2,3],[0,23,11,23],[1,30,15,22],[0,35,18,30],[2,22,12,16],[0,30,15,26],[1,48,31,41],[2,36,27,33],[0,12,6,9],[1,25,16,21],[3,30,18,25],[1,23,14,19],[2,24,13,20],[0,19,10,15],[0,38,20,37],[0,20,13,16],[0,25,15,21],[0,40,22,40],[0,28,14,24],[0,24,14,20],[0,24,15,24],[0,31,18,27],[0,17,11,15],[0,29,18,25],[1,27,18,23],[0,28,20,25],[0,16,11,14],[1,30,24,27],[2,23,12,20],[2,28,20,26],[5,34,23,29],[4,37,28,35],[5,37,28,37],[2,33,22,33],[2,16,9,14],[5,34,22,34],[2,28,19,25],[0,45,35,45],[0,21,13,21],[1,34,25,32],[1,45,33,44],[0,29,20,28],[2,32,19,32],[0,30,20,27],[0,29,23,29],[2,29,23,27],[0,37,27,37],[0,44,33,44],[0,44,36,44],[0,22,15,22],[0,15,10,15],[1,42,32,42],[0,39,29,39],[11,71,57,71],[1,42,35,42],[0,12,7,12],[2,42,30,42],[0,43,37,43],[0,23,19,23],[0,43,33,43],[1,36,30,36],[2,34,29,34],[0,23,17,23],[4,33,25,33],[0,36,30,36],[3,24,19,24],[0,36,31,36],[3,45,41,45],[1,39,34,39],[0,51,42,51],[3,28,24,28],[0,39,32,39],[1,9,7,9],[1,28,24,28],[0,36,32,36],[0,39,33,39],[0,27,23,27],[5,44,40,44]]/*CALEND*/;
+const CAL=/*CAL*/[[1,17,9,12],[0,12,6,10],[9,12,6,10],[4,15,8,11],[3,20,11,16],[2,14,7,10],[3,15,8,11],[0,14,7,11],[2,10,6,7],[1,16,10,13],[3,14,7,13],[2,18,10,16],[0,18,11,15],[0,15,8,12],[0,1,0,0],[5,20,11,18],[3,27,16,25],[8,26,15,26],[5,20,13,17],[0,23,16,22],[8,17,9,14],[2,20,11,20],[1,23,14,23],[8,20,14,20],[2,23,13,23],[8,21,12,20],[6,32,21,29],[5,15,9,14],[7,25,19,23],[0,30,23,30],[0,18,10,18],[8,32,20,31],[6,31,20,31],[0,29,21,28],[3,31,19,31],[2,21,12,21],[4,32,20,32],[2,24,18,23],[6,30,25,30],[6,32,28,32],[2,22,15,22],[4,30,23,30],[3,25,18,25],[8,27,19,27],[7,28,19,28],[2,23,18,21],[4,22,15,21],[8,30,23,30],[6,26,19,26],[3,34,29,34],[5,20,15,20],[4,38,25,38],[0,17,13,15],[8,19,14,19],[8,32,22,32],[2,41,35,41],[2,13,8,13],[7,18,14,18],[5,35,31,35],[8,36,32,36],[9,24,18,24],[5,33,23,33],[4,20,16,20],[2,31,26,31],[6,22,19,22],[0,24,20,24],[1,28,23,28],[5,12,10,12],[7,27,25,26],[7,34,32,34],[8,26,24,26],[6,36,32,36],[0,30,22,30],[0,1,0,0],[8,21,17,21],[9,31,28,31],[0,30,28,30],[7,19,17,19],[2,21,17,21],[0,44,44,44],[6,20,18,20],[4,35,33,35],[8,39,37,39],[7,33,31,33],[2,43,41,43],[9,8,6,8],[9,30,28,30],[6,28,26,28],[6,29,27,29],[0,55,55,55],[3,38,37,38],[1,27,26,27],[3,35,34,35],[6,43,41,43],[0,1,0,0],[2,31,30,31],[4,18,17,18],[3,35,34,35],[0,34,34,34],[3,29,29,29]]/*CALEND*/;
 const R=(()=>{
 const N=9,NEED=4,NZ_AT=6,STONE=8,NAZAR=9,CUP=10,KANDIL=11,MUHUR=12,MAXT=3,TEVERY=18;
 const SPEC=t=>t&&(t.k===NAZAR||t.k===KANDIL||t.k===MUHUR);
@@ -339,17 +362,22 @@ function level(L,v){
   const r=rng(L*1013+v*7919+17),ri=(a,b)=>a+Math.floor(r()*(b-a+1)),d=(L-1)/99,ch=(L-1)/10|0,boss=L%10===0,has=k=>L>=AT[k],intro=NEW[L];
   const D={L,v,ch,boss,intro,colors:L<16?4:5,rows:L<31?3:4,tilt:boss?2:1,triple:L<4?0:Math.min(.35,.12+d*.3),stones:0,hard:0,ice:0,cups:0,marks:0,fuses:0,fuse:0,rain:0,wind:0,goals:[],moves:C[1],s3:C[2],s2:C[3]};
   const focus=['color','cup','ice','mark','stone'][ch],pool=['color','stone','cup','ice','mark'].filter(k=>k==='color'||has(k));
+  // Tepsi düzeni: 'alt' alttan dolu; 'duvar' bir kenarda yüksek yığın; 'kule' iki yüksek kule; 'merdiven' bir yandan öbür yana yükselen basamaklar.
+  // Alt dışındaki düzenlerde hedefler yığınların üstündedir; onlara ulaşmanın asıl yolu tepsiyi çevirmektir. Bölüm ilerledikçe bu düzenler çoğalır.
+  D.lay=L===3?'duvar':L>=4&&r()<Math.min(.95,.72+d*.4)?(()=>{const x=r();return L>=12&&x<.3?'merdiven':x<.65?'duvar':'kule'})():'alt';
   const IG={stone:'stone',cup:'cup',ice:'ice',mark:'mark'};let kinds=[];
   if(IG[intro])kinds=[IG[intro]];
   else{const n=L<5?1:Math.min(3,(r()<.25+d*.55?2:1)+(boss&&L>20?1:0));
     if(focus&&focus!=='color'&&r()<.65)kinds.push(focus);
-    while(kinds.length<n&&kinds.length<pool.length){const k=pool[ri(0,pool.length-1)];if(!kinds.includes(k))kinds.push(k)}}
+    while(kinds.length<n&&kinds.length<pool.length){const k=pool[ri(0,pool.length-1)];if(!kinds.includes(k))kinds.push(k)}
+    // Yığınlı düzende en az bir hedef yığının üstünde dursun: yalnızca renk hedefi tepsiyi çevirmeden de biterdi
+    if(D.lay!=='alt'&&kinds.every(k=>k==='color')){const pos=pool.filter(k=>k!=='color');if(pos.length){const k=pos[ri(0,pos.length-1)];if(kinds.length>=Math.max(1,n))kinds[kinds.length-1]=k;else kinds.push(k)}}}
   for(const k of kinds){
-    if(k==='color')D.goals.push({t:'color',k:ri(0,D.colors-1),n:Math.round(7+d*9+(boss?3:0))});
-    if(k==='cup')D.cups=Math.min(5,2+Math.floor(d*3)+(boss?1:0));
-    if(k==='ice')D.ice=Math.min(10,3+Math.floor(d*6)+(boss?1:0));
-    if(k==='mark')D.marks=Math.min(14,4+Math.floor(d*9)+(boss?2:0));
-    if(k==='stone')D.stones=Math.min(10,3+Math.floor(d*6)+(boss?1:0));
+    if(k==='color')D.goals.push({t:'color',k:ri(0,D.colors-1),n:Math.round(8+d*10+(boss?3:0))});
+    if(k==='cup')D.cups=Math.min(6,2+Math.floor(d*4)+(boss?1:0));
+    if(k==='ice')D.ice=Math.min(12,4+Math.floor(d*7)+(boss?1:0));
+    if(k==='mark')D.marks=Math.min(16,5+Math.floor(d*10)+(boss?2:0));
+    if(k==='stone')D.stones=Math.min(12,4+Math.floor(d*7)+(boss?1:0));
   }
   if(has('stone')&&!kinds.includes('stone')&&r()<.6)D.stones=ri(2,3+Math.floor(d*5));
   if(has('ice')&&!kinds.includes('ice')&&r()<.35)D.ice=ri(2,5);
@@ -357,19 +385,16 @@ function level(L,v){
   if(has('hard')&&(ch===4||r()<.35))D.rain=Math.max(5,8-Math.floor(d*3));
   if(ch===5||has('fuse')&&r()<.35){D.fuses=intro?1:ri(1,d>.7?2:1);D.fuse=Math.max(10,18-Math.floor(d*6))}
   if(ch===6||has('wind')&&r()<.4)D.wind=intro?6:ri(4,6);
-  // Tepsi düzeni: 'alt' alttan dolu; 'duvar' bir kenarda yüksek yığın; 'kule' iki yüksek kule.
-  // Duvar ve kulede hedefler yukarıda durur; onlara ulaşmanın asıl yolu tepsiyi çevirmektir.
-  D.lay=L===3?'duvar':L>=8&&r()<Math.min(.75,.35+d*.5)?(r()<.6?'duvar':'kule'):'alt';
   if(D.lay!=='alt')D.tilt=Math.max(D.tilt,2);
   const g=empty(null),M=empty(0),F=[],U=[];   // F: dolu kareler; U: yığınların üst kısmı
   const fill=(y,c)=>{let n=0;do g[y][c]=mk(ri(0,D.colors-1));while(groups(g).length&&++n<50);F.push([y,c])};
   if(D.lay==='alt'){for(let y=N-D.rows;y<N;y++)for(let c=0;c<N;c++)fill(y,c)}
   else{
-    const h=L===3?6:ri(6,7);let cols;
-    if(D.lay==='duvar'){const w=L<20?2:3,left=r()<.5;cols=[...Array(w).keys()].map(i=>left?i:N-1-i)}
-    else cols=r()<.5?[1,2,6,7]:[0,1,7,8];
-    for(let c=0;c<N;c++)fill(N-1,c);
-    for(const c of cols)for(let y=N-2;y>=N-h;y--){fill(y,c);if(y<=N-4)U.push([y,c])}}
+    const h=L===3?6:ri(6,7),left=r()<.5,ht=Array(N).fill(1);
+    if(D.lay==='duvar'){const w=L<20?2:L<60?3:4;for(let i=0;i<w;i++)ht[left?i:N-1-i]=h}
+    else if(D.lay==='kule')for(const c of r()<.5?[1,2,6,7]:[0,1,7,8])ht[c]=h;
+    else for(let c=0;c<N;c++)ht[left?N-1-c:c]=1+Math.round(c*(h-1)/(N-1));   // merdiven
+    for(let c=0;c<N;c++)for(let y=N-1;y>=N-ht[c];y--){fill(y,c);if(y<=N-4)U.push([y,c])}}
   const take=(f,P=F)=>{for(let i=0;i<80;i++){const [y,c]=P[ri(0,P.length-1)];if(f(g[y][c],y,c))return[y,c]}return null};
   const G=U.length?U:F,gk=k=>kinds.includes(k);
   let n=0;for(let i=0;i<D.stones;i++){const p=take(t=>t.k<5,gk('stone')?G:F);if(p){g[p[0]][p[1]]=mk(STONE,{hp:r()<D.hard?2:1});n++}}D.stones=n;
@@ -379,7 +404,7 @@ function level(L,v){
   else{let k=0;for(let i=0;i<D.cups;i++){const p=take(t=>t.k<5&&!t.ice&&!t.f,U);if(p){g[p[0]][p[1]]=mk(CUP);k++}}D.cups=k}
   let m=0;
   if(D.lay==='alt'){for(let i=0;i<300&&m<D.marks;i++){const y=ri(N-5,N-1),c=ri(1,4);if(M[y][c])continue;M[y][c]=M[y][N-1-c]=L>=71&&r()<.3?2:1;m+=c===4?1:2}}
-  else{const P=[...U,...F.filter(([y])=>y===N-1)];for(let i=0;i<300&&m<Math.min(D.marks,P.length);i++){const [y,c]=P[ri(0,P.length-1)];if(M[y][c])continue;M[y][c]=L>=71&&r()<.3?2:1;m++}}
+  else{const P=U.length>=D.marks?U:[...U,...F.filter(([y])=>y===N-1)];for(let i=0;i<300&&m<Math.min(D.marks,P.length);i++){const [y,c]=P[ri(0,P.length-1)];if(M[y][c])continue;M[y][c]=L>=71&&r()<.3?2:1;m++}}
   if(kinds.includes('stone'))D.goals.push({t:'stone',n:D.stones});
   if(D.cups)D.goals.push({t:'cup',n:D.cups});
   if(kinds.includes('ice'))D.goals.push({t:'ice'});
@@ -1051,7 +1076,7 @@ async function run(ph){
     else if(p.t==='pop'){
       V.g=p.g0;V.M=p.M0;const ids=p.res.groups.flat().concat(p.at?[p.at]:[]).map(([r,c])=>p.g0[r][c]&&p.g0[r][c].id);
       await tween(130,q=>ids.forEach(i=>scl.set(i,1+.16*Math.sin(q*Math.PI))));scl.clear();
-      V.g=p.g;V.M=p.M;const {res,ch}=p;
+      V.g=p.g;V.M=p.M;const {res,ch}=p;qTrack('pop',res,ch);
       for(const q of res.gone)burst(q.r,q.c,q.k===STONE?'s1':q.k);
       for(const [r,c,w] of res.crack)burst(r,c,w==='ice'?'ice':'s2',6);
       for(const [r,c,k] of res.blast)flash.push({r,c,k,t:0});
@@ -1068,7 +1093,7 @@ async function run(ph){
     }
     else if(p.t==='cup'){
       const ids=p.cells.map(q=>q[2]);await tween(220,q=>ids.forEach(i=>scl.set(i,1+.3*Math.sin(q*Math.PI))));scl.clear();
-      V.g=p.g;for(const [r,c] of p.cells){burst(r,c,CUP,14);say('+150',r-.6,c,30,'#f6c445')}
+      qTrack('cup',p.cells.length);V.g=p.g;for(const [r,c] of p.cells){burst(r,c,CUP,14);say('+150',r-.6,c,30,'#f6c445')}
       [4,7,9].forEach((i,j)=>note(i,j*.07,'sine',.15,.35));sync(p);await wait(120)}
     else if(p.t==='stage'){say(t('sStage',{n:p.n}),3,N>>1,58,'#ffd23f');[0,2,4,5,7].forEach((i,j)=>note(i,j*.08,'triangle',.14,.4));if(!calm)for(let i=0;i<N;i++)burst(0,i,i%5);sync(p);await wait(450)}
     else if(p.t==='spark'){V.g=p.g;const [r,c,id]=p.cell;scl.set(id,0);burst(r,c,2,8);note(Math.min(10,p.i));
@@ -1077,7 +1102,7 @@ async function run(ph){
       await tween(420,q=>{if(q>.5&&!sw){sw=true;V.g=p.g}ids.forEach(i=>scl.set(i,Math.abs(1-2*q)*.8+.2))});scl.clear();V.g=p.g}
     else if(p.t==='tilt'){
       V.g=p.g0;V.M=p.M0;note(3,0,'sine',.14,.3);note(6,.1,'sine',.12,.3);
-      if(p.auto){say(t('sWind'),N/2-1,N>>1,44,'#bdf3f7');thud(90)}
+      if(!p.auto)qTrack('tilt');if(p.auto){say(t('sWind'),N/2-1,N>>1,44,'#bdf3f7');thud(90)}
       await tween(p.auto?520:380,q=>{ang=p.d*Math.PI/2*(q<.5?4*q**3:1-((2-2*q)**3)/2)});
       ang=0;V.g=p.g;V.M=p.M}
     else if(p.t==='tick'){V.g=p.g;
@@ -1163,18 +1188,18 @@ async function end(){
   const L=S.L;
   if(S.D.endless){
     const best=prog.best||{sc:0,st:0},rec=S.score>best.sc,gain=Math.min(60,Math.floor(S.score/500));
-    if(rec)prog.best={sc:S.score,st:S.stage};prog.coin+=gain;save('prog',prog);save('endless',null);hud();
+    if(rec)prog.best={sc:S.score,st:S.stage};prog.coin+=gain;save('prog',prog);save('endless',null);hud();qTrack('endless',S.score);
     (rec?[0,4,7,12]:[5,4,2,0]).forEach((i,j)=>note(i,j*.14,'triangle',.14,.4));
     open(`<h2 id="dT">${rec?t('newRecord'):t('full')}</h2><div class="n" style="text-align:center">${fmt(S.score)}</div>
       <p style="text-align:center">${t('eSummary',{s:S.stage,m:S.used})}${S.chain>1?t('longestChain',{c:S.chain}):''}.${!rec?'<br>'+t('yourRecord',{x:fmt(best.sc)}):''}</p>${gain?`<p class="gain">${coin(22)}${t('gain',{n:gain})}</p>`:''}`,
       [[t('playAgain'),()=>begin(R.newEndless())],[t('toMap'),showMap,1]]);return}
   if(S.won){
     busy=true;const st=R.stars(S);const performance={chain:S.chain||0,group:S.bestGroup||0,tilt:S.tiltCombos||0,left:Math.max(0,S.D.moves-S.used)};const challenge=R.bonusGoal(S);[0,4,7,12].forEach((i,j)=>note(i,j*.09,'triangle',.15,.4));say(t('sDone'),3,N>>1,64,'#ffd23f');await wait(700);
-    if(S.D.moves>S.used){msg(t('mCelebrate'));spd=.55;await run(R.celebrate(S));spd=1;await wait(300)}
+    if(S.D.moves>S.used){msg(t('mCelebrate'));spd=.55;qOff=true;try{await run(R.celebrate(S))}finally{qOff=false}spd=1;await wait(300)}
     V.left=0;V.sc=S.score;hud();msg('');busy=false;
     const bonusCoins=challenge&&challenge.done&&!prog.bonus[L-1]?15:0;if(bonusCoins)prog.bonus[L-1]=true;
     const gain=st*10+(prog.st[L-1]?0:20)+bonusCoins;prog.coin+=gain;
-    prog.st[L-1]=Math.max(prog.st[L-1],st);prog.sc[L-1]=Math.max(prog.sc[L-1],S.score);save('prog',prog);hud();
+    prog.st[L-1]=Math.max(prog.st[L-1],st);prog.sc[L-1]=Math.max(prog.sc[L-1],S.score);save('prog',prog);hud();qTrack('win',1,st);
     const last=L===100;
     open(`<h2 id="dT">${last?t('lastDone'):t('levelDone',{n:L})}</h2><div class="stars">${[1,2,3].map(i=>star(i<=st)).join('')}</div>
       <div class="n" style="text-align:center">${fmt(S.score)}</div><div class="perf"><span>En uzun zincir: x${performance.chain}</span><span>En büyük eşleşme: ${performance.group}</span><span>Kalan hamle: ${performance.left}</span><span>Tilt kombosu: ${performance.tilt}</span></div>${challenge?`<p style="text-align:center">${challenge.done?'✓ Ek görev tamamlandı'+(bonusCoins?': +15 altın':''):'Ek görev tamamlanamadı'}</p>`:''}<p style="text-align:center">${last?t('allDone'):t('finishedIn',{m:S.used})+(S.chain>2?t('longestChain',{c:S.chain}):'')+'.'}${st<3?'<br>'+t('threeStar'):''}</p><p class="gain">${coin(22)}${t('gain',{n:gain})}</p>`,
@@ -1205,6 +1230,83 @@ const star=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9
 const CHI=[1,CUP,'iceT','mark','s2','fuse','wind',NAZAR,2,CUP];
 
 const curL=()=>{const i=prog.st.findIndex(s=>!s);return i<0?100:i+1};
+/* ---------- Günlük ödül ve günlük görevler ----------
+   Kayıt: 'daily' = {day, q:[{k,n,c,r,got,done,claimed}], all, streak, last}.
+   Giriş ödülü her gün bir kez alınır; dün de alındıysa seri sürer, yoksa 1. güne döner. 7. günden sonra döngü başa sarar ama seri sayısı artmaya devam eder.
+   Görevler her gün yerel tarihten üretilir: üç farklı tür, oyuncunun ilerlemesine uygun. Hepsi bitince ek ödül. */
+Object.assign(I18N.tr,{dailyBtn:"Günlük",dTitle:"Günlük",dLogin:"Giriş ödülü",dDay:"{n}. gün",dClaim:"Al",dClaimed:"Alındı",dComeBack:"Yarın yine gel, ödül büyüyor.",
+ dStreak:"Seri: {n} gün",dQuests:"Bugünün görevleri",dAll:"Üç görevi de bitir",dNew:"Yeni görevlere {h} sa {m} dk",sQuest:"Görev tamam!",mQuest:"Görev tamam! Ödülünü haritadaki Günlük düğmesinden al.",
+ q_win:"{n} bölüm kazan",q_stars:"Bölümlerden {n} yıldız topla",q_pop:"{n} taş patlat",q_color:"{n} {c} patlat",q_tilt:"Tepsiyi {n} kez çevir",q_special:"{n} özel taş yap",
+ q_chain:"Tek hamlede {n} zincir yap",q_cup:"{n} fincan topla",q_endless:"Sonsuz oyunda tek seferde {n} puan yap"});
+Object.assign(I18N.en,{dailyBtn:"Daily",dTitle:"Daily",dLogin:"Login reward",dDay:"Day {n}",dClaim:"Claim",dClaimed:"Claimed",dComeBack:"Come back tomorrow, the reward grows.",
+ dStreak:{one:"Streak: 1 day",other:"Streak: {n} days"},dQuests:"Today's quests",dAll:"Finish all three quests",dNew:"New quests in {h}h {m}m",sQuest:"Quest complete!",mQuest:"Quest complete! Claim your reward from the Daily button on the map.",
+ q_win:"Win {n} levels",q_stars:"Earn {n} stars in levels",q_pop:"Pop {n} tiles",q_color:"Pop {n} {c}",q_tilt:"Tilt the tray {n} times",q_special:"Create {n} special tiles",
+ q_chain:"Make a {n}x chain in one move",q_cup:"Collect {n} cups",q_endless:"Score {n} points in one endless game"});
+Object.assign(I18N.de,{dailyBtn:"Täglich",dTitle:"Täglich",dLogin:"Login-Belohnung",dDay:"Tag {n}",dClaim:"Abholen",dClaimed:"Abgeholt",dComeBack:"Komm morgen wieder, die Belohnung wächst.",
+ dStreak:{one:"Serie: 1 Tag",other:"Serie: {n} Tage"},dQuests:"Heutige Aufgaben",dAll:"Schaffe alle drei Aufgaben",dNew:"Neue Aufgaben in {h} Std. {m} Min.",sQuest:"Aufgabe erledigt!",mQuest:"Aufgabe erledigt! Hol dir die Belohnung über „Täglich“ auf der Karte.",
+ q_win:"Gewinne {n} Level",q_stars:"Sammle {n} Sterne in Leveln",q_pop:"Lass {n} Steine platzen",q_color:"Lass {n} {c} platzen",q_tilt:"Kippe das Brett {n}-mal",q_special:"Erzeuge {n} Spezialsteine",
+ q_chain:"Schaffe eine {n}er-Kette in einem Zug",q_cup:"Sammle {n} Tassen",q_endless:"Erziele {n} Punkte in einem Endlosspiel"});
+Object.assign(I18N.fr,{dailyBtn:"Quotidien",dTitle:"Quotidien",dLogin:"Récompense de connexion",dDay:"Jour {n}",dClaim:"Récupérer",dClaimed:"Récupéré",dComeBack:"Reviens demain, la récompense grandit.",
+ dStreak:{one:"Série : 1 jour",other:"Série : {n} jours"},dQuests:"Quêtes du jour",dAll:"Termine les trois quêtes",dNew:"Nouvelles quêtes dans {h} h {m} min",sQuest:"Quête terminée !",mQuest:"Quête terminée ! Récupère ta récompense avec le bouton Quotidien sur la carte.",
+ q_win:"Gagne {n} niveaux",q_stars:"Gagne {n} étoiles dans les niveaux",q_pop:"Fais éclater {n} carreaux",q_color:"Fais éclater {n} {c}",q_tilt:"Incline le plateau {n} fois",q_special:"Crée {n} carreaux spéciaux",
+ q_chain:"Fais une chaîne x{n} en un coup",q_cup:"Récupère {n} tasses",q_endless:"Marque {n} points en une partie infinie"});
+Object.assign(I18N.es,{dailyBtn:"Diario",dTitle:"Diario",dLogin:"Premio de entrada",dDay:"Día {n}",dClaim:"Recoger",dClaimed:"Recogido",dComeBack:"Vuelve mañana, el premio crece.",
+ dStreak:{one:"Racha: 1 día",other:"Racha: {n} días"},dQuests:"Misiones de hoy",dAll:"Completa las tres misiones",dNew:"Nuevas misiones en {h} h {m} min",sQuest:"¡Misión cumplida!",mQuest:"¡Misión cumplida! Recoge tu premio con el botón Diario del mapa.",
+ q_win:"Gana {n} niveles",q_stars:"Consigue {n} estrellas en niveles",q_pop:"Haz estallar {n} piezas",q_color:"Haz estallar {n} {c}",q_tilt:"Inclina la bandeja {n} veces",q_special:"Crea {n} piezas especiales",
+ q_chain:"Haz una cadena x{n} en un movimiento",q_cup:"Recoge {n} tazas",q_endless:"Consigue {n} puntos en una partida infinita"});
+Object.assign(I18N.ar,{dailyBtn:"يومي",dTitle:"المكافآت اليومية",dLogin:"مكافأة الدخول",dDay:"اليوم {n}",dClaim:"استلم",dClaimed:"تم الاستلام",dComeBack:"عُد غدًا، المكافأة تكبر.",
+ dStreak:"أيام متتالية: {n}",dQuests:"مهام اليوم",dAll:"أنهِ المهام الثلاث",dNew:"مهام جديدة بعد {h} س {m} د",sQuest:"اكتملت المهمة!",mQuest:"اكتملت المهمة! استلم مكافأتك من زر «يومي» في الخريطة.",
+ q_win:"فُز بالمراحل: {n}",q_stars:"اجمع النجوم في المراحل: {n}",q_pop:"فجّر القطع: {n}",q_color:"فجّر {n} من {c}",q_tilt:"أمِل الصينية: {n} مرات",q_special:"اصنع قطعًا خاصة: {n}",
+ q_chain:"اصنع سلسلة ×{n} في حركة واحدة",q_cup:"اجمع الفناجين: {n}",q_endless:"اجمع {n} نقطة في لعبة لانهائية واحدة"});
+const DREW=[20,30,40,50,60,80,150],QALL=60;
+const dayStr=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+// Tarihten üç görev: aynı gün hep aynı görevler
+function makeQuests(day){
+  let s=0;for(const ch of day)s=Math.imul(s^ch.charCodeAt(0),2654435761)>>>0;const r=()=>(s=Math.imul(s^s>>>15,2246822507)+0x6D2B79F5>>>0)/4294967296;
+  const done=prog.st.filter(Boolean).length,ri=(a,b)=>a+Math.floor(r()*(b-a+1));
+  const pool=[['win',()=>ri(2,3),30],['stars',()=>ri(4,7),30],['pop',()=>ri(8,14)*10,25],['color',()=>ri(4,7)*10,25],['tilt',()=>ri(5,9),30],['special',()=>ri(3,5),35],['chain',()=>3,40]];
+  if(done>=10)pool.push(['cup',()=>ri(4,7),35]);
+  if(done>=5)pool.push(['endless',()=>ri(4,8)*500,35]);
+  const q=[];while(q.length<3){const [k,n,rw]=pool.splice(Math.floor(r()*pool.length),1)[0];q.push({k,n:n(),c:k==='color'?ri(0,3):0,r:rw,got:0,done:false,claimed:false})}
+  return q}
+function dly(){let d=load('daily');const day=dayStr();
+  if(!d||typeof d!=='object')d={streak:0,last:''};
+  if(d.day!==day){d.day=day;d.q=makeQuests(day);d.all=false;save('daily',d)}
+  return d}
+const loginReady=d=>d.last!==d.day;
+const loginStep=d=>d.last===dayStr(-1)?d.streak:0;   // bugün alınırsa kaçıncı gün olacak (0 tabanlı)
+const dailyReady=d=>loginReady(d)||d.q.some(q=>q.done&&!q.claimed)||(!d.all&&d.q.every(q=>q.claimed));
+function dailyBadge(){const b=$('mDaily');if(b)b.classList.toggle('dot',dailyReady(dly()))}
+let qOff=false;   // bölüm sonu kutlaması görev sayılmaz
+function qTrack(type,a,b){
+  if(qOff)return;const d=dly();let hit=false;
+  for(const q of d.q){if(q.done)continue;let add=0;
+    if(type==='pop'){if(q.k==='pop')add=a.gone.length;else if(q.k==='color')add=a.col[q.c]||0;else if(q.k==='special')add=a.born.length;else if(q.k==='chain'&&b>=q.n)add=q.n}
+    else if(type===q.k&&(type==='tilt'||type==='win'||type==='cup'))add=a||1;
+    else if(type==='win'&&q.k==='stars')add=b;
+    else if(type==='endless'&&q.k==='endless'&&a>=q.n)add=q.n;
+    if(!add)continue;q.got=Math.min(q.n,q.got+add);if(q.got>=q.n){q.done=true;hit=true}}
+  save('daily',d);
+  if(hit){msg(t('mQuest'),2600);if(S&&!$('app').hidden)say(t('sQuest'),1.2,N>>1,40,'#8fe9ee');[4,7,11,16].forEach((i,j)=>note(i,j*.07,'sine',.12,.3))}}
+const gainCoins=n=>{prog.coin+=n;save('prog',prog);$('coins').innerHTML=coin(24)+fmt(prog.coin);[0,4,7,12].forEach((i,j)=>note(i,j*.06,'triangle',.12,.3))};
+function daily(){
+  const d=dly(),step=loginStep(d),ready=loginReady(d),cur=ready?step%7:(Math.max(1,d.streak)-1)%7,left=24*60-(new Date().getHours()*60+new Date().getMinutes()),sn=ready?step:d.streak;
+  const days=DREW.map((c,i)=>`<div class="dd${i<cur||(!ready&&i===cur)?' got':''}${i===cur?' now':''}"><small>${t('dDay',{n:i+1})}</small>${coin(i===6?26:20)}<b>${c}</b></div>`).join('');
+  const qs=d.q.map((q,i)=>`<div class="dq${q.claimed?' got':''}"><div><b>${t('q_'+q.k,{n:fmt(q.n),c:t('colors')[q.c]})}</b><div class="bar"><i style="width:${q.got/q.n*100}%"></i></div><small>${fmt(q.got)}/${fmt(q.n)}</small></div>
+    ${q.claimed?`<span class="ok">✓</span>`:`<button data-q="${i}" ${q.done?'':'disabled'}>${coin(16)}${q.r}</button>`}</div>`).join('');
+  const allDone=d.q.every(q=>q.claimed);
+  open(`<h2 id="dT">${t('dTitle')}</h2>
+    <h3 class="dh">${t('dLogin')}${sn?`<span>${t('dStreak',{n:sn})}</span>`:''}</h3><div class="days">${days}</div>
+    ${ready?`<button class="dclaim" data-login="1">${t('dClaim')} · ${coin(18)}${DREW[step%7]}</button>`:`<p class="dnote">${t('dComeBack')}</p>`}
+    <h3 class="dh">${t('dQuests')}</h3>${qs}
+    <div class="dq all${d.all?' got':''}"><div><b>${t('dAll')}</b></div>${d.all?`<span class="ok">✓</span>`:`<button data-all="1" ${allDone?'':'disabled'}>${coin(16)}${QALL}</button>`}</div>
+    <p class="dnote">${t('dNew',{h:Math.floor(left/60),m:left%60})}</p>`,[[t('close')]]);
+  $('card').onclick=e=>{const b=e.target.closest('button[data-login],button[data-q],button[data-all]');if(!b||b.disabled)return;const d=dly();
+    if(b.dataset.login){if(!loginReady(d))return;const s=loginStep(d);d.streak=s+1;d.last=d.day;save('daily',d);gainCoins(DREW[s%7])}
+    else if(b.dataset.q){const q=d.q[+b.dataset.q];if(!q.done||q.claimed)return;q.claimed=true;save('daily',d);gainCoins(q.r)}
+    else{if(d.all||!d.q.every(q=>q.claimed))return;d.all=true;save('daily',d);gainCoins(QALL)}
+    dailyBadge();daily()}}
+$('mDaily').onclick=()=>{note(4,0,'sine',.08,.1);daily()};
 function showMap(){
   close();S=null;$('app').hidden=true;$('map').hidden=false;setMusicMode('menu');
   const c=curL(),tot=prog.st.reduce((a,b)=>a+b,0);
@@ -1219,7 +1321,8 @@ function showMap(){
   $('mRec').textContent=sv?t('cont'):best.sc?t('recordX',{x:fmt(best.sc)}):t('beatRecord');
   const eb=$('mEnd');eb.querySelector('canvas')?.remove();eb.prepend(ico(NAZAR,34));
   const cur=$('chaps').querySelector('.cur');if(cur)cur.scrollIntoView({block:'center'});
-  idleMsg=null}
+  idleMsg=null;dailyBadge();
+  const dd=dly();if(prog.st[0]&&loginReady(dd)&&dd.shown!==dd.day){dd.shown=dd.day;save('daily',dd);setTimeout(()=>{if(!$('map').hidden&&!isOpen())daily()},350)}}
 let idleMsg=null;
 $('chaps').onclick=e=>{const b=e.target.closest('.nd');if(!b||b.classList.contains('lk'))return;note(4,0,'sine',.08,.1);pre(+b.dataset.l)};
 function endless(){
@@ -1307,7 +1410,7 @@ addEventListener('keydown',e=>{
 /* ---------- Başlat ---------- */
 function boot(d){
   applyLang(pickLang());
-  $('buildVersion').textContent='v1.0.30';
+  $('buildVersion').textContent='v1.0.31';
   snd();new ResizeObserver(size).observe($('stage'));requestAnimationFrame(frame);
   document.fonts&&document.fonts.load('20px Lalezar').then(()=>{size()}).catch(()=>{});
   const s=d&&d.S;
