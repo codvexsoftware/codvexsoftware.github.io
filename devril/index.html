@@ -176,6 +176,15 @@ footer{gap:8px}footer button{height:52px;font-size:16px}
 [dir=rtl] footer,[dir=rtl] #stage{direction:ltr}
 [dir=rtl] footer span{direction:rtl}
 [lang=ar] body{font-family:'Nunito Sans',system-ui,'Segoe UI','Noto Sans Arabic','Geeza Pro',Tahoma,sans-serif}
+
+#strategyBar{display:flex;gap:7px;justify-content:center;align-items:center;padding:3px 8px;flex-shrink:0}
+#strategyBar button{border:1px solid #7399da;border-radius:10px;background:#193c95;color:white;font:600 12px system-ui,sans-serif;padding:6px 9px;min-height:32px;white-space:nowrap;cursor:pointer}
+#strategyBar button:disabled{opacity:.35;cursor:default}
+#strategyBar small{color:#f8d45a;font-size:10px}
+#bonusGoal{font:600 12px system-ui,sans-serif;color:#ffe39a;text-align:center;margin:3px 0}
+#card .perf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+#card .perf span{background:#eaf0ff;border-radius:9px;padding:9px;text-align:center;font:600 13px system-ui,sans-serif;color:#183a80}
+@media(max-width:370px){#strategyBar{gap:4px}#strategyBar button{font-size:11px;padding:5px 6px}}
 </style></head><body>
 
 <svg id="art" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1200 800" aria-hidden="true">
@@ -209,6 +218,7 @@ footer{gap:8px}footer button{height:52px;font-size:16px}
 </header>
 <div class="volume-row"><label class="volume-control"><span data-t="volume">Ses seviyesi</span><input class="volume" type="range" min="0" max="100" step="1" value="100" data-ta="volume" aria-label="Ses seviyesi"><output class="volume-value">100%</output></label><label class="volume-control music-control"><span data-music-label>Müzik</span><input class="volume music-volume" type="range" min="0" max="100" step="1" value="65" aria-label="Müzik"><output class="music-volume-value">65%</output></label></div>
 <div id="hud"><div class="mv" id="mvB"><span id="mvL">Hamle</span><b id="left">0</b></div><div id="goals" data-ta="goals" aria-label="Hedefler"></div><div id="nx"><span data-t="next">Sıradaki</span><canvas id="next"></canvas></div></div>
+<div id="strategyBar" aria-label="Strateji araçları"><button id="bHold" type="button" aria-label="Taşı sakla veya değiştir">⇄ Sakla <small>1</small></button><button id="bUndo" type="button" aria-label="Son hamleyi geri al">↶ Geri al <small>1</small></button><button id="bHint" type="button" aria-label="Hamle ipucu göster">💡 İpucu</button></div>
 <div id="stage"><canvas id="cv" tabindex="0" role="application" data-ta="board" aria-label="Oyun tepsisi. Sol ve sağ ok taşır, yukarı ok döndürür, boşluk bırakır, Q ve E tepsiyi çevirir."></canvas><div id="msg" aria-live="polite"></div></div>
 <div id="row"><div class="sc"><span><span data-t="score">Puan</span> <b id="score">0</b></span><span id="gold"></span></div>
 <div id="boost"><button id="bHam" class="bo" data-ta="hamAria" data-p="ham" aria-label="Çekiç: dokunduğun taşı kırar, 30 altın"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 2.6l7.8 7.8-2.8 2.8-2.1-2.1-9 9a2.200 2.200 0 0 1-3.100-3.100l9-9-2.600-2.600z"/></svg><small>30</small></button><button id="bShf" class="bo" data-ta="shfAria" data-p="shf" aria-label="Karıştır: desenleri yeniden dağıtır, 40 altın"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3.500c4.500 0 6.500 10 11 10H21M3 17h3.500c1.700 0 3-1.500 4-3.300M14 9.600C15 8 16.200 7 17.500 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><small>40</small></button></div>
@@ -227,7 +237,7 @@ footer{gap:8px}footer button{height:52px;font-size:16px}
 
 /* Yayın sürümü Actions tarafından güncellenir; oyun kayıtları korunur. */
 if(typeof window!=='undefined'){
-window.DEVRIL_BUILD='f2fa2c070d0ab5591b3e7749ef84cf79c0ff5775';
+window.DEVRIL_BUILD='09cb1ff5091f5256017edae39e64a90bad64f0a4';
 (function(){
   if(!/^https:\/\/codvexsoftware\.github\.io\/devril\/?/.test(location.href))return;
   let checking=false;
@@ -240,7 +250,7 @@ window.DEVRIL_BUILD='f2fa2c070d0ab5591b3e7749ef84cf79c0ff5775';
       if(response.ok){
         const html=await response.text();
         const match=html.match(/window\.DEVRIL_BUILD='([^']+)'/);
-        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='f2fa2c070d0ab5591b3e7749ef84cf79c0ff5775'){
+        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='09cb1ff5091f5256017edae39e64a90bad64f0a4'){
           const next=new URL(location.href);next.searchParams.set('v',match[1]);next.searchParams.delete('_check');
           location.replace(next.href);
         }
@@ -376,11 +386,14 @@ const rem=S=>S.D.goals.map(q=>Math.max(0,q.t==='color'?q.n-S.got.col[q.k]:q.t===
 const done=S=>!S.D.endless&&rem(S).every(n=>!n);
 const snap=S=>({sc:S.score,rem:rem(S),tilt:S.tilt,charge:S.charge,st:S.stage,eg:S.eGot});
 const points=(res,ch)=>(res.gone.length*10+res.ice*20+res.marks*20+res.groups.reduce((s,q)=>s+(q.length-NEED)*15,0))*ch;
-function newGame(L,v){const D=level(L,v),S={L,D,g:D.g0,M:D.M0,score:0,used:0,tilt:D.tilt,charge:0,rainN:D.rain,windN:D.wind,windDir:1,got:{col:[0,0,0,0,0],cups:0,stones:0},chain:0,over:false,won:false,why:''};
+function newGame(L,v){const D=level(L,v),S={L,D,g:D.g0,M:D.M0,score:0,used:0,tilt:D.tilt,charge:0,rainN:D.rain,windN:D.wind,windDir:1,got:{col:[0,0,0,0,0],cups:0,stones:0},chain:0,bestGroup:0,tiltCombos:0,bonusPoints:0,over:false,won:false,why:''};
   delete D.g0;delete D.M0;S.cur=piece(S);S.next=piece(S);S.col=Math.min(N>>1,N-pw(S.cur));return S}
 function step(S,ph,ch,seed){const g0=cp(S.g),M0=cp(S.M),res=pop(S.g,S.M,seed);if(!res)return false;
   if(S.D.endless)S.eGot+=res.gone.length;
-  const pt=points(res,ch);S.score+=pt;res.col.forEach((n,k)=>S.got.col[k]+=n);S.got.stones+=res.stones;
+  const groupMax=Math.max(0,...res.groups.map(g=>g.length));S.bestGroup=Math.max(S.bestGroup||0,groupMax);
+  const tiltBonus=S._tiltAction&&ch>0?res.gone.length*5*ch:0;
+  const pt=points(res,ch)+tiltBonus;S.score+=pt;S.bonusPoints=(S.bonusPoints||0)+tiltBonus;
+  if(tiltBonus&&ch===1)S.tiltCombos=(S.tiltCombos||0)+1;res.col.forEach((n,k)=>S.got.col[k]+=n);S.got.stones+=res.stones;
   S.charge+=res.gone.length;while(S.charge>=TEVERY){if(S.tilt>=MAXT){S.charge=TEVERY-1;break}S.charge-=TEVERY;S.tilt++}
   ph.push({t:'pop',g0,M0,g:cp(S.g),M:cp(S.M),res,ch,pt,at:seed&&seed[0],...snap(S)});return true}
 function resolve(S,ph){let ch=0;
@@ -389,7 +402,7 @@ function resolve(S,ph){let ch=0;
     const cu=collect(S.g);if(cu.length){S.got.cups+=cu.length;S.score+=150*cu.length;ph.push({t:'cup',cells:cu,g:cp(S.g),...snap(S)});continue}
     if(!step(S,ph,ch+1))break;ch++}
   S.chain=Math.max(S.chain,ch);return ch}
-function rotate(S,d,ph,auto){const p={t:'tilt',d,auto,g0:cp(S.g),M0:cp(S.M)};S.g=turn(S.g,d);S.M=turn(S.M,d);p.g=cp(S.g);p.M=cp(S.M);ph.push(p);resolve(S,ph)}
+function rotate(S,d,ph,auto){S._tiltAction=!auto;const p={t:'tilt',d,auto,g0:cp(S.g),M0:cp(S.M)};S.g=turn(S.g,d);S.M=turn(S.M,d);p.g=cp(S.g);p.M=cp(S.M);ph.push(p);resolve(S,ph);S._tiltAction=false}
 function check(S){if(S.over)return;if(done(S)){S.over=S.won=true;return}
   if(S.used>=S.D.moves){S.over=true;S.why='moves'}else if(!S.tilt&&!moves(S.g,S.cur).length){S.over=true;S.why='full'}}
 function place(S){
@@ -412,6 +425,7 @@ function place(S){
   stageUp(S,ph);check(S);return ph}
 function tilt(S,d){if(S.over||!S.tilt)return null;S.tilt--;const ph=[];rotate(S,d,ph);stageUp(S,ph);check(S);return ph}
 const stars=S=>S.used<=S.D.s3?3:S.used<=S.D.s2?2:1;
+const bonusGoal=S=>S.L>0&&S.L%5===0?{type:'chain',target:2,done:(S.chain||0)>=2}:S.L>0&&S.L%3===0?{type:'large',target:5,done:(S.bestGroup||0)>=5}:null;
 /* ---------- Güçlendiriciler ve kutlama ---------- */
 function hammer(S,r,c){const t=S.g[r]&&S.g[r][c];if(S.over||!t||t.k===CUP)return null;const ph=[];step(S,ph,1,[[r,c]]);resolve(S,ph);check(S);return ph}
 function shuffle(S){if(S.over)return null;const cells=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const t=S.g[r][c];if(isC(t)&&!t.ice)cells.push([r,c])}
@@ -445,7 +459,7 @@ function stageUp(S,ph){
     S.tilt=Math.min(MAXT,S.tilt+1);S.score+=100*S.stage;
     const st=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(S.g[r][c]&&S.g[r][c].k===STONE)st.push([r,c]);
     ph.push({t:'stage',n:S.stage,...snap(S)});if(st.length){step(S,ph,1,st);resolve(S,ph)}}}
-return {newEndless,eGoal,N,STONE,NAZAR,CUP,KANDIL,MUHUR,hammer,shuffle,extra,celebrate,MAXT,TEVERY,CHN,NEW,mk,cp,groups,land,moves,spin,pw,free,level,newGame,place,tilt,rem,done,stars,setUid:n=>{uid=n}};
+return {newEndless,eGoal,N,STONE,NAZAR,CUP,KANDIL,MUHUR,hammer,shuffle,extra,celebrate,MAXT,TEVERY,CHN,NEW,mk,cp,groups,land,moves,spin,pw,free,level,newGame,place,tilt,rem,done,stars,bonusGoal,newPiece:piece,setUid:n=>{uid=n}};
 })();
 </script>
 
@@ -458,7 +472,7 @@ const {N,STONE,NAZAR,CUP,KANDIL,MUHUR}=R,$=i=>document.getElementById(i);
 const KEY='devril-v2',mem={};
 const load=k=>{try{const v=localStorage.getItem(KEY+k);return v==null?mem[k]??null:JSON.parse(v)}catch(e){return mem[k]??null}};
 const save=(k,v)=>{mem[k]=v;try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
-let prog=load('prog');if(!prog||!prog.st)prog={st:Array(100).fill(0),sc:Array(100).fill(0)};if(prog.coin==null)prog.coin=150;
+let prog=load('prog');if(!prog||!prog.st)prog={st:Array(100).fill(0),sc:Array(100).fill(0)};if(prog.coin==null)prog.coin=150;if(!Array.isArray(prog.bonus))prog.bonus=Array(100).fill(false);
 const PRICE={ham:30,shf:40,more:60};
 const savedVolume=load('volume');let volume=typeof savedVolume==='number'&&savedVolume>=0&&savedVolume<=100?Math.round(savedVolume):100;
 let sound=load('snd')!==false,S=null,V=null,busy=false,hover=true;
@@ -1086,7 +1100,8 @@ function idle(){
 function goalsUI(){
   const el=$('goals');el.innerHTML='';
   if(S.D.endless){el.innerHTML='<div class="eb2"><span id="eTx"></span><div class="bar"><i id="eBar"></i></div></div>';return}
-  S.D.goals.forEach((q,i)=>{const d=document.createElement('div');d.className='gl';d.title=gText(q);d.append(ico(gIcon(q),30));const b=document.createElement('span');b.id='g'+i;d.append(b);el.append(d)})}
+  S.D.goals.forEach((q,i)=>{const d=document.createElement('div');d.className='gl';d.title=gText(q);d.append(ico(gIcon(q),30));const b=document.createElement('span');b.id='g'+i;d.append(b);el.append(d)});
+  const bonus=R.bonusGoal(S);if(bonus){const e=document.createElement('div');e.id='bonusGoal';e.textContent='★ Ek görev: '+(bonus.type==='chain'?'2 zincir yap':'5 taşlık eşleşme yap');el.append(e)}}
 function hud(){
   if(!S)return;
   const E=S.D.endless;$('boost').hidden=E;$('mvL').textContent=E?t('stage'):t('moves');
@@ -1096,6 +1111,7 @@ function hud(){
     $('eTx').textContent=t('nextStage',{a:Math.min(V.eg,G),b:G})+(b?' · '+t('recordX',{x:fmt(Math.max(b,V.sc))}):'')}
   $('score').textContent=fmt(V.sc);$('gold').innerHTML=coin(15)+fmt(prog.coin);
   $('bHam').className='bo'+(ham?' on':'')+(prog.coin<PRICE.ham?' no':'');$('bShf').className='bo'+(prog.coin<PRICE.shf?' no':'');
+  const bonus=R.bonusGoal(S);const bonusEl=$('bonusGoal');if(bonusEl&&bonus)bonusEl.textContent=(bonus.done?'✓ ':'★ ')+'Ek görev: '+(bonus.type==='chain'?'2 zincir yap':'5 taşlık eşleşme yap');
   V.rem.forEach((n,i)=>{const e=$('g'+i);if(!e)return;e.textContent=n?n:'✓';e.parentNode.classList.toggle('ok',!n)});
   [...$('pDots').children].forEach((e,i)=>e.classList.toggle('on',i<V.tilt));$('pDots').setAttribute('aria-label',t('tiltCount',{a:V.tilt,b:R.MAXT}));
   const tb=$('tBar'),full=V.tilt>=R.MAXT,pc=full?100:Math.round(V.charge/R.TEVERY*100);
@@ -1103,19 +1119,50 @@ function hud(){
   const stuck=!S.over&&!busy&&!R.moves(S.g,S.cur).length;
   for(const b of['bL','bR']){const e=$(b);e.classList.toggle('off',!V.tilt);e.classList.toggle('need',!!V.tilt&&stuck);e.setAttribute('aria-disabled',!V.tilt)}}
 const fromS=()=>({g:S.g,M:S.M,sc:S.score,rem:R.rem(S),tilt:S.tilt,charge:S.charge,left:S.D.moves-S.used,st:S.stage,eg:S.eGot});
-let recSaid=false;
+let recSaid=false,undoSnapshot=null,undoUsed=false,holdUsed=false,heldPiece=null;
+const cloneGame=()=>JSON.parse(JSON.stringify(S));
+function updateStrategy(){if(!S)return;
+  $('bHold').disabled=busy||S.over||holdUsed;
+  $('bUndo').disabled=busy||S.over||undoUsed||!undoSnapshot;
+  $('bHint').disabled=busy||S.over;
+  $('bHold').innerHTML='⇄ Sakla <small>'+(holdUsed?'0':'1')+'</small>';
+  $('bUndo').innerHTML='↶ Geri al <small>'+(undoUsed?'0':'1')+'</small>';
+}
+function holdPiece(){if(!S||busy||S.over||holdUsed)return;
+  const old=S.cur;S.cur=heldPiece||S.next;heldPiece=old;
+  if(S.cur===S.next)S.next=R.newPiece(S);
+  S.col=Math.min(S.col,R.N-R.pw(S.cur));holdUsed=true;drawNext();updateStrategy();msg('Taş değiştirildi',900)}
+function undoMove(){if(!undoSnapshot||undoUsed||!S||busy||S.over)return;
+  S=undoSnapshot;undoSnapshot=null;undoUsed=true;V=fromS();px=S.col;ang=0;parts=[];pops=[];off.clear();scl.clear();hud();drawNext();updateStrategy();msg('Hamle geri alındı',900)}
+function hintMove(){if(!S||busy||S.over)return;
+  let best=null;let p=S.cur;
+  for(let o=0;o<4;o++){
+    for(let c=0;c<=R.N-R.pw(p);c++){
+      const landing=R.land(S.g,p,c);if(!landing)continue;
+      const g=S.g.map(row=>row.map(t=>t?{...t}:null));
+      for(const q of landing)g[q.r][q.c]={k:q.k};
+      const gs=R.groups(g),score=gs.reduce((a,b)=>a+b.length*b.length,0);
+      if(!best||score>best.score)best={o,c,score};
+    }
+    p=R.spin(p);
+  }
+  if(!best){msg('Uygun yer yok; tepsiyi çevirmeyi dene',1800);return}
+  for(let i=0;i<best.o;i++)S.cur=R.spin(S.cur);
+  S.col=best.c;hover=true;msg(best.score?'Önerilen eşleşme gösterildi':'Olası yer gösterildi',1800);
+}
+$('bHold').onclick=holdPiece;$('bUndo').onclick=undoMove;$('bHint').onclick=hintMove;
 
 /* ---------- Oyun akışı ---------- */
 async function play(){
   if(busy||!S||S.over)return;
-  const ph=R.place(S);
+  const snapshot=cloneGame();const ph=R.place(S);
   if(!ph){if(!calm)shake=6;note(0,0,'sine',.12,.12);msg(t('mNoFit'),1200);return}
-  busy=true;V.left=S.D.moves-S.used;hud();
+  undoSnapshot=snapshot;busy=true;V.left=S.D.moves-S.used;hud();updateStrategy();
   await run(ph);finish()}
 async function tiltIt(d){
   if(busy||!S||S.over)return;
   if(!S.tilt){msg(t('mNoTilt'),1600);return}
-  busy=true;const ph=R.tilt(S,d);V.tilt=S.tilt;hud();await run(ph);finish()}
+  undoSnapshot=cloneGame();busy=true;const ph=R.tilt(S,d);V.tilt=S.tilt;hud();await run(ph);finish()}
 // Yeni çevirme hakkı: çubuk dolup parlar, yuva büyür, çevirme düğmeleri ışıldar. Hiçbir şeyi engellemez.
 let barLock=false,barT;
 function gainFx(n){
@@ -1125,7 +1172,7 @@ function gainFx(n){
   barT=setTimeout(()=>{barLock=false;tb.classList.add('nt');tb.classList.remove('gain');hud();requestAnimationFrame(()=>requestAnimationFrame(()=>tb.classList.remove('nt')))},calm?0:700);
   setTimeout(()=>{dot&&dot.classList.remove('new');$('bL').classList.remove('glow');$('bR').classList.remove('glow')},1400);
   say(t('sTilt'),.6,N>>1,30,'#8fe9ee');[4,7,11].forEach((i,j)=>note(i,j*.06,'sine',.1,.3));buzz([15,40,15])}
-function finish(){busy=false;if(S.tilt>V.tilt)gainFx(S.tilt);Object.assign(V,fromS());hud();drawNext();idle();if(S.D.endless)save('endless',S.over?null:S);if(S.over)end()}
+function finish(){busy=false;if(S.tilt>V.tilt)gainFx(S.tilt);Object.assign(V,fromS());hud();drawNext();updateStrategy();idle();if(S.D.endless)save('endless',S.over?null:S);if(S.over)end()}
 let rotA=null;
 function handCenter(){const ph=Math.max(...S.cur.map(q=>q.y))+1,p=S.cur.map(q=>[fr+(px+q.x+.5)*cell,top-(ph-q.y-.5)*cell-3]);return[p.reduce((a,q)=>a+q[0],0)/p.length,p.reduce((a,q)=>a+q[1],0)/p.length]}
 const rot=()=>{if(busy||!S||S.over)return;rotA={t:performance.now(),o:handCenter()};S.cur=R.spin(S.cur);S.col=Math.min(S.col,N-pw(S.cur));note(1,0,'sine',.07,.08);hover=true};
@@ -1140,14 +1187,15 @@ async function end(){
       <p style="text-align:center">${t('eSummary',{s:S.stage,m:S.used})}${S.chain>1?t('longestChain',{c:S.chain}):''}.${!rec?'<br>'+t('yourRecord',{x:fmt(best.sc)}):''}</p>${gain?`<p class="gain">${coin(22)}${t('gain',{n:gain})}</p>`:''}`,
       [[t('playAgain'),()=>begin(R.newEndless())],[t('toMap'),showMap,1]]);return}
   if(S.won){
-    busy=true;const st=R.stars(S);[0,4,7,12].forEach((i,j)=>note(i,j*.09,'triangle',.15,.4));say(t('sDone'),3,N>>1,64,'#ffd23f');await wait(700);
+    busy=true;const st=R.stars(S);const performance={chain:S.chain||0,group:S.bestGroup||0,tilt:S.tiltCombos||0,left:Math.max(0,S.D.moves-S.used)};const challenge=R.bonusGoal(S);[0,4,7,12].forEach((i,j)=>note(i,j*.09,'triangle',.15,.4));say(t('sDone'),3,N>>1,64,'#ffd23f');await wait(700);
     if(S.D.moves>S.used){msg(t('mCelebrate'));spd=.55;await run(R.celebrate(S));spd=1;await wait(300)}
     V.left=0;V.sc=S.score;hud();msg('');busy=false;
-    const gain=st*10+(prog.st[L-1]?0:20);prog.coin+=gain;
+    const bonusCoins=challenge&&challenge.done&&!prog.bonus[L-1]?15:0;if(bonusCoins)prog.bonus[L-1]=true;
+    const gain=st*10+(prog.st[L-1]?0:20)+bonusCoins;prog.coin+=gain;
     prog.st[L-1]=Math.max(prog.st[L-1],st);prog.sc[L-1]=Math.max(prog.sc[L-1],S.score);save('prog',prog);hud();
     const last=L===100;
     open(`<h2 id="dT">${last?t('lastDone'):t('levelDone',{n:L})}</h2><div class="stars">${[1,2,3].map(i=>star(i<=st)).join('')}</div>
-      <div class="n" style="text-align:center">${fmt(S.score)}</div><p style="text-align:center">${last?t('allDone'):t('finishedIn',{m:S.used})+(S.chain>2?t('longestChain',{c:S.chain}):'')+'.'}${st<3?'<br>'+t('threeStar'):''}</p><p class="gain">${coin(22)}${t('gain',{n:gain})}</p>`,
+      <div class="n" style="text-align:center">${fmt(S.score)}</div><div class="perf"><span>En uzun zincir: x${performance.chain}</span><span>En büyük eşleşme: ${performance.group}</span><span>Kalan hamle: ${performance.left}</span><span>Tilt kombosu: ${performance.tilt}</span></div>${challenge?`<p style="text-align:center">${challenge.done?'✓ Ek görev tamamlandı'+(bonusCoins?': +15 altın':''):'Ek görev tamamlanamadı'}</p>`:''}<p style="text-align:center">${last?t('allDone'):t('finishedIn',{m:S.used})+(S.chain>2?t('longestChain',{c:S.chain}):'')+'.'}${st<3?'<br>'+t('threeStar'):''}</p><p class="gain">${coin(22)}${t('gain',{n:gain})}</p>`,
       last?[[t('toMap'),showMap]]:[[t('nextLevel'),()=>pre(L+1)],[t('toMap'),showMap,1]]);
   }else{
     [5,4,2,0].forEach((i,j)=>note(i,j*.16,'triangle',.14,.4));
@@ -1166,8 +1214,8 @@ function toggleHam(){if(busy||!S||S.over)return;if(!ham&&prog.coin<PRICE.ham){ms
   ham=!ham;hamCell=null;hud();ham?msg(t('mHam')):idle()}
 function start(L){begin(R.newGame(L))}
 function begin(s){
-  barLock=false;clearTimeout(barT);ham=false;hamCell=null;recSaid=false;S=s;V=fromS();busy=false;px=S.col;ang=0;parts=[];pops=[];off.clear();scl.clear();
-  $('map').hidden=true;$('app').hidden=false;setMusicMode('game');goalsUI();size();hud();drawNext();idle();cv.focus({preventScroll:true})}
+  barLock=false;clearTimeout(barT);ham=false;hamCell=null;recSaid=false;undoSnapshot=null;undoUsed=false;holdUsed=false;heldPiece=null;S=s;V=fromS();busy=false;px=S.col;ang=0;parts=[];pops=[];off.clear();scl.clear();
+  $('map').hidden=true;$('app').hidden=false;setMusicMode('game');goalsUI();size();hud();drawNext();updateStrategy();idle();cv.focus({preventScroll:true})}
 
 /* ---------- Harita ---------- */
 const coin=n=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12.6" r="10.4" fill="#bf7d0c"/><circle cx="12" cy="11.6" r="10" fill="#f6c445"/><circle cx="12" cy="11.6" r="6.8" fill="none" stroke="#fff2c2" stroke-width="1.3"/><path d="M12 7.6l4 4-4 4-4-4z" fill="#bf7d0c"/></svg>`;
@@ -1208,6 +1256,7 @@ function pre(L){
     ${I?`<div class="new"><i data-ic="${I[0]}" data-px="48"></i><p><b>${t('newX',{x:I[1]})}</b> ${I[2]}</p></div>`:''}
     <ul>${D.goals.map(q=>`<li><i data-ic="${gIcon(q)}"></i>${gText(q)}</li>`).join('')}
     <li><b style="font:400 30px/1 Lalezar,sans-serif;width:34px;text-align:center;color:#c9351f">${D.moves}</b>${t('withinMoves')}</li></ul>
+    ${L%5===0?'<p>★ Ek görev: 2 zincir yap (+15 altın, ilk tamamlamada)</p>':L%3===0?'<p>★ Ek görev: 5 taşlık eşleşme yap (+15 altın, ilk tamamlamada)</p>':''}
     ${D.fuses&&!D.intro?'<p>'+t('fuseWarn')+'</p>':''}${D.wind&&!D.intro?'<p>'+t('windWarn')+'</p>':''}`,
     [[t('start'),()=>start(L)],[t('toMap'),showMap,1]]);
 }
@@ -1276,7 +1325,7 @@ addEventListener('keydown',e=>{
 /* ---------- Başlat ---------- */
 function boot(d){
   applyLang(pickLang());
-  $('buildVersion').textContent='v1.0.24';
+  $('buildVersion').textContent='v1.0.25';
   snd();new ResizeObserver(size).observe($('stage'));requestAnimationFrame(frame);
   document.fonts&&document.fonts.load('20px Lalezar').then(()=>{size()}).catch(()=>{});
   const s=d&&d.S;
