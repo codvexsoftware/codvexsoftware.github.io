@@ -3,6 +3,9 @@
 <title>Devril çini bulmacası</title>
 <meta name="claude:search" content="Devril, 100 bölümlük çini desenli bir blok ve renk eşleştirme bulmacası. Oyuncu taşları 9x9 tepsiye bırakır, aynı desenden dört taşı patlatır, tepsiyi çevirerek zincir kurar ve sınırlı hamlede bölüm hedeflerini tamamlar. Haritada on bölge, yıldızlar, kandil, nazar ve mühür gibi özel taşlar, çekiç ve karıştır güçlendiricileri, fincan, buz, altın kare, kaya, fitil ve rüzgâr engelleri var. Candy Crush ve Tetris tarzı bölümlü bulmaca oyunu.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{color-scheme:light;--bg:#1c3fa8;--deep:#122a78;--ink:#fff;--red:#e0442f;--tq:#17a3ad;--gold:#f6c445;--paper:#f7faf8}
@@ -63,9 +66,10 @@ h1{font-size:36px;flex:1;padding-top:4px}
 .gl.ok{background:var(--tq)}
 #nx{text-align:center;font-size:12px}
 #next{width:60px;height:52px;display:block;background:var(--paper);border-radius:12px}
-#stage{flex:1;min-height:0;display:grid;place-items:center}
+#stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 #cv{display:block;touch-action:none;cursor:pointer;outline:0}
-#msg{min-height:22px;text-align:center;font-size:15px}
+#buildVersion{font:600 10px/1.1 monospace;color:rgba(255,255,255,.65);text-align:center;flex:none;letter-spacing:.02em}
+#msg{min-height:22px;text-align:center;font-size:15px;width:100%;flex:none}
 #row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
 #row b{font:400 22px/1 Lalezar,sans-serif;font-variant-numeric:tabular-nums}
 #row .sc{display:grid;gap:2px}#gold{display:flex;align-items:center;gap:4px;font-size:14px}
@@ -193,8 +197,7 @@ footer{gap:8px}footer button{height:52px;font-size:16px}
 </header>
 <div class="volume-row"><label class="volume-control"><span data-t="volume">Ses seviyesi</span><input class="volume" type="range" min="0" max="100" step="1" value="100" data-ta="volume" aria-label="Ses seviyesi"><output class="volume-value">100%</output></label></div>
 <div id="hud"><div class="mv" id="mvB"><span id="mvL">Hamle</span><b id="left">0</b></div><div id="goals" data-ta="goals" aria-label="Hedefler"></div><div id="nx"><span data-t="next">Sıradaki</span><canvas id="next"></canvas></div></div>
-<div id="stage"><canvas id="cv" tabindex="0" role="application" data-ta="board" aria-label="Oyun tepsisi. Sol ve sağ ok taşır, yukarı ok döndürür, boşluk bırakır, Q ve E tepsiyi çevirir."></canvas></div>
-<div id="msg" aria-live="polite"></div>
+<div id="stage"><canvas id="cv" tabindex="0" role="application" data-ta="board" aria-label="Oyun tepsisi. Sol ve sağ ok taşır, yukarı ok döndürür, boşluk bırakır, Q ve E tepsiyi çevirir."></canvas><div id="msg" aria-live="polite"></div></div>
 <div id="row"><div class="sc"><span><span data-t="score">Puan</span> <b id="score">0</b></span><span id="gold"></span></div>
 <div id="boost"><button id="bHam" class="bo" data-ta="hamAria" data-p="ham" aria-label="Çekiç: dokunduğun taşı kırar, 30 altın"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 2.6l7.8 7.8-2.8 2.8-2.1-2.1-9 9a2.200 2.200 0 0 1-3.100-3.100l9-9-2.600-2.600z"/></svg><small>30</small></button><button id="bShf" class="bo" data-ta="shfAria" data-p="shf" aria-label="Karıştır: desenleri yeniden dağıtır, 40 altın"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3.500c4.500 0 6.500 10 11 10H21M3 17h3.500c1.700 0 3-1.500 4-3.300M14 9.600C15 8 16.200 7 17.500 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><small>40</small></button></div>
 <div id="pips"><div class="pl"><span data-t="tilt">Çevirme</span><span class="dots" id="pDots" role="img" aria-label="Çevirme hakkı"><i></i><i></i><i></i></span></div><div class="tb" id="tBar" role="progressbar" data-ta="tiltNext" aria-label="Sonraki çevirme hakkı" aria-valuemin="0" aria-valuemax="100"><i></i></div></div></div>
@@ -203,11 +206,41 @@ footer{gap:8px}footer button{height:52px;font-size:16px}
 <button id="bRot" data-ta="rotAria" aria-label="Elindeki taşı saat yönünde döndür"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><rect x="7.2" y="10.4" width="4.2" height="4.2" rx="1" fill="currentColor" stroke="none"/><rect x="12.6" y="10.4" width="4.2" height="4.2" rx="1" fill="currentColor" stroke="none" opacity=".5"/></svg><span data-t="rotate">Döndür</span></button>
 <button id="bR" data-ta="rightAria" aria-label="Tepsiyi sağa çevir"><span data-t="right">Sağa</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18A8.5 8.5 0 0 1 18.5 9M20 3.5V9.5h-6"/></svg></button>
 </footer>
+<div id="buildVersion" aria-label="Test sürüm numarası">v...</div>
 </div>
 
 <div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dT"><div id="card"></div></div>
 
 <script>
+
+/* Yayın sürümü Actions tarafından güncellenir; oyun kayıtları korunur. */
+if(typeof window!=='undefined'){
+window.DEVRIL_BUILD='01000b796282f1299451f7e2ab7c95c439f6a2cc';
+(function(){
+  if(!/^https:\/\/codvexsoftware\.github\.io\/devril\/?/.test(location.href))return;
+  let checking=false;
+  async function checkVersion(){
+    if(checking||document.visibilityState==='hidden')return;
+    checking=true;
+    try{
+      const u=new URL(location.href);u.searchParams.set('_check',String(Date.now()));
+      const response=await fetch(u.href,{cache:'no-store'});
+      if(response.ok){
+        const html=await response.text();
+        const match=html.match(/window\.DEVRIL_BUILD='([^']+)'/);
+        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='01000b796282f1299451f7e2ab7c95c439f6a2cc'){
+          const next=new URL(location.href);next.searchParams.set('v',match[1]);next.searchParams.delete('_check');
+          location.replace(next.href);
+        }
+      }
+    }catch(e){}finally{checking=false}
+  }
+  window.addEventListener('pageshow',()=>{checkVersion()});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkVersion()});
+  window.addEventListener('focus',checkVersion);
+})();
+}
+
 // Devril oyun kuralları. Ekrandan bağımsızdır; tools/calibrate.js ve testler de bu dosyayı kullanır.
 // CAL: her bölüm için [tepsi düzeni, hamle sınırı, 3 yıldız sınırı, 2 yıldız sınırı]. tools/calibrate.js üretir.
 const CAL=/*CAL*/[[0,13,5,9],[0,12,5,7],[0,25,12,18],[0,20,9,14],[0,14,7,9],[0,12,5,7],[0,16,7,11],[0,18,8,13],[0,20,13,14],[0,32,17,26],[0,28,14,23],[1,21,10,19],[2,35,18,29],[0,16,7,11],[0,11,4,8],[0,1,0,0],[2,23,11,14],[0,1,0,0],[1,33,17,33],[3,32,22,26],[0,20,13,16],[1,37,19,33],[1,6,2,3],[0,23,11,23],[1,30,15,22],[0,35,18,30],[2,22,12,16],[0,30,15,26],[1,48,31,41],[2,36,27,33],[0,12,6,9],[1,25,16,21],[3,30,18,25],[1,23,14,19],[2,24,13,20],[0,19,10,15],[0,38,20,37],[0,20,13,16],[0,25,15,21],[0,40,22,40],[0,28,14,24],[0,24,14,20],[0,24,15,24],[0,31,18,27],[0,17,11,15],[0,29,18,25],[1,27,18,23],[0,28,20,25],[0,16,11,14],[1,30,24,27],[2,23,12,20],[2,28,20,26],[5,34,23,29],[4,37,28,35],[5,37,28,37],[2,33,22,33],[2,16,9,14],[5,34,22,34],[2,28,19,25],[0,45,35,45],[0,21,13,21],[1,34,25,32],[1,45,33,44],[0,29,20,28],[2,32,19,32],[0,30,20,27],[0,29,23,29],[2,29,23,27],[0,37,27,37],[0,44,33,44],[0,44,36,44],[0,22,15,22],[0,15,10,15],[1,42,32,42],[0,39,29,39],[11,71,57,71],[1,42,35,42],[0,12,7,12],[2,42,30,42],[0,43,37,43],[0,23,19,23],[0,43,33,43],[1,36,30,36],[2,34,29,34],[0,23,17,23],[4,33,25,33],[0,36,30,36],[3,24,19,24],[0,36,31,36],[3,45,41,45],[1,39,34,39],[0,51,42,51],[3,28,24,28],[0,39,32,39],[1,9,7,9],[1,28,24,28],[0,36,32,36],[0,39,33,39],[0,27,23,27],[5,44,40,44]]/*CALEND*/;
@@ -841,10 +874,11 @@ let cell=40,fr=14,top=90,W=300,H=400,dpr=1,spr={};
 let ang=0,shake=0,parts=[],pops=[],off=new Map(),scl=new Map(),flash=[],px=4;
 function size(){
   const b=$('stage').getBoundingClientRect();if(b.width<50)return;dpr=dprN();
+  const availableHeight=Math.max(0,b.height-$('msg').getBoundingClientRect().height-4);
   const compact=window.matchMedia('(max-width:600px) and (orientation:portrait)').matches;
    fr=compact?6:14;
    const lead=compact?2.15:2.05;
-   cell=Math.max(18,Math.floor(Math.min((b.width-fr*2)/N,(b.height-fr*2)/(N+lead))));top=Math.round(cell*lead);
+   cell=Math.max(18,Math.floor(Math.min((b.width-fr*2)/N,(availableHeight-fr*2)/(N+lead))));top=Math.round(cell*lead);
   W=cell*N+fr*2;H=top+cell*N+fr*2;
   cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';
   spr={};for(const k of[0,1,2,3,4,'s1','s2',NAZAR,CUP,KANDIL,MUHUR,'ice']){const c=document.createElement('canvas');c.width=c.height=Math.ceil(cell*dpr);const y=c.getContext('2d');y.translate(c.width/2,c.width/2);art(y,k,c.width);spr[k]=c}
@@ -1174,6 +1208,7 @@ addEventListener('keydown',e=>{
 /* ---------- Başlat ---------- */
 function boot(d){
   applyLang(pickLang());
+  $('buildVersion').textContent='v1.0.18';
   snd();new ResizeObserver(size).observe($('stage'));requestAnimationFrame(frame);
   document.fonts&&document.fonts.load('20px Lalezar').then(()=>{size()}).catch(()=>{});
   const s=d&&d.S;
