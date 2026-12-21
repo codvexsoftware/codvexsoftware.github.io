@@ -566,15 +566,11 @@ function frame(t){
   const pulse=calm?.5:.5+.5*Math.sin(t/130),G=V.g,M=V.M;
   x.save();x.translate(cx,cy);const z=1/(Math.abs(Math.cos(ang))+Math.abs(Math.sin(ang)));x.scale(z,z);x.rotate(ang);
   const h=B/2+fr;
-  x.fillStyle='#0c1f5c';
-   // Üst kenar açık: yalnızca yan ve alt çerçeveyi çiz. Taşların hareket alanına dokunma.
-   x.fillRect(-h,-B/2,fr,B/2+h);
-   x.fillRect(B/2,-B/2,fr,B/2+h);
-   x.fillRect(-h,B/2,B+fr*2,fr);
+  x.fillStyle='#0c1f5c';x.beginPath();x.roundRect(-h,-h,h*2,h*2,18);x.fill();
   x.fillStyle='#fff';for(let i=0;i<4;i++){x.save();x.rotate(i*Math.PI/2);for(let j=0;j<N*2-1;j++){if(i===0)continue;const q=-B/2+cell/2*(j+1);x.beginPath();x.arc(q,-h+fr/2,j%2?2.6:1.5,0,7);x.fill()}x.restore()}
   x.fillStyle='#f7faf8';x.beginPath();x.roundRect(-B/2,-B/2,B,B,8);x.fill();
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){const m=M[r][c];x.fillStyle=m?(m>1?'#e8a317':'#f6c445'):(r+c)%2?'#e3ecf1':'';if(x.fillStyle&&(m||(r+c)%2))x.fillRect(-B/2+c*cell,-B/2+r*cell,cell,cell)}
-  if(ready&&hover){x.fillStyle='rgba(36,80,200,.12)';x.fillRect(-B/2+S.col*cell,-B/2,pw(S.cur)*cell,B)}
+  // Seçili sütunu kaplayan yarı saydam görsel katman kaldırıldı.
   x.save();x.beginPath();x.rect(-B/2,-B/2-(ang?0:cell*3),B,B+(ang?0:cell*3));x.clip();
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){const q=G[r][c];if(!q)continue;
     const y=off.has(q.id)?off.get(q.id):r,s=scl.has(q.id)?scl.get(q.id):1,hi=pre.hit.has(r*N+c);
