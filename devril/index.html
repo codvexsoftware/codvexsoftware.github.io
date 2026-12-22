@@ -216,6 +216,7 @@ footer{gap:8px}footer button{height:52px;font-size:16px}
 [dir=rtl] .nodes{direction:ltr}
 /* Arapça: sayfa sağdan sola, ama tepsi ve Sola/Sağa düğmeleri yerinde kalır */
 [dir=rtl] footer,[dir=rtl] #stage{direction:ltr}
+[dir=rtl] .home-logo,[dir=rtl] #mapTop{direction:ltr;unicode-bidi:isolate}
 [dir=rtl] footer span{direction:rtl}
 [lang=ar] body{font-family:'Nunito Sans',system-ui,'Segoe UI','Noto Sans Arabic','Geeza Pro',Tahoma,sans-serif}
 
@@ -376,8 +377,8 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 <button class="ic daily" id="mDaily" data-ta="dailyBtn" aria-label="Günlük"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><path d="M2.5 9h19M12 9v11.5"/><path d="M12 9c-2-4.5-6.5-4.5-6.5-2S9 9 12 9zm0 0c2-4.5 6.5-4.5 6.5-2S15 9 12 9z"/></svg></button>
 <button class="ic" id="mHelp" data-ta="help" aria-label="Nasıl oynanır"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 8.5a4 4 0 1 1 5.6 3.7c-1.1.5-1.6 1.2-1.6 2.3M12 19.5v.01"/></svg></button>
 <button class="ic snd" data-ta="sound" aria-label="Ses" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
-<div class="volume-row"><button class="langb" id="mLang" data-ta="language" aria-label="Dil"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3.2 3 15.8 0 19M12 2.5c-3 3.2-3 15.8 0 19"/></svg><span id="mLangC">TR</span></button><label class="volume-control"><span data-t="volume">Ses seviyesi</span><input class="volume" type="range" min="0" max="100" step="1" value="100" data-ta="volume" aria-label="Ses seviyesi"><output class="volume-value">100%</output></label><label class="volume-control music-control"><span data-music-label>Müzik</span><input class="volume music-volume" type="range" min="0" max="100" step="1" value="65" aria-label="Müzik"><output class="music-volume-value">65%</output></label></div>
-<div class="map-stats" aria-label="Oyun ilerlemesi ve puan"><span class="tot" id="tot"></span><span class="tot" id="coins"></span></div>
+<div class="volume-row"><button class="langb" id="mLang" data-ta="language" aria-label="Dil"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3.2 3 15.8 0 19M12 2.5c-3 3.2-3 15.8 0 19"/></svg><span id="mLangC">TR</span></button><label class="volume-control"><span data-t="volume">Ses seviyesi</span><input class="volume" type="range" min="0" max="100" step="1" value="100" data-ta="volume" aria-label="Ses seviyesi"><output class="volume-value">100%</output></label><label class="volume-control music-control"><span data-music-label data-t="homeMusic">Müzik</span><input class="volume music-volume" type="range" min="0" max="100" step="1" value="65" data-ta="homeMusic" aria-label="Müzik"><output class="music-volume-value">65%</output></label></div>
+<div class="map-stats" data-ta="progAria" aria-label="Oyun ilerlemesi ve puan"><span class="tot" id="tot"></span><span class="tot" id="coins"></span></div>
 <div id="chaps"><div class="ch"><h2>Oyun burada açılmıyor</h2><p style="margin-top:8px">Bu önizleme oyunu çalıştıramaz. Oyunu Claude uygulamasında ya da tarayıcıda (Safari, Chrome) aç.</p></div></div>
 </div>
 <button id="mEnd" class="endb"><b data-t="endless">Sonsuz oyun</b><span id="mRec"></span></button>
@@ -391,10 +392,10 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 <button class="ic" id="bHelp" data-ta="help" aria-label="Nasıl oynanır"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 8.5a4 4 0 1 1 5.6 3.7c-1.1.5-1.6 1.2-1.6 2.3M12 19.5v.01"/></svg></button>
 <button class="ic" id="bNew" data-ta="restart" aria-label="Bölümü baştan başlat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4M19.5 3v4.5H15"/></svg></button>
 </header>
-<div class="volume-row"><label class="volume-control"><span data-t="volume">Ses seviyesi</span><input class="volume" type="range" min="0" max="100" step="1" value="100" data-ta="volume" aria-label="Ses seviyesi"><output class="volume-value">100%</output></label><label class="volume-control music-control"><span data-music-label>Müzik</span><input class="volume music-volume" type="range" min="0" max="100" step="1" value="65" aria-label="Müzik"><output class="music-volume-value">65%</output></label></div>
+<div class="volume-row"><label class="volume-control"><span data-t="volume">Ses seviyesi</span><input class="volume" type="range" min="0" max="100" step="1" value="100" data-ta="volume" aria-label="Ses seviyesi"><output class="volume-value">100%</output></label><label class="volume-control music-control"><span data-music-label data-t="homeMusic">Müzik</span><input class="volume music-volume" type="range" min="0" max="100" step="1" value="65" data-ta="homeMusic" aria-label="Müzik"><output class="music-volume-value">65%</output></label></div>
 <div id="hud"><div class="mv" id="mvB"><span id="mvL">Hamle</span><b id="left">0</b></div><div id="goals" data-ta="goals" aria-label="Hedefler"></div><div id="nx"><span data-t="next">Sıradaki</span><canvas id="next"></canvas></div></div>
 <div id="stage"><canvas id="cv" tabindex="0" role="application" data-ta="board" aria-label="Oyun tepsisi. Sol ve sağ ok taşır, yukarı ok döndürür, boşluk bırakır, Q ve E tepsiyi çevirir."></canvas><div id="msg" aria-live="polite"></div></div>
-<div id="tools"><div id="boost"><button id="bHam" class="bo" data-ta="hamAria" data-p="ham" aria-label="Çekiç: dokunduğun taşı kırar, 30 altın"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 2.6l7.8 7.8-2.8 2.8-2.1-2.1-9 9a2.200 2.200 0 0 1-3.100-3.100l9-9-2.600-2.600z"/></svg><small>30</small></button><button id="bShf" class="bo" data-ta="shfAria" data-p="shf" aria-label="Karıştır: desenleri yeniden dağıtır, 40 altın"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3.500c4.500 0 6.500 10 11 10H21M3 17h3.500c1.700 0 3-1.500 4-3.300M14 9.600C15 8 16.200 7 17.500 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><small>40</small></button></div><button id="bUndo" class="bo" type="button" aria-label="Son hamleyi geri al"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H4V2"/><path d="M4 7a9 9 0 1 1-1 8"/></svg><small>1</small></button></div>
+<div id="tools"><div id="boost"><button id="bHam" class="bo" data-ta="hamAria" data-p="ham" aria-label="Çekiç: dokunduğun taşı kırar, 30 altın"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 2.6l7.8 7.8-2.8 2.8-2.1-2.1-9 9a2.200 2.200 0 0 1-3.100-3.100l9-9-2.600-2.600z"/></svg><small>30</small></button><button id="bShf" class="bo" data-ta="shfAria" data-p="shf" aria-label="Karıştır: desenleri yeniden dağıtır, 40 altın"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3.500c4.500 0 6.500 10 11 10H21M3 17h3.500c1.700 0 3-1.500 4-3.300M14 9.600C15 8 16.200 7 17.500 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><small>40</small></button></div><button id="bUndo" class="bo" type="button" data-ta="undoAria" aria-label="Son hamleyi geri al"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H4V2"/><path d="M4 7a9 9 0 1 1-1 8"/></svg><small>1</small></button></div>
 <div id="row"><div class="sc"><span><span data-t="score">Puan</span> <b id="score">0</b></span><span id="gold"></span></div>
 <div id="pips"><div class="pl"><span data-t="tilt">Çevirme</span><span class="dots" id="pDots" role="img" aria-label="Çevirme hakkı"><i></i><i></i><i></i></span></div><div class="tb" id="tBar" role="progressbar" data-ta="tiltNext" aria-label="Sonraki çevirme hakkı" aria-valuemin="0" aria-valuemax="100"><i></i></div></div></div>
 <footer>
@@ -402,7 +403,7 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 <button id="bRot" data-ta="rotAria" aria-label="Elindeki taşı saat yönünde döndür"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><rect x="7.2" y="10.4" width="4.2" height="4.2" rx="1" fill="currentColor" stroke="none"/><rect x="12.6" y="10.4" width="4.2" height="4.2" rx="1" fill="currentColor" stroke="none" opacity=".5"/></svg><span data-t="rotate">Döndür</span></button>
 <button id="bR" data-ta="rightAria" aria-label="Tepsiyi sağa çevir"><span data-t="right">Sağa</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18A8.5 8.5 0 0 1 18.5 9M20 3.5V9.5h-6"/></svg></button>
 </footer>
-<div id="buildVersion" aria-label="Test sürüm numarası">v...</div>
+<div id="buildVersion" data-ta="buildAria" aria-label="Test sürüm numarası">v...</div>
 </div>
 
 <div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dT"><div id="card"></div></div>
@@ -411,7 +412,7 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 
 /* Yayın sürümü Actions tarafından güncellenir; oyun kayıtları korunur. */
 if(typeof window!=='undefined'){
-window.DEVRIL_BUILD='0bdc27ff7e0e51959f80edd72f72dd4e8e65e296';
+window.DEVRIL_BUILD='e62514fd8032b7c3216e654adf2311441f8ba1ff';
 (function(){
   if(!/^https:\/\/codvexsoftware\.github\.io\/devril\/?/.test(location.href))return;
   let checking=false;
@@ -424,7 +425,7 @@ window.DEVRIL_BUILD='0bdc27ff7e0e51959f80edd72f72dd4e8e65e296';
       if(response.ok){
         const html=await response.text();
         const match=html.match(/window\.DEVRIL_BUILD='([^']+)'/);
-        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='0bdc27ff7e0e51959f80edd72f72dd4e8e65e296'){
+        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='e62514fd8032b7c3216e654adf2311441f8ba1ff'){
           const next=new URL(location.href);next.searchParams.set('v',match[1]);next.searchParams.delete('_check');
           location.replace(next.href);
         }
@@ -439,7 +440,7 @@ window.DEVRIL_BUILD='0bdc27ff7e0e51959f80edd72f72dd4e8e65e296';
 
 // Devril oyun kuralları. Ekrandan bağımsızdır; tools/calibrate.js ve testler de bu dosyayı kullanır.
 // CAL: her bölüm için [tepsi düzeni, hamle sınırı, 3 yıldız sınırı, 2 yıldız sınırı]. tools/calibrate.js üretir.
-const CAL=/*CAL*/[[1,17,9,12],[0,12,6,10],[9,12,6,10],[4,15,8,11],[3,20,11,16],[2,14,7,10],[3,15,8,11],[0,14,7,11],[2,10,6,7],[1,16,10,13],[3,14,7,13],[2,18,10,16],[0,18,11,15],[0,15,8,12],[0,1,0,0],[5,20,11,18],[3,27,16,25],[8,26,15,26],[5,20,13,17],[0,23,16,22],[8,17,9,14],[2,20,11,20],[1,23,14,23],[8,20,14,20],[2,23,13,23],[8,21,12,20],[6,32,21,29],[5,15,9,14],[7,25,19,23],[0,30,23,30],[0,18,10,18],[8,32,20,31],[6,31,20,31],[0,29,21,28],[3,31,19,31],[2,21,12,21],[4,32,20,32],[2,24,18,23],[6,30,25,30],[6,32,28,32],[2,22,15,22],[4,30,23,30],[3,25,18,25],[8,27,19,27],[7,28,19,28],[2,23,18,21],[4,22,15,21],[8,30,23,30],[6,26,19,26],[3,34,29,34],[5,20,15,20],[4,38,25,38],[0,17,13,15],[8,19,14,19],[8,32,22,32],[2,41,35,41],[2,13,8,13],[7,18,14,18],[5,35,31,35],[8,36,32,36],[9,24,18,24],[5,33,23,33],[4,20,16,20],[2,31,26,31],[6,22,19,22],[0,24,20,24],[1,28,23,28],[5,12,10,12],[7,27,25,26],[7,34,32,34],[8,26,24,26],[6,36,32,36],[0,30,22,30],[0,1,0,0],[8,21,17,21],[9,31,28,31],[0,30,28,30],[7,19,17,19],[2,21,17,21],[0,44,44,44],[6,20,18,20],[4,35,33,35],[8,39,37,39],[7,33,31,33],[2,43,41,43],[9,8,6,8],[9,30,28,30],[6,28,26,28],[6,29,27,29],[0,55,55,55],[3,38,37,38],[1,27,26,27],[3,35,34,35],[6,43,41,43],[0,1,0,0],[2,31,30,31],[4,18,17,18],[3,35,34,35],[0,34,34,34],[3,29,29,29]]/*CALEND*/;
+const CAL=/*CAL*/[[1,17,9,12],[0,12,6,10],[9,12,6,10],[4,15,8,11],[3,20,11,16],[2,14,7,10],[3,15,8,11],[0,14,7,11],[2,10,6,7],[1,16,10,13],[3,14,7,13],[0,21,12,21],[0,18,11,15],[0,15,8,12],[5,15,8,15],[5,20,11,18],[3,27,16,25],[8,26,15,26],[5,20,13,17],[0,23,16,22],[8,17,9,14],[2,20,11,20],[1,23,14,23],[8,20,14,20],[2,23,13,23],[8,21,12,20],[6,32,21,29],[5,15,9,14],[7,25,19,23],[0,30,23,30],[0,18,10,18],[8,32,20,31],[6,31,20,31],[0,29,21,28],[3,31,19,31],[2,21,12,21],[4,32,20,32],[2,24,18,23],[12,25,16,25],[6,32,28,32],[2,22,15,22],[4,30,23,30],[3,25,18,25],[8,27,19,27],[7,28,19,28],[2,23,18,21],[4,22,15,21],[8,30,23,30],[6,26,19,26],[3,34,29,34],[5,20,15,20],[4,38,25,38],[0,17,13,15],[8,19,14,19],[8,32,22,32],[2,41,35,41],[2,13,8,13],[7,18,14,18],[5,35,31,35],[8,36,32,36],[9,24,18,24],[5,33,23,33],[4,20,16,20],[2,31,26,31],[6,22,19,22],[0,24,20,24],[1,28,23,28],[5,12,10,12],[7,27,25,26],[7,34,32,34],[8,26,24,26],[6,36,32,36],[0,30,22,30],[5,29,25,29],[8,21,17,21],[9,31,28,31],[0,30,28,30],[7,19,17,19],[2,21,17,21],[0,44,44,44],[6,20,18,20],[4,35,33,35],[8,39,37,39],[7,33,31,33],[2,43,41,43],[9,8,6,8],[9,30,28,30],[6,28,26,28],[6,29,27,29],[0,55,55,55],[3,38,37,38],[1,27,26,27],[3,35,34,35],[6,43,41,43],[3,43,43,43],[2,31,30,31],[4,18,17,18],[3,35,34,35],[0,34,34,34],[3,29,29,29]]/*CALEND*/;
 const R=(()=>{
 const N=9,NEED=4,NZ_AT=6,STONE=8,NAZAR=9,CUP=10,KANDIL=11,MUHUR=12,MAXT=3,TEVERY=18;
 const SPEC=t=>t&&(t.k===NAZAR||t.k===KANDIL||t.k===MUHUR);
@@ -1338,12 +1339,12 @@ function idle(){
   if(!a.length&&S.L===3&&S.used<6)a.push(t('mL3'));
   if(!a.length&&S.L<3&&S.used<4)a.push(t('mL1a'));
   if(!a.length&&S.L<3&&S.used<8)a.push(t('mL1b'));
-  msg(a.length?a.join(' · '):'Sütuna dokun: bırak · Kaydır: konumlandır / döndür')}
+  msg(a.length?a.join(' · '):t('idleHint'))}
 function goalsUI(){
   const el=$('goals');el.innerHTML='';
   if(S.D.endless){el.innerHTML='<div class="eb2"><span id="eTx"></span><div class="bar"><i id="eBar"></i></div></div>';return}
   S.D.goals.forEach((q,i)=>{const d=document.createElement('div');d.className='gl';d.title=gText(q);d.append(ico(gIcon(q),30));const b=document.createElement('span');b.id='g'+i;d.append(b);el.append(d)});
-  const bonus=R.bonusGoal(S);if(bonus){const e=document.createElement('div');e.id='bonusGoal';e.textContent='★ Ek görev: '+(bonus.type==='chain'?'2 zincir yap':'5 taşlık eşleşme yap');el.append(e)}}
+  const bonus=R.bonusGoal(S);if(bonus){const e=document.createElement('div');e.id='bonusGoal';e.textContent='★ '+t('bLabel',{x:t(bonus.type==='chain'?'bChain':'bBig')});el.append(e)}}
 function hud(){
   if(!S)return;
   const E=S.D.endless;$('boost').hidden=E;$('mvL').textContent=E?t('stage'):t('moves');
@@ -1353,7 +1354,7 @@ function hud(){
     $('eTx').textContent=t('nextStage',{a:Math.min(V.eg,G),b:G})+(b?' · '+t('recordX',{x:fmt(Math.max(b,V.sc))}):'')}
   $('score').textContent=fmt(V.sc);$('gold').innerHTML=coin(15)+fmt(prog.coin);
   $('bHam').className='bo'+(ham?' on':'')+(prog.coin<PRICE.ham?' no':'');$('bShf').className='bo'+(prog.coin<PRICE.shf?' no':'');
-  const bonus=R.bonusGoal(S);const bonusEl=$('bonusGoal');if(bonusEl&&bonus)bonusEl.textContent=(bonus.done?'✓ ':'★ ')+'Ek görev: '+(bonus.type==='chain'?'2 zincir yap':'5 taşlık eşleşme yap');
+  const bonus=R.bonusGoal(S);const bonusEl=$('bonusGoal');if(bonusEl&&bonus)bonusEl.textContent=(bonus.done?'✓ ':'★ ')+t('bLabel',{x:t(bonus.type==='chain'?'bChain':'bBig')});
   V.rem.forEach((n,i)=>{const e=$('g'+i);if(!e)return;e.textContent=n?n:'✓';e.parentNode.classList.toggle('ok',!n)});
   [...$('pDots').children].forEach((e,i)=>e.classList.toggle('on',i<V.tilt));$('pDots').setAttribute('aria-label',t('tiltCount',{a:V.tilt,b:R.MAXT}));
   const tb=$('tBar'),full=V.tilt>=R.MAXT,pc=full?100:Math.round(V.charge/R.TEVERY*100);
@@ -1368,7 +1369,7 @@ function updateStrategy(){if(!S)return;
   $('bUndo').querySelector('small').textContent=undoUsed?'0':'1';
 }
 function undoMove(){if(!undoSnapshot||undoUsed||!S||busy||S.over)return;
-  S=undoSnapshot;undoSnapshot=null;undoUsed=true;V=fromS();px=S.col;ang=0;parts=[];pops=[];off.clear();scl.clear();hud();drawNext();updateStrategy();msg('Hamle geri alındı',900)}
+  S=undoSnapshot;undoSnapshot=null;undoUsed=true;V=fromS();px=S.col;ang=0;parts=[];pops=[];off.clear();scl.clear();hud();drawNext();updateStrategy();msg(t('undone'),900)}
 $('bUndo').onclick=undoMove;
 
 /* ---------- Oyun akışı ---------- */
@@ -1414,7 +1415,7 @@ async function end(){
     prog.st[L-1]=Math.max(prog.st[L-1],st);prog.sc[L-1]=Math.max(prog.sc[L-1],S.score);save('prog',prog);hud();qTrack('win',1,st);
     const last=L===100;
     open(`<h2 id="dT">${last?t('lastDone'):t('levelDone',{n:L})}</h2><div class="stars">${[1,2,3].map(i=>star(i<=st)).join('')}</div>
-      <div class="n" style="text-align:center">${fmt(S.score)}</div><div class="perf"><span>En uzun zincir: x${performance.chain}</span><span>En büyük eşleşme: ${performance.group}</span><span>Kalan hamle: ${performance.left}</span><span>Tilt kombosu: ${performance.tilt}</span></div>${challenge?`<p style="text-align:center">${challenge.done?'✓ Ek görev tamamlandı'+(bonusCoins?': +15 altın':''):'Ek görev tamamlanamadı'}</p>`:''}<p style="text-align:center">${last?t('allDone'):t('finishedIn',{m:S.used})+(S.chain>2?t('longestChain',{c:S.chain}):'')+'.'}${st<3?'<br>'+t('threeStar'):''}</p><p class="gain">${coin(22)}${t('gain',{n:gain})}</p>`,
+      <div class="n" style="text-align:center">${fmt(S.score)}</div><div class="perf"><span>${t('pChain',{n:performance.chain})}</span><span>${t('pGroup',{n:performance.group})}</span><span>${t('pLeft',{n:performance.left})}</span><span>${t('pTilt',{n:performance.tilt})}</span></div>${challenge?`<p style="text-align:center">${challenge.done?'✓ '+t('bDone')+(bonusCoins?' · '+t('gain',{n:15}):''):t('bFail')}</p>`:''}<p style="text-align:center">${last?t('allDone'):t('finishedIn',{m:S.used})+(S.chain>2?t('longestChain',{c:S.chain}):'')+'.'}${st<3?'<br>'+t('threeStar'):''}</p><p class="gain">${coin(22)}${t('gain',{n:gain})}</p>`,
       last?[[t('toMap'),showMap]]:[[t('nextLevel'),()=>pre(L+1)],[t('toMap'),showMap,1]]);
   }else{
     [5,4,2,0].forEach((i,j)=>note(i,j*.16,'triangle',.14,.4));
@@ -1470,6 +1471,12 @@ Object.assign(I18N.ar,{dailyBtn:"يومي",dTitle:"المكافآت اليومي
  dStreak:"أيام متتالية: {n}",dQuests:"مهام اليوم",dAll:"أنهِ المهام الثلاث",dNew:"مهام جديدة بعد {h} س {m} د",sQuest:"اكتملت المهمة!",mQuest:"اكتملت المهمة! استلم مكافأتك من زر «يومي» في الخريطة.",
  q_win:"فُز بالمراحل: {n}",q_stars:"اجمع النجوم في المراحل: {n}",q_pop:"فجّر القطع: {n}",q_color:"فجّر {n} من {c}",q_tilt:"أمِل الصينية: {n} مرات",q_special:"اصنع قطعًا خاصة: {n}",
  q_chain:"اصنع سلسلة ×{n} في حركة واحدة",q_cup:"اجمع الفناجين: {n}",q_endless:"اجمع {n} نقطة في لعبة لانهائية واحدة"});
+Object.assign(I18N.tr,{"idleHint": "Sütuna dokun: bırak · Kaydır: konumlandır / döndür", "undone": "Hamle geri alındı", "bChain": "2 zincir yap", "bBig": "5 taşlık eşleşme yap", "bLabel": "Ek görev: {x}", "bDone": "Ek görev tamamlandı", "bFail": "Ek görev tamamlanamadı", "bCard": "Ek görev: {x} (+15 altın, ilk tamamlamada)", "pChain": "En uzun zincir: x{n}", "pGroup": "En büyük eşleşme: {n}", "pLeft": "Kalan hamle: {n}", "pTilt": "Devirme kombosu: {n}", "undoAria": "Son hamleyi geri al", "progAria": "Oyun ilerlemesi ve puan", "buildAria": "Test sürüm numarası"});
+Object.assign(I18N.en,{"idleHint": "Tap a column: drop · Swipe: aim / rotate", "undone": "Move undone", "bChain": "make 2 chains", "bBig": "make a 5-tile match", "bLabel": "Bonus goal: {x}", "bDone": "Bonus goal complete", "bFail": "Bonus goal missed", "bCard": "Bonus goal: {x} (+15 gold, first time only)", "pChain": "Longest chain: x{n}", "pGroup": "Biggest match: {n}", "pLeft": "Moves left: {n}", "pTilt": "Tilt combo: {n}", "undoAria": "Undo last move", "progAria": "Game progress and score", "buildAria": "Test build number"});
+Object.assign(I18N.de,{"idleHint": "Spalte antippen: fallen lassen · Wischen: zielen / drehen", "undone": "Zug rückgängig gemacht", "bChain": "2 Ketten schaffen", "bBig": "eine 5er-Kombination schaffen", "bLabel": "Bonusziel: {x}", "bDone": "Bonusziel geschafft", "bFail": "Bonusziel verpasst", "bCard": "Bonusziel: {x} (+15 Gold, nur beim ersten Mal)", "pChain": "Längste Kette: x{n}", "pGroup": "Größte Kombination: {n}", "pLeft": "Übrige Züge: {n}", "pTilt": "Kipp-Kombo: {n}", "undoAria": "Letzten Zug rückgängig machen", "progAria": "Spielfortschritt und Punkte", "buildAria": "Test-Buildnummer"});
+Object.assign(I18N.fr,{"idleHint": "Touche une colonne : lâcher · Glisse : viser / tourner", "undone": "Coup annulé", "bChain": "faire 2 chaînes", "bBig": "faire une combinaison de 5", "bLabel": "Objectif bonus : {x}", "bDone": "Objectif bonus réussi", "bFail": "Objectif bonus manqué", "bCard": "Objectif bonus : {x} (+15 or, la première fois)", "pChain": "Plus longue chaîne : x{n}", "pGroup": "Plus grande combinaison : {n}", "pLeft": "Coups restants : {n}", "pTilt": "Combo de bascule : {n}", "undoAria": "Annuler le dernier coup", "progAria": "Progression et score", "buildAria": "Numéro de version de test"});
+Object.assign(I18N.es,{"idleHint": "Toca una columna: soltar · Desliza: apuntar / girar", "undone": "Movimiento deshecho", "bChain": "haz 2 cadenas", "bBig": "haz una combinación de 5", "bLabel": "Objetivo extra: {x}", "bDone": "Objetivo extra cumplido", "bFail": "Objetivo extra fallido", "bCard": "Objetivo extra: {x} (+15 de oro, solo la primera vez)", "pChain": "Cadena más larga: x{n}", "pGroup": "Mayor combinación: {n}", "pLeft": "Movimientos restantes: {n}", "pTilt": "Combo de giro: {n}", "undoAria": "Deshacer el último movimiento", "progAria": "Progreso y puntuación", "buildAria": "Número de compilación de prueba"});
+Object.assign(I18N.ar,{"idleHint": "المس عمودًا للإسقاط · اسحب للتصويب أو التدوير", "undone": "تم التراجع عن الحركة", "bChain": "اصنع سلسلتين", "bBig": "طابِق 5 قطع", "bLabel": "هدف إضافي: {x}", "bDone": "اكتمل الهدف الإضافي", "bFail": "لم يكتمل الهدف الإضافي", "bCard": "هدف إضافي: {x} (+15 ذهبة، في المرة الأولى فقط)", "pChain": "أطول سلسلة: ×{n}", "pGroup": "أكبر تطابق: {n}", "pLeft": "الحركات المتبقية: {n}", "pTilt": "كومبو الإمالة: {n}", "undoAria": "تراجع عن آخر حركة", "progAria": "تقدّم اللعبة والنقاط", "buildAria": "رقم النسخة التجريبية"});
 const DREW=[20,30,40,50,60,80,150],QALL=60;
 const dayStr=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 // Tarihten üç görev: aynı gün hep aynı görevler
@@ -1553,7 +1560,7 @@ function pre(L){
     ${I?`<div class="new"><i data-ic="${I[0]}" data-px="48"></i><p><b>${t('newX',{x:I[1]})}</b> ${I[2]}</p></div>`:''}
     <ul>${D.goals.map(q=>`<li><i data-ic="${gIcon(q)}"></i>${gText(q)}</li>`).join('')}
     <li><b style="font:400 30px/1 Lalezar,sans-serif;width:34px;text-align:center;color:#c9351f">${D.moves}</b>${t('withinMoves')}</li></ul>
-    ${L%5===0?'<p>★ Ek görev: 2 zincir yap (+15 altın, ilk tamamlamada)</p>':L%3===0?'<p>★ Ek görev: 5 taşlık eşleşme yap (+15 altın, ilk tamamlamada)</p>':''}
+    ${L%5===0?'<p>★ '+t('bCard',{x:t('bChain')})+'</p>':L%3===0?'<p>★ '+t('bCard',{x:t('bBig')})+'</p>':''}
     ${D.fuses&&!D.intro?'<p>'+t('fuseWarn')+'</p>':''}${D.wind&&!D.intro?'<p>'+t('windWarn')+'</p>':''}`,
     [[t('start'),()=>start(L)],[t('toMap'),showMap,1]]);
 }
@@ -1667,7 +1674,7 @@ en:['Think. Tilt. Match!','Play','Statistics','Achievements','Settings','Main me
 de:['Denken. Kippen. Kombinieren!','Spielen','Statistik','Erfolge','Einstellungen','Hauptmenü','Abgeschlossene Level','Sterne','Gesamtpunkte','Endlosrekord','Erstes Level','10 Level','50 Level','100 Level','Musik'],
 fr:['Réfléchis. Incline. Associe !','Jouer','Statistiques','Succès','Paramètres','Menu principal','Niveaux terminés','Étoiles','Score total','Record infini','Premier niveau','10 niveaux','50 niveaux','100 niveaux','Musique'],
 es:['¡Piensa, inclina y combina!','Jugar','Estadísticas','Logros','Ajustes','Menú principal','Niveles completados','Estrellas','Puntuación total','Récord infinito','Primer nivel','10 niveles','50 niveles','100 niveles','Música'],
-ar:['فكّر، أمِل، وطابق!','العب','الإحصاءات','الإنجازات','الإعدادات','القائمة الرئيسية','المراحل المكتملة','النجوم','مجموع النقاط','الرقم القياسي','المستوى الأول','١٠ مراحل','٥٠ مرحلة','١٠٠ مرحلة','الموسيقى']};
+ar:['فكّر، أمِل، وطابق!','العب','الإحصاءات','الإنجازات','الإعدادات','القائمة الرئيسية','المراحل المكتملة','النجوم','مجموع النقاط','الرقم القياسي','المستوى الأول','10 مراحل','50 مرحلة','100 مرحلة','الموسيقى']};
 const homeKeys=['homeTag','homePlay','homeStats','homeAchievements','homeSettings','homeBack','homeDone','homeStars','homeScore','homeRecord','homeFirst','homeTen','homeFifty','homeHundred','homeMusic'];
 for(const [l,words] of Object.entries(HOME_WORDS))homeKeys.forEach((k,i)=>I18N[l][k]=words[i]);
 function showHome(){close();S=null;$('app').hidden=true;$('map').hidden=true;$('home').hidden=false;setMusicMode('menu')}
@@ -1695,7 +1702,7 @@ let edgeSwipe=null;document.addEventListener('touchstart',e=>{const p=e.touches[
 /* ---------- Başlat ---------- */
 function boot(d){
   applyLang(pickLang());
-  const webTestRun='47';
+  const webTestRun='48';
   $('buildVersion').textContent=/^\d+$/.test(webTestRun)?'v1.0.'+webTestRun:'v1.4.0 (11)';
   snd();const ro=new ResizeObserver(size);ro.observe($('stage'));ro.observe($('msg'));window.visualViewport?.addEventListener('resize',size);requestAnimationFrame(frame);
   document.fonts&&document.fonts.load('20px Lalezar').then(()=>{size()}).catch(()=>{});
