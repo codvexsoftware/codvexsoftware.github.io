@@ -380,6 +380,20 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 #card .gstat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px;text-align:center}
 #card .gstat span{font-size:11px;font-weight:700;color:#3a4a7a;background:#e4e9f4;border-radius:10px;padding:6px 2px}
 #card .gstat b{display:block;font:400 22px/1 Lalezar,sans-serif;color:var(--deep)}
+.ic.flame{width:auto;padding:0 10px 0 6px;border-radius:19px;display:flex;align-items:center;gap:1px;color:#c9d3ee;font:400 19px/1 Lalezar,sans-serif}
+.ic.flame span{line-height:0}
+.ic.flame b{font-weight:400;padding-top:3px}
+.ic.flame.lit{color:#ffd23f}
+#card .fl{display:flex;align-items:center;gap:12px;margin:6px 0}
+#card .fl b{display:block;font:400 30px/1 Lalezar,sans-serif;color:#e8590c}
+#card .fl span{font-size:14px;color:#3a4a7a}
+#card .miles{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+#card .miles div{display:flex;flex-direction:column;align-items:center;padding:6px 0;border-radius:10px;background:#e4e9f4}
+#card .miles b{font:400 20px/1 Lalezar,sans-serif;color:var(--deep)}
+#card .miles small{display:flex;align-items:center;gap:2px;font-size:10px;font-weight:800}
+#card .miles .got{background:#ffe1c2;opacity:.6}
+#card .miles .now{background:#ffe7a1;box-shadow:inset 0 0 0 2px #f2b02e}
+#card .fwin{text-align:center;font-weight:800;color:#e8590c;margin:2px 0}
 </style></head><body>
 
 <svg id="art" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1200 800" aria-hidden="true">
@@ -402,6 +416,7 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 </div></div></section>
 <section id="map" hidden><div>
 <header class="map-header"><button class="ic" id="mHome" data-ta="homeBack" aria-label="Ana menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="mapTop" role="button" tabindex="0" aria-label="Tiltray"><span class="wordmark-initial">T</span>iltray</h1><button class="ic" id="mSettings" data-ta="homeSettings" aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2h4l1 3 3 1 3 3-2 3 2 3-3 3-3 1-1 3h-4l-1-3-3-1-3-3 2-3-2-3 3-3 3-1z"/><circle cx="12" cy="12" r="3"/></svg></button>
+<button class="ic flame" id="mFlame" aria-label="Oyun serisi"><span></span><b>0</b></button>
 <button class="ic daily" id="mDaily" data-ta="dailyBtn" aria-label="Günlük"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><path d="M2.5 9h19M12 9v11.5"/><path d="M12 9c-2-4.5-6.5-4.5-6.5-2S9 9 12 9zm0 0c2-4.5 6.5-4.5 6.5-2S15 9 12 9z"/></svg></button>
 <button class="ic" id="mHelp" data-ta="help" aria-label="Nasıl oynanır"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 8.5a4 4 0 1 1 5.6 3.7c-1.1.5-1.6 1.2-1.6 2.3M12 19.5v.01"/></svg></button>
 <button class="ic snd" data-ta="sound" aria-label="Ses" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
@@ -440,7 +455,7 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 
 /* Yayın sürümü Actions tarafından güncellenir; oyun kayıtları korunur. */
 if(typeof window!=='undefined'){
-window.DEVRIL_BUILD='479f36ec8dabd6ecc7bf09bfe257d578a39cb801';
+window.DEVRIL_BUILD='346e7e379ab1ed51fdb556b08fad19a54691b9f1';
 (function(){
   if(!/^https:\/\/codvexsoftware\.github\.io\/devril\/?/.test(location.href))return;
   let checking=false;
@@ -453,7 +468,7 @@ window.DEVRIL_BUILD='479f36ec8dabd6ecc7bf09bfe257d578a39cb801';
       if(response.ok){
         const html=await response.text();
         const match=html.match(/window\.DEVRIL_BUILD='([^']+)'/);
-        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='479f36ec8dabd6ecc7bf09bfe257d578a39cb801'){
+        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='346e7e379ab1ed51fdb556b08fad19a54691b9f1'){
           const next=new URL(location.href);next.searchParams.set('v',match[1]);next.searchParams.delete('_check');
           location.replace(next.href);
         }
@@ -1460,13 +1475,14 @@ async function end(){
     V.left=0;V.sc=S.score;hud();msg('');busy=false;
     const bonusCoins=challenge&&challenge.done&&!prog.bonus[L-1]?15:0;if(bonusCoins)prog.bonus[L-1]=true;
     const gain=st*10+(prog.st[L-1]?0:20)+bonusCoins;prog.coin+=gain;
-    prog.st[L-1]=Math.max(prog.st[L-1],st);prog.sc[L-1]=Math.max(prog.sc[L-1],S.score);save('prog',prog);hud();qTrack('win',1,st);
+    prog.st[L-1]=Math.max(prog.st[L-1],st);prog.sc[L-1]=Math.max(prog.sc[L-1],S.score);save('prog',prog);hud();const sr=seriHit();qTrack('win',1,st);
     const last=L===100;
-    openChest(L,()=>{
+    openChest(L,()=>seriMile(sr,()=>{
     open(`<h2 id="dT">${last?t('lastDone'):t('levelDone',{n:L})}</h2><div class="stars">${[1,2,3].map(i=>star(i<=st)).join('')}</div>
       <div class="n" style="text-align:center">${fmt(S.score)}</div><div class="perf"><span>${t('pChain',{n:performance.chain})}</span><span>${t('pGroup',{n:performance.group})}</span><span>${t('pLeft',{n:performance.left})}</span><span>${t('pTilt',{n:performance.tilt})}</span></div>${challenge?`<p style="text-align:center">${challenge.done?'✓ '+t('bDone')+(bonusCoins?' · '+t('gain',{n:15}):''):t('bFail')}</p>`:''}<p style="text-align:center">${last?t('allDone'):t('finishedIn',{m:S.used})+(S.chain>2?t('longestChain',{c:S.chain}):'')+'.'}${st<3?'<br>'+t('threeStar'):''}</p><p class="gain">${coin(22)}${t('gain',{n:gain})}</p>`,
       last?[[t('toMap'),showMap]]:[[t('nextLevel'),()=>pre(L+1)],[t('toMap'),showMap,1]]);
-    if(!last){const bt=$('card').querySelector('.bt');bt.classList.add('win');bt.lastChild.classList.add('link');bt.insertAdjacentHTML('beforebegin',chestBar())}});
+    if(!last){const bt=$('card').querySelector('.bt');bt.classList.add('win');bt.lastChild.classList.add('link');bt.insertAdjacentHTML('beforebegin',chestBar())}
+    if(sr.first){const s=$('card').querySelector('.stars');if(s)s.insertAdjacentHTML('afterend',`<p class="fwin">${t('fWin',{n:sr.n})}${sr.used?' · 🛡️':''}</p>`)}}));
   }else{
     [5,4,2,0].forEach((i,j)=>note(i,j*.16,'triangle',.14,.4));
     const why={moves:t('outMoves'),full:t('full'),fuse:t('outFuse')}[S.why]||t('outOther');
@@ -1562,7 +1578,7 @@ function qTrack(type,a,b){
     else if(type==='endless'&&q.k==='endless'&&a>=q.n)add=q.n;
     if(!add)continue;q.got=Math.min(q.n,q.got+add);if(q.got>=q.n){q.done=true;hit=true}}
   save('daily',d);
-  if(hit){msg(t('mQuest'),2600);if(S&&!$('app').hidden)say(t('sQuest'),1.2,N>>1,40,'#8fe9ee');[4,7,11,16].forEach((i,j)=>note(i,j*.07,'sine',.12,.3))}}
+  if(hit){seriHit();msg(t('mQuest'),2600);if(S&&!$('app').hidden)say(t('sQuest'),1.2,N>>1,40,'#8fe9ee');[4,7,11,16].forEach((i,j)=>note(i,j*.07,'sine',.12,.3))}}
 const gainCoins=n=>{prog.coin+=n;save('prog',prog);$('coins').innerHTML=coin(24)+fmt(prog.coin);[0,4,7,12].forEach((i,j)=>note(i,j*.06,'triangle',.12,.3))};
 function daily(){
   const d=dly(),step=loginStep(d),ready=loginReady(d),cur=ready?step%7:(Math.max(1,d.streak)-1)%7,left=24*60-(new Date().getHours()*60+new Date().getMinutes()),sn=ready?step:d.streak;
@@ -1666,13 +1682,68 @@ async function dailyEnd(){const n=S.daily,won=S.won,st=won?R.stars(S):0;
   if(won){[0,4,7,12].forEach((i,j)=>note(i,j*.09,'triangle',.15,.4));say(t('sDone'),3,N>>1,64,'#ffd23f');await wait(700)}else[5,4,2,0].forEach((i,j)=>note(i,j*.16,'triangle',.14,.4));
   const g=gunLoad();
   if(!g.res||g.res.n!==n){g.res={n,won,used:S.used,moves:S.D.moves,st,tilts:S.dlog.filter(x=>x==='t').length,grid:S.dlog.join('')};g.played=(g.played||0)+1;
-    if(won){g.wins=(g.wins||0)+1;g.streak=g.lastWin===n-1?(g.streak||0)+1:1;g.lastWin=n;g.best=Math.max(g.best||0,g.streak);prog.coin+=20+st*10;save('prog',prog);hud();qTrack('win',1,st)}else g.streak=0;
+    if(won){g.wins=(g.wins||0)+1;g.streak=g.lastWin===n-1?(g.streak||0)+1:1;g.lastWin=n;g.best=Math.max(g.best||0,g.streak);prog.coin+=20+st*10;save('prog',prog);hud();seriHit();qTrack('win',1,st)}else g.streak=0;
     save('gunluk',g)}
   dailyCard()}
 function gunButton(){const b=$('mGun');if(!b)return;const n=dayNo(),r=gunToday();
   b.querySelector('b').textContent=`${t('gTitle')} #${n}`;
   b.querySelector('span').textContent=r?(r.won?t('gCardWon',{m:r.used}):t('gCardLost')):t('gCardPlay');b.classList.toggle('done',!!r)}
 $('mGun').onclick=()=>{note(4,0,'sine',.08,.1);gunToday()?dailyCard():dailyPre()};
+/* ---------- Oyun serisi: her gün bir bölüm kazan ya da bir günlük görev bitir ----------
+   Kayıt 'seri' = {n, best, last:'YYYY-MM-DD', freeze:0..2, got:[kilometre taşları]}. Kaçırılan her gün için varsa bir koruyucu kendiliğinden harcanır.
+   Kilometre taşları: 3, 7, 14, 30, 60, 100. gün; 7. günde ayrıca 1 koruyucu hediye. Koruyucu 200 altın, en fazla 2. */
+Object.assign(I18N.tr,{fTitle:"Oyun serisi",fDays:"{n} gün",fLit:"Bugün serini sürdürdün. Yarın yine gel!",fTodo:"Bugün bir bölüm kazan ya da bir günlük görev bitir; serin sürsün.",
+ fBest:"En uzun seri",fNow:"Şu anki seri",fFreeze:"Seri koruyucu",fFreezeTxt:"Bir gün oynamazsan koruyucu kendiliğinden kullanılır ve serin bozulmaz. En fazla 2 tane.",
+ fBuy:"Koruyucu al · {p} altın",fFull:"Koruyucuların dolu",fNeed:"Koruyucu için {p} altın gerekir.",fUsed:"Seri koruyucu kullanıldı, serin sürüyor!",fBroke:"Serin bozuldu. Bugün yeniden başla!",
+ fMile:"Kilometre taşları",fMileT:"{n} günlük seri!",fGift:"+1 seri koruyucu",fWin:"🔥 Seri: {n} gün",fAria:"Oyun serisi: {n} gün",dStreak:"Giriş: {n}. gün"});
+Object.assign(I18N.en,{fTitle:"Play streak",fDays:{one:"1 day",other:"{n} days"},fLit:"You kept your streak going today. See you tomorrow!",fTodo:"Win a level or finish a daily quest today to keep your streak.",
+ fBest:"Best streak",fNow:"Current streak",fFreeze:"Streak shield",fFreezeTxt:"If you miss a day, a shield is used automatically and your streak survives. You can hold up to 2.",
+ fBuy:"Get a shield · {p} gold",fFull:"Your shields are full",fNeed:"A shield costs {p} gold.",fUsed:"A streak shield was used. Your streak lives on!",fBroke:"Your streak ended. Start a new one today!",
+ fMile:"Milestones",fMileT:"{n}-day streak!",fGift:"+1 streak shield",fWin:"🔥 Streak: {n} days",fAria:"Play streak: {n} days",dStreak:"Login day {n}"});
+Object.assign(I18N.de,{fTitle:"Spielserie",fDays:{one:"1 Tag",other:"{n} Tage"},fLit:"Deine Serie läuft heute weiter. Bis morgen!",fTodo:"Gewinne heute ein Level oder schaffe eine Tagesaufgabe, damit deine Serie weiterläuft.",
+ fBest:"Längste Serie",fNow:"Aktuelle Serie",fFreeze:"Serienschutz",fFreezeTxt:"Verpasst du einen Tag, wird automatisch ein Schutz verbraucht und deine Serie bleibt. Höchstens 2.",
+ fBuy:"Schutz holen · {p} Gold",fFull:"Deine Schutze sind voll",fNeed:"Ein Schutz kostet {p} Gold.",fUsed:"Ein Serienschutz wurde verbraucht. Deine Serie läuft weiter!",fBroke:"Deine Serie ist gerissen. Starte heute eine neue!",
+ fMile:"Meilensteine",fMileT:"{n}-Tage-Serie!",fGift:"+1 Serienschutz",fWin:"🔥 Serie: {n} Tage",fAria:"Spielserie: {n} Tage",dStreak:"Login-Tag {n}"});
+Object.assign(I18N.fr,{fTitle:"Série de jeu",fDays:{one:"1 jour",other:"{n} jours"},fLit:"Ta série continue aujourd'hui. À demain !",fTodo:"Gagne un niveau ou termine une quête du jour pour garder ta série.",
+ fBest:"Meilleure série",fNow:"Série actuelle",fFreeze:"Bouclier de série",fFreezeTxt:"Si tu manques un jour, un bouclier est utilisé automatiquement et ta série tient. 2 au maximum.",
+ fBuy:"Prendre un bouclier · {p} or",fFull:"Tes boucliers sont au complet",fNeed:"Un bouclier coûte {p} or.",fUsed:"Un bouclier a été utilisé. Ta série continue !",fBroke:"Ta série s'est arrêtée. Recommence aujourd'hui !",
+ fMile:"Étapes",fMileT:"Série de {n} jours !",fGift:"+1 bouclier de série",fWin:"🔥 Série : {n} jours",fAria:"Série de jeu : {n} jours",dStreak:"Connexion : jour {n}"});
+Object.assign(I18N.es,{fTitle:"Racha de juego",fDays:{one:"1 día",other:"{n} días"},fLit:"Hoy has mantenido tu racha. ¡Hasta mañana!",fTodo:"Gana un nivel o completa una misión diaria hoy para mantener tu racha.",
+ fBest:"Mejor racha",fNow:"Racha actual",fFreeze:"Escudo de racha",fFreezeTxt:"Si faltas un día, se usa un escudo automáticamente y tu racha sigue. Como máximo 2.",
+ fBuy:"Conseguir escudo · {p} de oro",fFull:"Tienes los escudos al máximo",fNeed:"Un escudo cuesta {p} de oro.",fUsed:"Se usó un escudo de racha. ¡Tu racha sigue!",fBroke:"Tu racha terminó. ¡Empieza una nueva hoy!",
+ fMile:"Hitos",fMileT:"¡Racha de {n} días!",fGift:"+1 escudo de racha",fWin:"🔥 Racha: {n} días",fAria:"Racha de juego: {n} días",dStreak:"Día de entrada {n}"});
+Object.assign(I18N.ar,{fTitle:"سلسلة اللعب",fDays:{one:"يوم واحد",two:"يومان",few:"{n} أيام",other:"{n} يومًا"},fLit:"واصلت سلسلتك اليوم. نراك غدًا!",fTodo:"افز بمرحلة أو أنهِ مهمة يومية اليوم لتستمر سلسلتك.",
+ fBest:"أطول سلسلة",fNow:"السلسلة الحالية",fFreeze:"درع السلسلة",fFreezeTxt:"إذا فاتك يوم يُستخدم درع تلقائيًا وتبقى سلسلتك. درعان على الأكثر.",
+ fBuy:"احصل على درع · {p} ذهبة",fFull:"دروعك مكتملة",fNeed:"الدرع يكلّف {p} ذهبة.",fUsed:"استُخدم درع السلسلة، وسلسلتك مستمرة!",fBroke:"انتهت سلسلتك. ابدأ واحدة جديدة اليوم!",
+ fMile:"المحطات",fMileT:"سلسلة {n} يومًا!",fGift:"+1 درع للسلسلة",fWin:"🔥 السلسلة: {n}",fAria:"سلسلة اللعب: {n}",dStreak:"يوم الدخول {n}"});
+const MILE=[[3,50],[7,150],[14,250],[30,500],[60,800],[100,1500]],FREEZE=200;
+const dayGap=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
+const seriLoad=()=>{const s=load('seri');return s&&typeof s==='object'?s:{n:0,best:0,last:'',freeze:0,got:[]}};
+// Bugün itibarıyla seri canlı mı (koruyucular kaçırılan günleri kapatıyorsa canlı sayılır)
+function seriNow(){const s=seriLoad(),today=dayStr();if(!s.last)return {...s,live:0,lit:false};const g=dayGap(s.last,today);
+  return {...s,lit:g===0,live:g<=1+s.freeze?s.n:0}}
+// Günün ilk başarısı: seriyi artırır, gerekirse koruyucu harcar; {first,n,used,broke,mile} döndürür
+function seriHit(){const s=seriLoad(),today=dayStr();if(s.last===today)return {first:false,n:s.n};
+  let used=0,broke=false;if(!s.last)s.n=1;else{const miss=dayGap(s.last,today)-1;if(miss<=0)s.n++;else if(miss<=s.freeze){s.freeze-=miss;used=miss;s.n++}else{broke=s.n>0;s.n=1}}
+  s.last=today;s.best=Math.max(s.best||0,s.n);s.got=s.got||[];let mile=null;
+  for(const [m,g] of MILE)if(s.n>=m&&!s.got.includes(m)){s.got.push(m);mile=[m,g];prog.coin+=g;if(m===7)s.freeze=Math.min(2,s.freeze+1)}
+  save('seri',s);if(mile){save('prog',prog);if(S)hud()}seriBadge();return {first:true,n:s.n,used,broke,mile}}
+function seriMile(r,then){if(!r||!r.mile){then();return}const [m,g]=r.mile;
+  [0,4,7,12,16,19].forEach((k,j)=>note(k,j*.08,'triangle',.16,.5));buzz(40);
+  open(`<h2 id="dT" style="text-align:center">${t('fMileT',{n:m})}</h2><div class="chest pop">${flameSVG(120,true)}</div><p class="gain">${coin(26)}${t('gain',{n:g})}</p>${m===7?`<p class="gain">🛡️ ${t('fGift')}</p>`:''}`,[[t('chestCont'),then]])}
+function flameSVG(n,lit){return `<svg width="${n}" height="${n}" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2c1.5 5.5 8.5 8 8.5 16.2A8.5 8.5 0 0 1 16 27a8.5 8.5 0 0 1-8.5-8.8c0-4 2.3-6.2 3.8-8.2.4 2.5 1.6 3.8 2.9 4.4C13.8 9.6 14.6 5.6 16 2z" fill="${lit?'#ff7a1a':'#9aa7c2'}"/><path d="M16 13.5c.9 3 4.2 4.2 4.2 8a4.2 4.2 0 0 1-8.4.1c0-2 1-3.2 1.8-4.1.3 1.2.9 1.8 1.5 2.1-.1-2.4.2-4.2.9-6.1z" fill="${lit?'#ffd23f':'#c7d0e2'}"/></svg>`}
+function seriBadge(){const b=$('mFlame');if(!b)return;const s=seriNow();b.classList.toggle('lit',s.lit);b.querySelector('b').textContent=s.live;b.querySelector('span').innerHTML=flameSVG(22,s.lit);b.setAttribute('aria-label',t('fAria',{n:s.live}))}
+function seriCard(msgLine){const s=seriNow();
+  const next=MILE.find(([m])=>!(s.got||[]).includes(m));
+  open(`<h2 id="dT">${t('fTitle')}</h2><div class="fl">${flameSVG(84,s.lit)}<div><b>${t('fDays',{n:s.live})}</b><span>${s.lit?t('fLit'):t('fTodo')}</span></div></div>
+    ${msgLine?`<p class="dnote"><b>${msgLine}</b></p>`:''}
+    <div class="gstat" style="grid-template-columns:repeat(3,1fr)"><span><b>${s.live}</b>${t('fNow')}</span><span><b>${s.best||0}</b>${t('fBest')}</span><span><b>${'🛡️'.repeat(s.freeze)||'0'}</b>${t('fFreeze')}</span></div>
+    <p class="dnote">${t('fFreezeTxt')}</p>
+    <h3 class="dh">${t('fMile')}</h3><div class="miles">${MILE.map(([m,g])=>`<div class="${(s.got||[]).includes(m)?'got':''}${next&&next[0]===m?' now':''}"><b>${m}</b><small>${coin(14)}${g}</small></div>`).join('')}</div>`,
+    [[s.freeze>=2?t('fFull'):t('fBuy',{p:FREEZE}),()=>{const x=seriLoad();if(x.freeze>=2){seriCard();return}if(prog.coin<FREEZE){seriCard(t('fNeed',{p:FREEZE}));return}
+      prog.coin-=FREEZE;x.freeze=(x.freeze||0)+1;save('prog',prog);save('seri',x);$('coins').innerHTML=coin(24)+fmt(prog.coin);note(7,0,'triangle',.14,.3);seriCard()}],[t('close'),null,1]]);
+  if(s.freeze>=2){const b=$('card').querySelector('.bt button');if(b)b.disabled=true}}
+$('mFlame').onclick=()=>{note(4,0,'sine',.08,.1);seriCard()};
 function showMap(){
   close();S=null;$('home').hidden=true;$('app').hidden=true;$('map').hidden=false;setMusicMode('menu');
   const c=curL(),tot=prog.st.reduce((a,b)=>a+b,0);
@@ -1687,7 +1758,7 @@ function showMap(){
   $('mRec').textContent=sv?t('cont'):best.sc?t('recordX',{x:fmt(best.sc)}):t('beatRecord');
   const eb=$('mEnd');eb.querySelector('canvas')?.remove();eb.prepend(ico(NAZAR,34));
   const cur=$('chaps').querySelector('.cur');if(cur)cur.scrollIntoView({block:'center'});
-  idleMsg=null;dailyBadge();gunButton();
+  idleMsg=null;dailyBadge();gunButton();seriBadge();
   const dd=dly();if(prog.st[0]&&loginReady(dd)&&dd.shown!==dd.day){dd.shown=dd.day;save('daily',dd);setTimeout(()=>{if(!$('map').hidden&&!isOpen())daily()},350)}}
 let idleMsg=null;
 $('chaps').onclick=e=>{const b=e.target.closest('.nd');if(!b||b.classList.contains('lk'))return;note(4,0,'sine',.08,.1);pre(+b.dataset.l)};
@@ -1849,8 +1920,8 @@ let edgeSwipe=null;document.addEventListener('touchstart',e=>{const p=e.touches[
 /* ---------- Başlat ---------- */
 function boot(d){
   applyLang(pickLang());
-  const webTestRun='54';
-  $('buildVersion').textContent=/^\d+$/.test(webTestRun)?"v1.5.0":'v1.4.0 (11)';
+  const webTestRun='55';
+  $('buildVersion').textContent=/^\d+$/.test(webTestRun)?"v1.6.0":'v1.4.0 (11)';
   snd();const ro=new ResizeObserver(size);ro.observe($('stage'));ro.observe($('msg'));window.visualViewport?.addEventListener('resize',size);requestAnimationFrame(frame);
   document.fonts&&document.fonts.load('20px Lalezar').then(()=>{size()}).catch(()=>{});
   const s=d&&d.S;
