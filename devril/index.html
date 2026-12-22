@@ -394,6 +394,16 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 #card .miles .got{background:#ffe1c2;opacity:.6}
 #card .miles .now{background:#ffe7a1;box-shadow:inset 0 0 0 2px #f2b02e}
 #card .fwin{text-align:center;font-weight:800;color:#e8590c;margin:2px 0}
+.shopb{display:flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:17px;background:#c9351f;color:#fff;font-weight:800;font-size:14px;box-shadow:inset 0 -3px 0 #8f2416}
+.scene{margin:8px 0 2px;line-height:0}
+.scene.full svg{filter:drop-shadow(0 0 6px rgba(246,196,69,.8))}
+#card .si{display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;background:#e4e9f4;margin-top:6px}
+#card .si.on{background:#fff3cc;box-shadow:inset 0 0 0 2px #f2b02e}
+#card .si span{line-height:0;flex:none}
+#card .si b{flex:1;font-size:14px;font-weight:800}
+#card .si em{font-style:normal;font-size:12px;font-weight:800;color:#bf7d0c}
+#card .si button{display:flex;align-items:center;gap:4px;height:34px;padding:0 12px;border-radius:12px;background:#c9351f;color:#fff;font-weight:800;flex:none}
+#card .si button[data-use]{background:var(--deep)}
 </style></head><body>
 
 <svg id="art" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1200 800" aria-hidden="true">
@@ -421,7 +431,7 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 <button class="ic" id="mHelp" data-ta="help" aria-label="Nasıl oynanır"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 8.5a4 4 0 1 1 5.6 3.7c-1.1.5-1.6 1.2-1.6 2.3M12 19.5v.01"/></svg></button>
 <button class="ic snd" data-ta="sound" aria-label="Ses" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
 <div class="volume-row"><button class="langb" id="mLang" data-ta="language" aria-label="Dil"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3.2 3 15.8 0 19M12 2.5c-3 3.2-3 15.8 0 19"/></svg><span id="mLangC">TR</span></button><label class="volume-control"><span data-t="volume">Ses seviyesi</span><input class="volume" type="range" min="0" max="100" step="1" value="100" data-ta="volume" aria-label="Ses seviyesi"><output class="volume-value">100%</output></label><label class="volume-control music-control"><span data-music-label data-t="homeMusic">Müzik</span><input class="volume music-volume" type="range" min="0" max="100" step="1" value="65" data-ta="homeMusic" aria-label="Müzik"><output class="music-volume-value">65%</output></label></div>
-<div class="map-stats" data-ta="progAria" aria-label="Oyun ilerlemesi ve puan"><span class="tot" id="tot"></span><span class="tot" id="coins"></span></div>
+<div class="map-stats" data-ta="progAria" aria-label="Oyun ilerlemesi ve puan"><span class="tot" id="tot"></span><span class="tot" id="coins"></span><button id="mShop" class="shopb"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span data-t="shop">Dükkân</span></button></div>
 <div id="chaps"><div class="ch"><h2>Oyun burada açılmıyor</h2><p style="margin-top:8px">Bu önizleme oyunu çalıştıramaz. Oyunu Claude uygulamasında ya da tarayıcıda (Safari, Chrome) aç.</p></div></div>
 </div>
 <div class="mbar"><button id="mGun" class="gunb"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="22" rx="4" fill="#fff"/><rect x="4" y="6" width="24" height="7" rx="3" fill="#ffd23f"/><rect x="9" y="3" width="3" height="6" rx="1.5" fill="#fff"/><rect x="20" y="3" width="3" height="6" rx="1.5" fill="#fff"/><g transform="rotate(-12 16 21)"><rect x="9" y="17" width="6" height="6" rx="1.5" fill="#2f6fd6"/><rect x="16" y="17" width="6" height="6" rx="1.5" fill="#e0442f"/></g></svg><div><b></b><span></span></div></button><button id="mEnd" class="endb"><b data-t="endless">Sonsuz oyun</b><span id="mRec"></span></button></div>
@@ -455,7 +465,7 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 
 /* Yayın sürümü Actions tarafından güncellenir; oyun kayıtları korunur. */
 if(typeof window!=='undefined'){
-window.DEVRIL_BUILD='346e7e379ab1ed51fdb556b08fad19a54691b9f1';
+window.DEVRIL_BUILD='ac4dd7db0a5a2b9e7821eb3d8b85d6be3ed25304';
 (function(){
   if(!/^https:\/\/codvexsoftware\.github\.io\/devril\/?/.test(location.href))return;
   let checking=false;
@@ -468,7 +478,7 @@ window.DEVRIL_BUILD='346e7e379ab1ed51fdb556b08fad19a54691b9f1';
       if(response.ok){
         const html=await response.text();
         const match=html.match(/window\.DEVRIL_BUILD='([^']+)'/);
-        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='346e7e379ab1ed51fdb556b08fad19a54691b9f1'){
+        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='ac4dd7db0a5a2b9e7821eb3d8b85d6be3ed25304'){
           const next=new URL(location.href);next.searchParams.set('v',match[1]);next.searchParams.delete('_check');
           location.replace(next.href);
         }
@@ -697,7 +707,7 @@ const {N,STONE,NAZAR,CUP,KANDIL,MUHUR}=R,$=i=>document.getElementById(i);
 const KEY='devril-v2',mem={};
 const load=k=>{try{const v=localStorage.getItem(KEY+k);return v==null?mem[k]??null:JSON.parse(v)}catch(e){return mem[k]??null}};
 const save=(k,v)=>{mem[k]=v;try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
-let prog=load('prog');if(!prog||!prog.st)prog={st:Array(100).fill(0),sc:Array(100).fill(0)};if(prog.coin==null)prog.coin=150;if(!Array.isArray(prog.bonus))prog.bonus=Array(100).fill(false);if(!Array.isArray(prog.chest))prog.chest=Array.from({length:20},(_,i)=>!!prog.st[i*5+4]);
+let prog=load('prog');if(!prog||!prog.st)prog={st:Array(100).fill(0),sc:Array(100).fill(0)};if(prog.coin==null)prog.coin=150;if(!Array.isArray(prog.bonus))prog.bonus=Array(100).fill(false);if(!Array.isArray(prog.chest))prog.chest=Array.from({length:20},(_,i)=>!!prog.st[i*5+4]);if(!Array.isArray(prog.reg))prog.reg=Array.from({length:10},(_,c)=>[...Array(10)].every((_,i)=>prog.st[c*10+i]));
 const PRICE={ham:30,shf:40,more:60};
 const savedVolume=load('volume');let volume=typeof savedVolume==='number'&&savedVolume>=0&&savedVolume<=100?Math.round(savedVolume):100;
 let sound=load('snd')!==false,S=null,V=null,busy=false,hover=true;
@@ -1203,14 +1213,17 @@ function art(x,key,s){ // merkez 0,0, kenar s
     x.moveTo(-.4,.02);x.lineTo(.26,.02);x.arc(.26,.16,.14,-Math.PI/2,Math.PI*.85);
     x.moveTo(-.3,.22);x.lineTo(-.02,.22);x.stroke();
   }else{
-    const st=key==='s1'||key==='s2',[a,b]=key==='s2'?['#6b7486','#434b5b']:st?['#8d97a6','#5f6979']:COL[key];
+    const st=key==='s1'||key==='s2';let [a,b]=key==='s2'?['#6b7486','#434b5b']:st?['#8d97a6','#5f6979']:COL[key],ink='#fff',dd=b;
+    if(!st&&SKN&&SKN.face){ink=COL[key][0];[a,b]=SKN.face;dd=b}else if(!st&&SKN&&SKN.ink)ink=SKN.ink[key];   // görünüm dükkânı: koyu taş + renkli desen ya da açık taş + koyu desen
     x.fillStyle=b;rr(x,-.47,-.47,.94,.94,.18);x.fill();
     const face=x.createLinearGradient(-.45,-.46,.45,.4);face.addColorStop(0,a);face.addColorStop(1,b);x.fillStyle=face;rr(x,-.47,-.47,.94,.86,.18);x.fill();
     x.fillStyle='rgba(255,255,255,.28)';rr(x,-.37,-.42,.74,.07,.035);x.fill();
+    if(GILD&&!st){x.strokeStyle='#f6c445';x.lineWidth=.05;rr(x,-.44,-.44,.88,.82,.16);x.stroke()}
+    if(!st&&SKN&&SKN.face){x.strokeStyle=COL[key][0];x.lineWidth=.045;rr(x,-.43,-.43,.86,.8,.15);x.stroke()}
     x.translate(0,-.03);
     if(key==='s2'){x.fillStyle=b;for(const [p,q] of[[-.22,-.22],[.22,-.22],[-.22,.22],[.22,.22]]){x.beginPath();x.arc(p,q,.07,0,7);x.fill()}x.fillStyle='#8d97a6';rr(x,-.3,-.05,.6,.1,.05);x.fill()}
     else if(st){x.strokeStyle=b;x.lineWidth=.06;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(-.28,-.2);x.lineTo(-.05,-.05);x.lineTo(-.14,.2);x.moveTo(-.05,-.05);x.lineTo(.2,-.14);x.moveTo(.1,.22);x.lineTo(.28,.1);x.stroke()}
-    else{x.fillStyle='#fff';MOTIF[key](x,b)}
+    else{x.fillStyle=ink;MOTIF[key](x,dd)}
   }
   x.restore()}
 function badge(x,f,d){
@@ -1280,10 +1293,10 @@ function frame(t){
   const pulse=calm?.5:.5+.5*Math.sin(t/130),G=V.g,M=V.M;
   x.save();x.translate(cx,cy);x.rotate(ang);
   const h=B/2+fr;
-  x.fillStyle='#0c1f5c';x.beginPath();x.roundRect(-h,-h,h*2,h*2,18);x.fill();
+  x.fillStyle=TR.f;x.beginPath();x.roundRect(-h,-h,h*2,h*2,18);x.fill();
   x.fillStyle='#fff';for(let i=0;i<4;i++){x.save();x.rotate(i*Math.PI/2);for(let j=0;j<N*2-1;j++){if(i===0)continue;const q=-B/2+cell/2*(j+1);x.beginPath();x.arc(q,-h+fr/2,j%2?2.6:1.5,0,7);x.fill()}x.restore()}
-  x.fillStyle='#f7faf8';x.beginPath();x.roundRect(-B/2,-B/2,B,B,8);x.fill();
-  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const m=M[r][c];x.fillStyle=m?(m>1?'#e8a317':'#f6c445'):(r+c)%2?'#e3ecf1':'';if(x.fillStyle&&(m||(r+c)%2))x.fillRect(-B/2+c*cell,-B/2+r*cell,cell,cell)}
+  x.fillStyle=TR.b;x.beginPath();x.roundRect(-B/2,-B/2,B,B,8);x.fill();
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const m=M[r][c];x.fillStyle=m?(m>1?'#e8a317':'#f6c445'):(r+c)%2?TR.k:'';if(x.fillStyle&&(m||(r+c)%2))x.fillRect(-B/2+c*cell,-B/2+r*cell,cell,cell)}
   // Seçili sütunu kaplayan yarı saydam görsel katman kaldırıldı.
   x.save();x.beginPath();x.rect(-B/2,-B/2-(ang?0:cell*3),B,B+(ang?0:cell*3));x.clip();
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){const q=G[r][c];if(!q)continue;
@@ -1477,12 +1490,12 @@ async function end(){
     const gain=st*10+(prog.st[L-1]?0:20)+bonusCoins;prog.coin+=gain;
     prog.st[L-1]=Math.max(prog.st[L-1],st);prog.sc[L-1]=Math.max(prog.sc[L-1],S.score);save('prog',prog);hud();const sr=seriHit();qTrack('win',1,st);
     const last=L===100;
-    openChest(L,()=>seriMile(sr,()=>{
+    openChest(L,()=>regionDone(L,()=>seriMile(sr,()=>{
     open(`<h2 id="dT">${last?t('lastDone'):t('levelDone',{n:L})}</h2><div class="stars">${[1,2,3].map(i=>star(i<=st)).join('')}</div>
       <div class="n" style="text-align:center">${fmt(S.score)}</div><div class="perf"><span>${t('pChain',{n:performance.chain})}</span><span>${t('pGroup',{n:performance.group})}</span><span>${t('pLeft',{n:performance.left})}</span><span>${t('pTilt',{n:performance.tilt})}</span></div>${challenge?`<p style="text-align:center">${challenge.done?'✓ '+t('bDone')+(bonusCoins?' · '+t('gain',{n:15}):''):t('bFail')}</p>`:''}<p style="text-align:center">${last?t('allDone'):t('finishedIn',{m:S.used})+(S.chain>2?t('longestChain',{c:S.chain}):'')+'.'}${st<3?'<br>'+t('threeStar'):''}</p><p class="gain">${coin(22)}${t('gain',{n:gain})}</p>`,
       last?[[t('toMap'),showMap]]:[[t('nextLevel'),()=>pre(L+1)],[t('toMap'),showMap,1]]);
     if(!last){const bt=$('card').querySelector('.bt');bt.classList.add('win');bt.lastChild.classList.add('link');bt.insertAdjacentHTML('beforebegin',chestBar())}
-    if(sr.first){const s=$('card').querySelector('.stars');if(s)s.insertAdjacentHTML('afterend',`<p class="fwin">${t('fWin',{n:sr.n})}${sr.used?' · 🛡️':''}</p>`)}}));
+    if(sr.first){const s=$('card').querySelector('.stars');if(s)s.insertAdjacentHTML('afterend',`<p class="fwin">${t('fWin',{n:sr.n})}${sr.used?' · 🛡️':''}</p>`)}})));
   }else{
     [5,4,2,0].forEach((i,j)=>note(i,j*.16,'triangle',.14,.4));
     const why={moves:t('outMoves'),full:t('full'),fuse:t('outFuse')}[S.why]||t('outOther');
@@ -1744,13 +1757,82 @@ function seriCard(msgLine){const s=seriNow();
       prog.coin-=FREEZE;x.freeze=(x.freeze||0)+1;save('prog',prog);save('seri',x);$('coins').innerHTML=coin(24)+fmt(prog.coin);note(7,0,'triangle',.14,.3);seriCard()}],[t('close'),null,1]]);
   if(s.freeze>=2){const b=$('card').querySelector('.bt button');if(b)b.disabled=true}}
 $('mFlame').onclick=()=>{note(4,0,'sine',.08,.1);seriCard()};
+/* ---------- Görünüm dükkânı: taş setleri ve tepsi temaları (altınla) ----------
+   Kayıt 'gorunum' = {tile, tray, own:[...]}; varsayılanlar ücretsiz 'klasik'. Taş seti yalnızca 5 rengi değiştirir, desenler aynı kalır. */
+Object.assign(I18N.tr,{shop:"Dükkân",shopT:"Görünüm dükkânı",shopTiles:"Taş setleri",shopTrays:"Tepsi temaları",shopUse:"Kullan",shopUsing:"Kullanılıyor",shopBuy:"{p} altın",shopNeed:"Bunun için {p} altın gerekir.",
+ sk_klasik:"Klasik",sk_gece:"Gece",sk_bahar:"Bahar",sk_kakma:"Altın kakma",tr_klasik:"Klasik",tr_ceviz:"Ceviz",tr_gece:"Gece mavisi",tr_yesim:"Yeşim",
+ regT:"{x} tamamlandı!",regTxt:"Bu bölgenin bütün bölümlerini bitirdin; sahne tamamlandı.",regAria:"{x}: {a}/10 parça"});
+Object.assign(I18N.en,{shop:"Shop",shopT:"Style shop",shopTiles:"Tile sets",shopTrays:"Tray themes",shopUse:"Use",shopUsing:"In use",shopBuy:"{p} gold",shopNeed:"You need {p} gold for this.",
+ sk_klasik:"Classic",sk_gece:"Night",sk_bahar:"Spring",sk_kakma:"Gold inlay",tr_klasik:"Classic",tr_ceviz:"Walnut",tr_gece:"Midnight",tr_yesim:"Jade",
+ regT:"{x} complete!",regTxt:"You finished every level in this region; the scene is complete.",regAria:"{x}: {a}/10 pieces"});
+Object.assign(I18N.de,{shop:"Laden",shopT:"Stil-Laden",shopTiles:"Stein-Sets",shopTrays:"Brett-Designs",shopUse:"Benutzen",shopUsing:"Aktiv",shopBuy:"{p} Gold",shopNeed:"Dafür brauchst du {p} Gold.",
+ sk_klasik:"Klassisch",sk_gece:"Nacht",sk_bahar:"Frühling",sk_kakma:"Goldeinlage",tr_klasik:"Klassisch",tr_ceviz:"Nussbaum",tr_gece:"Mitternacht",tr_yesim:"Jade",
+ regT:"{x} geschafft!",regTxt:"Du hast alle Level dieser Region geschafft; die Szene ist vollständig.",regAria:"{x}: {a}/10 Teile"});
+Object.assign(I18N.fr,{shop:"Boutique",shopT:"Boutique de styles",shopTiles:"Jeux de carreaux",shopTrays:"Thèmes de plateau",shopUse:"Utiliser",shopUsing:"Utilisé",shopBuy:"{p} or",shopNeed:"Il te faut {p} or.",
+ sk_klasik:"Classique",sk_gece:"Nuit",sk_bahar:"Printemps",sk_kakma:"Incrustation d'or",tr_klasik:"Classique",tr_ceviz:"Noyer",tr_gece:"Minuit",tr_yesim:"Jade",
+ regT:"{x} terminé !",regTxt:"Tu as fini tous les niveaux de cette région ; la scène est complète.",regAria:"{x} : {a}/10 pièces"});
+Object.assign(I18N.es,{shop:"Tienda",shopT:"Tienda de estilos",shopTiles:"Juegos de piezas",shopTrays:"Temas de bandeja",shopUse:"Usar",shopUsing:"En uso",shopBuy:"{p} de oro",shopNeed:"Necesitas {p} de oro.",
+ sk_klasik:"Clásico",sk_gece:"Noche",sk_bahar:"Primavera",sk_kakma:"Incrustación de oro",tr_klasik:"Clásica",tr_ceviz:"Nogal",tr_gece:"Medianoche",tr_yesim:"Jade",
+ regT:"¡{x} completado!",regTxt:"Has terminado todos los niveles de esta región; la escena está completa.",regAria:"{x}: {a}/10 piezas"});
+Object.assign(I18N.ar,{shop:"المتجر",shopT:"متجر المظاهر",shopTiles:"أطقم القطع",shopTrays:"مظاهر الصينية",shopUse:"استخدم",shopUsing:"قيد الاستخدام",shopBuy:"{p} ذهبة",shopNeed:"تحتاج إلى {p} ذهبة.",
+ sk_klasik:"كلاسيكي",sk_gece:"ليل",sk_bahar:"ربيع",sk_kakma:"تطعيم ذهبي",tr_klasik:"كلاسيكية",tr_ceviz:"جوز",tr_gece:"منتصف الليل",tr_yesim:"يشب",
+ regT:"اكتمل {x}!",regTxt:"أنهيت كل مراحل هذه المنطقة؛ اكتمل المشهد.",regAria:"{x}: {a}/10 قطع"});
+const COL0=COL.map(c=>c.slice());
+const SKINS={klasik:{p:0,col:COL0},
+  gece:{p:400,col:[['#6f8bff','#3a4fd0'],['#ff5a76','#c92f4c'],['#ffd447','#d9a400'],['#3fe0c5','#14a990'],['#c97bff','#8c3fd0']],face:['#262e63','#121739']},
+  bahar:{p:300,col:[['#d6e4ff','#a9c4f5'],['#ffd9d0','#f2a999'],['#fff1bd','#f3d77c'],['#ccf2ec','#94dbd0'],['#eedcf8','#cfaee8']],ink:['#2450c8','#c9351f','#b07208','#0d727b','#6a2a66']},
+  kakma:{p:600,col:[['#1f3fa6','#0f246b'],['#b5301f','#7a1b10'],['#d9951a','#94600a'],['#0f8189','#08535a'],['#5e2259','#3b1238']],gild:true}};
+const TRAYS={klasik:{p:0,f:'#0c1f5c',b:'#f7faf8',k:'#e3ecf1'},ceviz:{p:300,f:'#5a3a1e',b:'#f6ead7',k:'#ead9bd'},gece:{p:500,f:'#070b24',b:'#1b2350',k:'#222c5f'},yesim:{p:300,f:'#0d5c55',b:'#eaf7f3',k:'#d3ebe4'}};
+let TR=TRAYS.klasik,GILD=false,SKN=null;
+const gLoad=()=>{const g=load('gorunum');return g&&typeof g==='object'?g:{tile:'klasik',tray:'klasik',own:['t:klasik','b:klasik']}};
+function applySkin(){const g=gLoad(),s=SKINS[g.tile]||SKINS.klasik;s.col.forEach((c,i)=>{COL[i][0]=c[0];COL[i][1]=c[1]});GILD=!!s.gild;SKN=s;TR=TRAYS[g.tray]||TRAYS.klasik}
+function skinPrev(kind,id){const c=document.createElement('canvas'),w=150,h=46,d=devicePixelRatio||1;c.width=w*d;c.height=h*d;c.style.width=w+'px';c.style.height=h+'px';const x=c.getContext('2d');x.scale(d,d);
+  if(kind==='t'){const keep=COL.map(a=>a.slice()),gk=GILD,sk=SKN,s=SKINS[id];s.col.forEach((q,i)=>{COL[i][0]=q[0];COL[i][1]=q[1]});GILD=!!s.gild;SKN=s;for(let i=0;i<5;i++){x.save();x.translate(15+i*30,23);art(x,i,26);x.restore()}keep.forEach((q,i)=>{COL[i][0]=q[0];COL[i][1]=q[1]});GILD=gk;SKN=sk}
+  else{const T=TRAYS[id];x.fillStyle=T.f;x.beginPath();x.roundRect(1,1,w-2,h-2,10);x.fill();x.fillStyle=T.b;x.beginPath();x.roundRect(7,7,w-14,h-14,5);x.fill();x.fillStyle=T.k;for(let r=0;r<2;r++)for(let q=0;q<9;q++)if((r+q)%2)x.fillRect(7+q*(w-14)/9,7+r*(h-14)/2,(w-14)/9,(h-14)/2);
+    for(let i=0;i<4;i++){x.save();x.translate(22+i*16,h-14);art(x,i,13);x.restore()}}
+  return c}
+function shop(note2){const g=gLoad();
+  const row=(kind,id,name,p)=>{const key=kind+':'+id,own=g.own.includes(key),using=(kind==='t'?g.tile:g.tray)===id;
+    return `<div class="si${using?' on':''}"><span data-prev="${kind}:${id}"></span><b>${t(name)}</b>${using?`<em>${t('shopUsing')}</em>`:own?`<button data-use="${key}">${t('shopUse')}</button>`:`<button data-buy="${key}">${coin(15)}${p}</button>`}</div>`};
+  open(`<h2 id="dT">${t('shopT')}</h2><p class="sub" style="display:flex;align-items:center;gap:4px">${coin(18)}${fmt(prog.coin)}</p>${note2?`<p class="dnote"><b>${note2}</b></p>`:''}
+    <h3 class="dh">${t('shopTiles')}</h3>${Object.entries(SKINS).map(([id,s])=>row('t',id,'sk_'+id,s.p)).join('')}
+    <h3 class="dh">${t('shopTrays')}</h3>${Object.entries(TRAYS).map(([id,s])=>row('b',id,'tr_'+id,s.p)).join('')}`,[[t('close')]]);
+  $('card').querySelectorAll('[data-prev]').forEach(e=>{const [k,id]=e.dataset.prev.split(':');e.append(skinPrev(k,id))});
+  $('card').onclick=e=>{const b=e.target.closest('button[data-use],button[data-buy]');if(!b)return;const g=gLoad();
+    const [k,id]=(b.dataset.use||b.dataset.buy).split(':'),price=(k==='t'?SKINS:TRAYS)[id].p;
+    if(b.dataset.buy){if(prog.coin<price){shop(t('shopNeed',{p:price}));return}prog.coin-=price;save('prog',prog);g.own.push(k+':'+id);[0,4,7,12].forEach((i,j)=>note(i,j*.06,'triangle',.14,.3))}
+    else note(4,0,'sine',.08,.1);
+    if(k==='t')g.tile=id;else g.tray=id;save('gorunum',g);applySkin();fillIcons(document);$('coins').innerHTML=coin(24)+fmt(prog.coin);shop()}}
+/* ---------- Bölge sahneleri: her bitirilen bölüm sahneye bir parça ekler ---------- */
+const SC_BG=['#fde4e1','#f8ead2','#e3f4fb','#fff1c7','#e8ebf0','#fde7d1','#dff3f1','#e3e2f7','#f7e3d6','#fbe9c9'];
+function sceneItem(ch,x,y,on){const c=on?1:0,g=(a,b)=>on?a:b,G='#c3cde0';
+  switch(ch){
+  case 0:return `<g transform="translate(${x} ${y})"><path d="M0 2v14" stroke="${g('#1f8a4c',G)}" stroke-width="2.4"/><path d="M0 12c-6-1-8-5-8-8 4 1 7 4 8 8z" fill="${g('#2fae62',G)}"/><path d="M-6-8c0 6 2 10 6 10s6-4 6-10l-3 3-3-5-3 5z" fill="${g('#e0442f',G)}"/></g>`;
+  case 1:return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="12" rx="11" ry="3" fill="${g('#f6c445',G)}"/><path d="M-8-4h16l-2 14h-12z" fill="${g('#fff',G)}" stroke="${g('#2450c8',G)}" stroke-width="1.6"/><path d="M-8 0h16" stroke="${g('#e0442f',G)}" stroke-width="2"/><path d="M8-1a4 4 0 0 1 0 7" fill="none" stroke="${g('#2450c8',G)}" stroke-width="1.6"/></g>`;
+  case 2:return `<g transform="translate(${x} ${y+2})" stroke="${g('#3aa7d8',G)}" stroke-width="2.2" stroke-linecap="round">${[0,60,120].map(a=>`<path d="M0-11v22" transform="rotate(${a})"/>`).join('')}<circle r="3" fill="${g('#fff',G)}"/></g>`;
+  case 3:return `<g transform="translate(${x} ${y+2})"><rect x="-8" y="-8" width="16" height="16" rx="2" transform="rotate(45)" fill="${g('#f6c445',G)}" stroke="${g('#bf7d0c',G)}" stroke-width="1.6"/><path d="M0-5l5 5-5 5-5-5z" fill="${g('#fff6d8',G)}"/></g>`;
+  case 4:return `<g transform="translate(${x} ${y+4})"><path d="M-10 6c-2-8 4-14 11-13s10 7 8 13z" fill="${g('#8d97a6',G)}"/><path d="M-4-3c3-2 6-2 8 0" stroke="${g('#c7ced8',G)}" stroke-width="1.6" fill="none"/></g>`;
+  case 5:return `<g transform="translate(${x} ${y})"><path d="M0-12v4" stroke="${g('#7c3d12',G)}" stroke-width="2"/><path d="M-7-8h14l2 14-9 6-9-6z" fill="${g('#e0442f',G)}"/><path d="M0-3c3 3 3 6 0 9-3-3-3-6 0-9z" fill="${g('#ffd23f',G)}"/></g>`;
+  case 6:return `<g transform="translate(${x} ${y-2})"><path d="M0-12l8 10-8 12-8-12z" fill="${g('#17a3ad',G)}"/><path d="M0-12v22M-8-2h16" stroke="${g('#fff',G)}" stroke-width="1.2"/><path d="M0 10c3 3-3 5 0 8" fill="none" stroke="${g('#e0442f',G)}" stroke-width="1.6"/></g>`;
+  case 7:return `<g transform="translate(${x} ${y})"><path d="M0-14v4" stroke="${g('#bf7d0c',G)}" stroke-width="1.4"/><path d="M0-10l3 6 6 1-4 5 1 6-6-3-6 3 1-6-4-5 6-1z" fill="${g('#ffd23f',G)}" stroke="${g('#bf7d0c',G)}" stroke-width="1"/></g>`;
+  case 8:return `<g transform="translate(${x} ${y+2})"><path d="M-10-4h20l-2 12a4 4 0 0 1-4 3h-8a4 4 0 0 1-4-3z" fill="${g('#c86a2e',G)}"/><path d="M-12-5h24" stroke="${g('#8a4219',G)}" stroke-width="2.4" stroke-linecap="round"/><path d="M-4-9c0-3 8-3 8 0" stroke="${g('#8a4219',G)}" stroke-width="2" fill="none"/></g>`;
+  default:return `<g transform="translate(${x} ${y+2})"><ellipse cx="0" cy="8" rx="12" ry="3.5" fill="${g('#fff',G)}" stroke="${g('#2450c8',G)}" stroke-width="1.4"/><path d="M-9 7a9 9 0 0 1 18 0z" fill="${g('#f6c445',G)}"/><circle cx="0" cy="-3" r="1.8" fill="${g('#bf7d0c',G)}"/></g>`}}
+function sceneSVG(ch,big){const n=[...Array(10)].filter((_,i)=>prog.st[ch*10+i]).length,w=big?300:320,h=big?120:54;
+  const items=[...Array(10)].map((_,i)=>{const on=!!prog.st[ch*10+i];return big?`<g transform="translate(${30+(i%5)*60} ${32+Math.floor(i/5)*56}) scale(1.7)">${sceneItem(ch,0,0,true)}</g>`:sceneItem(ch,18+i*31.5,24+(i%2?4:-2),on)}).join('');
+  return `<div class="scene${n===10?' full':''}" role="img" aria-label="${t('regAria',{x:t('chn')[ch],a:n})}"><svg viewBox="0 0 ${w} ${h}" width="100%" ${big?'style="max-width:300px;display:block;margin:6px auto"':''}><rect width="${w}" height="${h}" rx="12" fill="${SC_BG[ch]}"/>${items}</svg></div>`}
+function regionDone(L,then){const ch=Math.floor((L-1)/10);if(!Array.isArray(prog.reg))prog.reg=Array(10).fill(false);
+  const full=[...Array(10)].every((_,i)=>prog.st[ch*10+i]);if(!full||prog.reg[ch]){then();return}
+  prog.reg[ch]=true;prog.coin+=100;save('prog',prog);if(S)hud();[0,4,7,12,16,19,24].forEach((k,j)=>note(k,j*.08,'triangle',.16,.5));buzz(40);
+  open(`<h2 id="dT" style="text-align:center">${t('regT',{x:t('chn')[ch]})}</h2>${sceneSVG(ch,true)}<p style="text-align:center">${t('regTxt')}</p><p class="gain">${coin(26)}${t('gain',{n:100})}</p>`,[[t('chestCont'),then]])}
+applySkin();
+$('mShop').onclick=()=>{note(4,0,'sine',.08,.1);shop()};
 function showMap(){
   close();S=null;$('home').hidden=true;$('app').hidden=true;$('map').hidden=false;setMusicMode('menu');
   const c=curL(),tot=prog.st.reduce((a,b)=>a+b,0);
   $('tot').innerHTML=star(1).replace('<svg','<svg width="26" height="26"')+fmt(tot)+'/300';$('coins').innerHTML=coin(24)+fmt(prog.coin);
   $('chaps').innerHTML=t('chn').map((n,ch)=>{
     const ord=[1,2,3,4,5,10,9,8,7,6].map(i=>ch*10+i);
-    return `<section class="ch"><h2><i data-ic="${CHI[ch]}" data-px="38"></i>${ch+1}. ${n}</h2><p>${t('chs')[ch]}</p><div class="nodes"><i style="top:23px;left:10%;right:10%;height:8px"></i><i style="top:107px;left:10%;right:10%;height:8px"></i><i style="top:27px;height:84px;right:calc(10% - 4px);width:8px"></i>${ord.map(L=>{
+    return `<section class="ch"><h2><i data-ic="${CHI[ch]}" data-px="38"></i>${ch+1}. ${n}</h2><p>${t('chs')[ch]}</p>${sceneSVG(ch)}<div class="nodes"><i style="top:23px;left:10%;right:10%;height:8px"></i><i style="top:107px;left:10%;right:10%;height:8px"></i><i style="top:27px;height:84px;right:calc(10% - 4px);width:8px"></i>${ord.map(L=>{
       const s=prog.st[L-1],lk=L>c,cls=['nd',L%10?'':'boss',lk?'lk':'',L===c?'cur':''].join(' ');
       return `<button class="${cls}" data-l="${L}" ${lk?'aria-disabled="true"':''} aria-label="${t('level',{n:L})}${lk?t('locked'):s?t('nStars',{n:s}):''}">${L}${s?`<span class="st">${[1,2,3].map(i=>star(i<=s)).join('')}</span>`:''}${L%5?'':`<span class="chb${prog.chest[L/5-1]?' done':''}" title="${prog.chest[L/5-1]?t('chestDone'):t('chestAria')}">${chestSVG(26,prog.chest[L/5-1])}</span>`}</button>`}).join('')}</div></section>`}).join('');
   fillIcons($('chaps'));
@@ -1920,8 +2002,8 @@ let edgeSwipe=null;document.addEventListener('touchstart',e=>{const p=e.touches[
 /* ---------- Başlat ---------- */
 function boot(d){
   applyLang(pickLang());
-  const webTestRun='55';
-  $('buildVersion').textContent=/^\d+$/.test(webTestRun)?"v1.6.0":'v1.4.0 (11)';
+  const webTestRun='56';
+  $('buildVersion').textContent=/^\d+$/.test(webTestRun)?"v1.7.0":'v1.4.0 (11)';
   snd();const ro=new ResizeObserver(size);ro.observe($('stage'));ro.observe($('msg'));window.visualViewport?.addEventListener('resize',size);requestAnimationFrame(frame);
   document.fonts&&document.fonts.load('20px Lalezar').then(()=>{size()}).catch(()=>{});
   const s=d&&d.S;
