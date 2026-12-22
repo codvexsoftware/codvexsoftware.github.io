@@ -654,40 +654,53 @@ const musicTracks={
  menu:new Audio('devril_challenge_menu_demo.mp3'),
  game:new Audio('devril_challenge_oyun_demo.mp3')
 };
-// Safari on iOS ignores HTMLMediaElement.volume. Route music through Web Audio gains.
+// Safari on iOS uses Web Audio gains for independent music volume.
 let musicAudioContext=null,musicGains=null;
 function ensureMusicAudio(){
  if(musicGains)return;
- try{
-  const C=window.AudioContext||window.webkitAudioContext;
-  if(!C)return;
-  musicAudioContext=new C();
-  musicGains={};
-  for(const [key,track] of Object.entries(musicTracks)){
-   const source=musicAudioContext.createMediaElementSource(track);
+ const C=window.AudioContext||window.webkitAudioContext;
+ if(!C)return;
+ try{musicAudioContext=new C()}catch(e){return}
+ musicGains={};
+ for(const [key,track] of Object.entries(musicTracks)){
+  try{
    const gain=musicAudioContext.createGain();gain.gain.value=0;
+   const source=musicAudioContext.createMediaElementSource(track);
    source.connect(gain).connect(musicAudioContext.destination);
    musicGains[key]=gain;
-  }
- }catch(e){musicGains=null}
+   // The media element must not remain at volume=0 after routing.
+   track.volume=1;track.muted=false;
+  }catch(e){console.warn('Music audio routing unavailable:',key,e)}
+ }
+}
+function resumeMusicAudio(){
+ if(musicAudioContext&&musicAudioContext.state!=='running'&&musicAudioContext.state!=='closed')
+  musicAudioContext.resume().catch(()=>{});
 }
 function setTrackVolume(key,value){
  const v=Math.max(0,Math.min(1,value));
- if(musicGains&&musicGains[key])musicGains[key].gain.value=v;
+ if(musicGains&&musicGains[key]){musicTracks[key].volume=1;musicGains[key].gain.value=v}
  else musicTracks[key].volume=v;
 }
 function getTrackVolume(key){
  return musicGains&&musicGains[key]?musicGains[key].gain.value:musicTracks[key].volume;
 }
-for(const track of Object.values(musicTracks)){track.loop=true;track.preload='auto';track.volume=0}
+for(const [key,track] of Object.entries(musicTracks)){
+ track.loop=true;track.preload='auto';track.volume=0;track.hidden=true;
+ track.setAttribute('playsinline','');track.dataset.musicTrack=key;
+ document.body.appendChild(track);
+}
 let musicMode='menu',musicUnlocked=false,musicFade=0;
+function playMusicTrack(key){
+ const track=musicTracks[key];
+ if(musicVolume<=0||document.hidden||!track.paused)return;
+ // A rejected autoplay attempt leaves the track paused so later gestures can retry.
+ track.play().catch(()=>{});
+}
 function setMusicMode(mode){
  musicMode=mode;
  if(!musicUnlocked||document.hidden)return;
- ensureMusicAudio();if(musicAudioContext?.state==='suspended')musicAudioContext.resume().catch(()=>{});
- for(const [key,track] of Object.entries(musicTracks)){
-  if(key===mode&&track.paused)track.play().catch(()=>{});
- }
+ ensureMusicAudio();resumeMusicAudio();playMusicTrack(mode);
  if(musicFade)cancelAnimationFrame(musicFade);
  const beginAt=performance.now(),from=Object.fromEntries(Object.entries(musicTracks).map(([key])=>[key,getTrackVolume(key)]));
  const duration=1300;
@@ -697,16 +710,17 @@ function setMusicMode(mode){
   for(const [key,track] of Object.entries(musicTracks)){
    const target=key===musicMode?musicVolume/100:0;
    setTrackVolume(key,from[key]+(target-from[key])*eased);
-   if(progress===1&&key!==musicMode&&!track.paused)track.pause();
+   if(progress===1&&target===0&&!track.paused)track.pause();
   }
   if(progress<1)musicFade=requestAnimationFrame(fade);else musicFade=0;
  }
  musicFade=requestAnimationFrame(fade);
 }
 function unlockMusic(){
- if(musicUnlocked)return;
+ if(document.hidden)return;
+ const needsStart=!musicUnlocked||(musicVolume>0&&musicTracks[musicMode].paused)||!!(musicAudioContext&&musicAudioContext.state!=='running');
  musicUnlocked=true;
- setMusicMode(musicMode);
+ if(needsStart)setMusicMode(musicMode);
 }
 // iOS Safari can keep HTMLAudioElement playing after the tab/app is backgrounded.
 function pauseBackgroundMusic(){
@@ -724,8 +738,9 @@ document.addEventListener('visibilitychange',()=>{
 window.addEventListener('pagehide',pauseBackgroundMusic);
 window.addEventListener('pageshow',resumeForegroundMusic);
 window.addEventListener('blur',()=>{if(document.hidden)pauseBackgroundMusic()});
-document.addEventListener('pointerdown',unlockMusic,{once:true});
-document.addEventListener('keydown',unlockMusic,{once:true});
+// Touch activation is granted on release/click in mobile browsers, not reliably on touch pointerdown.
+for(const type of ['pointerup','touchend','click','keydown'])
+ document.addEventListener(type,unlockMusic,{capture:true,passive:true});
 document.querySelectorAll('.music-volume').forEach(input=>{
  input.value=musicVolume;
  input.addEventListener('input',()=>{
@@ -733,9 +748,12 @@ document.querySelectorAll('.music-volume').forEach(input=>{
   document.querySelectorAll('.music-volume').forEach(i=>i.value=musicVolume);
   document.querySelectorAll('.music-volume-value').forEach(o=>o.textContent=musicVolume+'%');
   if(musicFade){cancelAnimationFrame(musicFade);musicFade=0}
-  ensureMusicAudio();if(musicAudioContext?.state==='suspended')musicAudioContext.resume().catch(()=>{});
-  for(const [key] of Object.entries(musicTracks))setTrackVolume(key,key===musicMode?musicVolume/100:0);
-  if(musicUnlocked&&musicVolume>0&&musicTracks[musicMode].paused)musicTracks[musicMode].play().catch(()=>{});
+  musicUnlocked=true;ensureMusicAudio();resumeMusicAudio();
+  for(const [key,track] of Object.entries(musicTracks)){
+   setTrackVolume(key,key===musicMode?musicVolume/100:0);
+   if((key!==musicMode||musicVolume===0)&&!track.paused)track.pause();
+  }
+  playMusicTrack(musicMode);
  });
 });
 document.querySelectorAll('.music-volume-value').forEach(o=>o.textContent=musicVolume+'%');
@@ -1673,7 +1691,7 @@ let edgeSwipe=null;document.addEventListener('touchstart',e=>{const p=e.touches[
 /* ---------- Başlat ---------- */
 function boot(d){
   applyLang(pickLang());
-  $('buildVersion').textContent='v1.0.44';
+  $('buildVersion').textContent='v1.0.45';
   snd();const ro=new ResizeObserver(size);ro.observe($('stage'));ro.observe($('msg'));window.visualViewport?.addEventListener('resize',size);requestAnimationFrame(frame);
   document.fonts&&document.fonts.load('20px Lalezar').then(()=>{size()}).catch(()=>{});
   const s=d&&d.S;
