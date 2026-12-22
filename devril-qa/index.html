@@ -406,6 +406,45 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 #card .si em{font-style:normal;font-size:12px;font-weight:800;color:#bf7d0c}
 #card .si button{display:flex;align-items:center;gap:4px;height:34px;padding:0 12px;border-radius:12px;background:#c9351f;color:#fff;font-weight:800;flex:none}
 #card .si button[data-use]{background:var(--deep)}
+
+/* Opening show: existing brand artwork, a single shared impact timeline, and no menu controls. */
+#home{background:var(--bg);z-index:40;isolation:isolate;flex-direction:column;gap:0;overflow:hidden;animation:none!important;pointer-events:none}
+#home .home-hero{position:absolute;left:50%;top:50%;z-index:3;width:min(76vw,330px,48vh);max-width:330px;gap:0;transform:translate(-50%,-50%)}
+#home .splash-icon{width:100%;transform-origin:50% 67%;will-change:transform,opacity;position:relative}
+#home .splash-icon img{width:100%;height:auto;max-height:none;filter:drop-shadow(0 12px 12px #071b5070)}
+#home .home-logo{position:absolute;top:100%;width:100%;font-size:clamp(32px,min(13vw,16vh),92px);opacity:0;transform:translateY(12px);white-space:nowrap}
+#home .home-underline{position:absolute;left:25%;top:calc(100% + clamp(32px,min(13vw,16vh),92px));height:8px;margin:5px auto 0;opacity:0}
+.splash-halo,.splash-floor,.splash-ring,#splashParticles{position:absolute;pointer-events:none;inset:0}
+.splash-halo{background:radial-gradient(ellipse at 50% 48%,#4e9df970,transparent 58%);opacity:0}
+.splash-floor{inset:auto;left:50%;top:63%;width:min(68vw,330px,48vh);height:26px;border-radius:50%;background:#09245d;filter:blur(11px);transform:translate(-50%,-50%) scale(.4);opacity:0}
+.splash-ring{inset:auto;left:50%;top:48%;width:min(54vw,260px);aspect-ratio:1;border:2px solid #a7d8ff;border-radius:50%;box-shadow:0 0 22px #6dd1ff,inset 0 0 14px #6dd1ff;transform:translate(-50%,-50%) scale(.15);opacity:0}
+#splashParticles{z-index:2;overflow:hidden}
+.splash-piece{position:absolute;left:50%;top:48%;opacity:0;will-change:transform,opacity;filter:drop-shadow(0 4px 5px #091f6270)}
+#home.splash-run .splash-icon{animation:splashDrop 1050ms both}
+#home.splash-run .splash-floor{animation:splashShadow 1120ms both}
+#home.splash-run .splash-halo{animation:splashHalo 1600ms both}
+#home.splash-run .splash-ring{animation:splashRing 850ms 640ms both}
+#home.splash-run .splash-piece{animation:splashScatter 1080ms calc(640ms + var(--delay)) cubic-bezier(.13,.65,.18,1) both}
+#home.splash-run .home-logo,#home.splash-run .home-underline{animation:splashWord 420ms 1060ms ease-out both}
+#home.splash-out{transition:opacity .32s ease-out!important;opacity:0}
+@keyframes splashDrop{0%{opacity:0;transform:translateY(-76vh) rotate(-11deg) scale(.84)}8%{opacity:1}60%{transform:translateY(0) rotate(1deg) scaleX(1.12) scaleY(.82)}72%{transform:translateY(-21px) rotate(-2deg) scaleX(.96) scaleY(1.04)}86%{transform:translateY(2px) rotate(.6deg) scaleX(1.02) scaleY(.98)}100%{opacity:1;transform:none}}
+@keyframes splashShadow{0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}60%{opacity:.55;transform:translate(-50%,-50%) scale(1.1)}77%{opacity:.26;transform:translate(-50%,-50%) scale(.85)}100%{opacity:.28;transform:translate(-50%,-50%) scale(.95)}}
+@keyframes splashHalo{0%{opacity:0}38%{opacity:.2}43%{opacity:1}65%{opacity:.64}100%{opacity:.36}}
+@keyframes splashRing{0%{opacity:.85;transform:translate(-50%,-50%) scale(.2)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.15)}}
+@keyframes splashScatter{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0deg)}10%{opacity:1}48%{opacity:.95;transform:translate(calc(-50% + var(--mx)),calc(-50% + var(--my))) scale(1) rotate(var(--midrot))}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.62) rotate(var(--rot))}}
+@keyframes splashWord{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#home .splash-icon{transform:none;opacity:1}#home .home-logo,#home .home-underline{opacity:1;transform:none}#home .splash-ring,#splashParticles{display:none}}
+/* The coach occupies space above the board instead of obscuring a button or a tile. */
+#lessonCard{width:min(100%,540px);flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px;background:#fff3ce;color:#142b70;border:2px solid #f6c445;border-radius:12px;padding:7px 10px;margin:0 0 4px;box-shadow:0 3px 0 #d2941590;font-size:clamp(11px,3vw,14px);line-height:1.22}
+#lessonProgress{grid-column:1/-1;color:#735316;font-size:10px;font-weight:900;letter-spacing:.035em}
+#lessonCopy{display:grid;gap:2px;min-width:0}
+#lessonTitle{font-size:1.08em;font-weight:1000;color:#183781}
+#lessonNext{background:#183781;color:#fff;border-radius:9px;padding:8px 11px;min-height:34px;max-width:105px;font-size:11px;font-weight:900}
+#app.lesson #msg{display:none}
+#app.lesson button.lesson-locked{opacity:.48;filter:saturate(.6)}
+.lesson-target{outline:3px solid #ffda42!important;outline-offset:2px!important;box-shadow:0 0 0 5px #ffda4233,0 0 17px #ffdb4b99!important}
+#cv.lesson-target{outline-offset:-3px!important}
+@media(orientation:landscape) and (max-height:440px){#lessonCard{padding:4px 6px;font-size:10px;gap:2px 4px;margin-bottom:2px}#lessonProgress{font-size:9px}#lessonNext{padding:5px 7px;min-height:28px}}
 .qa-label{color:#fff;background:#10265e;border:1px solid #f6c445;border-radius:8px;padding:3px 10px;margin:0 auto 5px;text-align:center;width:max-content;font:800 12px/1.3 system-ui,sans-serif}</style></head><body>
 
 <svg id="art" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1200 800" aria-hidden="true">
@@ -418,16 +457,12 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 <use href="#tulip" transform="translate(1075 400) rotate(9) scale(-1.05 1.05)"/><use href="#carn" transform="translate(915 560) rotate(-8) scale(.8)"/><use href="#tulip" transform="translate(1175 640) rotate(16) scale(.7)"/></g>
 </svg>
 
-<section id="home" aria-label="Tiltray">
-<div class="home-hero"><img src="tiltray-brand.svg" alt="" aria-hidden="true"><div class="home-logo" role="img" aria-label="Tiltray"><span class="wordmark-initial">T</span>iltray</div><span class="home-underline" aria-hidden="true"></span><p class="home-tag" data-t="homeTag">Strateji, Düşünce, Hamle!</p></div>
-<div class="home-actions"><p class="qa-label">QA · TEST</p><button id="homePlay"><svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3L21 12 4 21Z"/></svg><span data-t="homePlay">Oyuna Başla</span></button>
-<div class="home-links">
-<button id="homeStats"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="12" width="5" height="10" rx="1"/><rect x="9" y="2" width="5" height="20" rx="1"/><rect x="16" y="7" width="5" height="15" rx="1"/></svg><span data-t="homeStats">İstatistik</span></button>
-<button id="homeAchievements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v3a4 4 0 0 0 4 4m10-7h4v3a4 4 0 0 1-4 4M12 15v5m-5 1h10"/></svg><span data-t="homeAchievements">Başarımlar</span></button>
-<button id="homeSettings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M10 2h4l1 3 3 1 3 3-2 3 2 3-3 3-3 1-1 3h-4l-1-3-3-1-3-3 2-3-2-3 3-3 3-1z"/><circle cx="12" cy="12" r="3"/></svg><span data-t="homeSettings">Ayarlar</span></button>
-</div></div></section>
+<section id="home" aria-label="Tiltray" aria-busy="true">
+<div class="splash-halo" aria-hidden="true"></div><div class="splash-ring" aria-hidden="true"></div><div class="splash-floor" aria-hidden="true"></div><div id="splashParticles" aria-hidden="true"></div>
+<div class="home-hero"><div class="splash-icon"><img src="tiltray-brand.svg" alt="" aria-hidden="true"></div><div class="home-logo" role="img" aria-label="Tiltray"><span class="wordmark-initial">T</span>iltray</div><span class="home-underline" aria-hidden="true"></span></div>
+</section>
 <section id="map" hidden><div>
-<header class="map-header"><button class="ic" id="mHome" data-ta="homeBack" aria-label="Ana menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="mapTop" role="button" tabindex="0" aria-label="Tiltray"><span class="wordmark-initial">T</span>iltray</h1><button class="ic" id="mSettings" data-ta="homeSettings" aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2h4l1 3 3 1 3 3-2 3 2 3-3 3-3 1-1 3h-4l-1-3-3-1-3-3 2-3-2-3 3-3 3-1z"/><circle cx="12" cy="12" r="3"/></svg></button>
+<header class="map-header"><button class="ic" id="mStats" data-ta="homeStats" aria-label="İstatistik"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="8" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg></button><h1 id="mapTop" role="button" tabindex="0" aria-label="Tiltray"><span class="wordmark-initial">T</span>iltray</h1><button class="ic" id="mSettings" data-ta="homeSettings" aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2h4l1 3 3 1 3 3-2 3 2 3-3 3-3 1-1 3h-4l-1-3-3-1-3-3 2-3-2-3 3-3 3-1z"/><circle cx="12" cy="12" r="3"/></svg></button>
 <button class="ic flame" id="mFlame" aria-label="Oyun serisi"><span></span><b>0</b></button>
 <button class="ic daily" id="mDaily" data-ta="dailyBtn" aria-label="Günlük"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><path d="M2.5 9h19M12 9v11.5"/><path d="M12 9c-2-4.5-6.5-4.5-6.5-2S9 9 12 9zm0 0c2-4.5 6.5-4.5 6.5-2S15 9 12 9z"/></svg></button>
 <button class="ic" id="mHelp" data-ta="help" aria-label="Nasıl oynanır"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 8.5a4 4 0 1 1 5.6 3.7c-1.1.5-1.6 1.2-1.6 2.3M12 19.5v.01"/></svg></button>
@@ -449,7 +484,7 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 </header>
 <div class="volume-row"><label class="volume-control"><span data-t="volume">Ses seviyesi</span><input class="volume" type="range" min="0" max="100" step="1" value="100" data-ta="volume" aria-label="Ses seviyesi"><output class="volume-value">100%</output></label><label class="volume-control music-control"><span data-music-label data-t="homeMusic">Müzik</span><input class="volume music-volume" type="range" min="0" max="100" step="1" value="65" data-ta="homeMusic" aria-label="Müzik"><output class="music-volume-value">65%</output></label></div>
 <div id="hud"><div class="mv" id="mvB"><span id="mvL">Hamle</span><b id="left">0</b></div><div id="goals" data-ta="goals" aria-label="Hedefler"></div><div id="nx"><span data-t="next">Sıradaki</span><canvas id="next"></canvas></div></div>
-<div id="stage"><canvas id="cv" tabindex="0" role="application" data-ta="board" aria-label="Oyun tepsisi. Sol ve sağ ok taşır, yukarı ok döndürür, boşluk bırakır, Q ve E tepsiyi çevirir."></canvas><div id="msg" aria-live="polite"></div></div>
+<div id="stage"><div id="lessonCard" hidden role="status" aria-live="polite"><div id="lessonProgress"></div><div id="lessonCopy"><strong id="lessonTitle"></strong><span id="lessonText"></span></div><button id="lessonNext" hidden type="button"></button></div><canvas id="cv" tabindex="0" role="application" data-ta="board" aria-label="Oyun tepsisi. Sol ve sağ ok taşır, yukarı ok döndürür, boşluk bırakır, Q ve E tepsiyi çevirir."></canvas><div id="msg" aria-live="polite"></div></div>
 <div id="tools"><div id="boost"><button id="bHam" class="bo" data-ta="hamAria" data-p="ham" aria-label="Çekiç: dokunduğun taşı kırar, 30 altın"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 2.6l7.8 7.8-2.8 2.8-2.1-2.1-9 9a2.200 2.200 0 0 1-3.100-3.100l9-9-2.600-2.600z"/></svg><small>30</small></button><button id="bShf" class="bo" data-ta="shfAria" data-p="shf" aria-label="Karıştır: desenleri yeniden dağıtır, 40 altın"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3.500c4.500 0 6.500 10 11 10H21M3 17h3.500c1.700 0 3-1.500 4-3.300M14 9.600C15 8 16.200 7 17.500 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><small>40</small></button></div><button id="bUndo" class="bo" type="button" data-ta="undoAria" aria-label="Son hamleyi geri al"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H4V2"/><path d="M4 7a9 9 0 1 1-1 8"/></svg><small>1</small></button></div>
 <div id="row"><div class="sc"><span><span data-t="score">Puan</span> <b id="score">0</b></span><span id="gold"></span></div>
 <div id="pips"><div class="pl"><span data-t="tilt">Çevirme</span><span class="dots" id="pDots" role="img" aria-label="Çevirme hakkı"><i></i><i></i><i></i></span></div><div class="tb" id="tBar" role="progressbar" data-ta="tiltNext" aria-label="Sonraki çevirme hakkı" aria-valuemin="0" aria-valuemax="100"><i></i></div></div></div>
@@ -467,7 +502,7 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 
 /* Yayın sürümü Actions tarafından güncellenir; oyun kayıtları korunur. */
 if(typeof window!=='undefined'){
-window.DEVRIL_BUILD='05cf125f2373ab2f63d5bc70298f0a5ec5b1a411';
+window.DEVRIL_BUILD='acd8f707f05887303d6e6d856fa7e2d6ab7d95ef';
 (function(){
   if(!/^https:\/\/codvexsoftware\.github\.io\/devril\/?/.test(location.href))return;
   let checking=false;
@@ -480,7 +515,7 @@ window.DEVRIL_BUILD='05cf125f2373ab2f63d5bc70298f0a5ec5b1a411';
       if(response.ok){
         const html=await response.text();
         const match=html.match(/window\.DEVRIL_BUILD='([^']+)'/);
-        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='05cf125f2373ab2f63d5bc70298f0a5ec5b1a411'){
+        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='acd8f707f05887303d6e6d856fa7e2d6ab7d95ef'){
           const next=new URL(location.href);next.searchParams.set('v',match[1]);next.searchParams.delete('_check');
           location.replace(next.href);
         }
@@ -1214,9 +1249,17 @@ function art(x,key,s){ // merkez 0,0, kenar s
   }else if(key==='ice'){
     x.fillStyle='rgba(214,243,255,.6)';rr(x,-.47,-.47,.94,.9,.18);x.fill();x.strokeStyle='#fff';x.lineWidth=.05;x.stroke();
     x.lineCap='round';x.lineWidth=.06;x.beginPath();x.moveTo(-.3,-.06);x.lineTo(-.08,-.3);x.moveTo(-.3,.14);x.lineTo(-.19,.03);x.moveTo(.17,.3);x.lineTo(.32,.14);x.stroke();
-  }else if(key==='mark'){
-    x.fillStyle='#e8a317';rr(x,-.46,-.46,.92,.92,.14);x.fill();x.fillStyle='#f6c445';rr(x,-.4,-.4,.8,.8,.1);x.fill();
-    x.fillStyle='#fff';x.beginPath();x.moveTo(0,-.24);x.lineTo(.24,0);x.lineTo(0,.24);x.lineTo(-.24,0);x.fill();
+  }else if(key==='mark'||key==='mark2'){
+    const deep=key==='mark2',g=x.createLinearGradient(-.45,-.45,.45,.45);
+    g.addColorStop(0,deep?'#fff0a0':'#fff8c9');g.addColorStop(.36,deep?'#ce8b16':'#ffd65b');g.addColorStop(.72,deep?'#ab650b':'#ebac32');g.addColorStop(1,deep?'#f4c64d':'#fff096');
+    x.fillStyle=deep?'#754207':'#b77712';rr(x,-.475,-.475,.95,.95,.15);x.fill();
+    x.fillStyle=g;rr(x,-.445,-.445,.89,.86,.13);x.fill();
+    x.strokeStyle='#fff5be';x.lineWidth=.035;rr(x,-.40,-.40,.80,.77,.105);x.stroke();
+    x.strokeStyle=deep?'#7c4909':'#a8650e';x.lineWidth=.038;rr(x,-.35,-.35,.70,.68,.085);x.stroke();
+    if(deep){x.strokeStyle='#ffe88e';x.lineWidth=.032;rr(x,-.30,-.30,.60,.58,.065);x.stroke()}
+    x.fillStyle=deep?'#9e5d0a':'#ba790f';x.beginPath();x.moveTo(0,-.245);x.lineTo(.240,0);x.lineTo(0,.245);x.lineTo(-.240,0);x.closePath();x.fill();
+    x.fillStyle='#fff7c5';x.beginPath();x.moveTo(0,-.192);x.lineTo(.18,-.012);x.lineTo(0,.165);x.lineTo(-.18,-.012);x.closePath();x.fill();
+    x.fillStyle=deep?'#d28d18':'#e6a822';x.beginPath();x.moveTo(0,-.192);x.lineTo(.18,-.012);x.lineTo(0,.165);x.closePath();x.fill();
   }else if(key==='wind'){
     x.strokeStyle='#fff';x.lineWidth=.09;x.lineCap='round';x.beginPath();
     x.moveTo(-.4,-.18);x.lineTo(.12,-.18);x.arc(.12,-.3,.12,Math.PI/2,-Math.PI*.9,true);
@@ -1279,12 +1322,13 @@ function fitTiltScale(width,height,cx,cy,half,angle,dx=0,dy=0){
 function size(){
   if($('app').hidden)return;
   const b=$('stage').getBoundingClientRect(),m=$('msg').getBoundingClientRect();if(b.width<50||b.height<50)return;
-  dpr=dprN();({cell,fr,top,W,H}=fitBoard(b.width,b.height,m.height));
+  const guide=$('lessonCard'),guideHeight=guide&&!guide.hidden?guide.getBoundingClientRect().height+4:0;
+  dpr=dprN();({cell,fr,top,W,H}=fitBoard(b.width,b.height,m.height+guideHeight));
   const sameSize=cv.width===W*dpr&&cv.height===H*dpr&&cv.style.width===W+'px';
   // The cached tile artwork also depends on the selected tile set.
   if(sameSize&&spr[0]&&spriteSkin===SKN&&spriteCell===cell&&spriteDpr===dpr)return;
   if(!sameSize){cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px'}
-  spr={};for(const k of[0,1,2,3,4,'s1','s2',NAZAR,CUP,KANDIL,MUHUR,'ice']){const c=document.createElement('canvas');c.width=c.height=Math.ceil(cell*dpr);const y=c.getContext('2d');y.translate(c.width/2,c.width/2);art(y,k,c.width);spr[k]=c}
+  spr={};for(const k of[0,1,2,3,4,'s1','s2',NAZAR,CUP,KANDIL,MUHUR,'ice','mark','mark2']){const c=document.createElement('canvas');c.width=c.height=Math.ceil(cell*dpr);const y=c.getContext('2d');y.translate(c.width/2,c.width/2);art(y,k,c.width);spr[k]=c}
   spriteSkin=SKN;spriteCell=cell;spriteDpr=dpr;
   drawNext()}
 const keyOf=t=>t.k===STONE?(t.hp>1?'s2':'s1'):t.k;
@@ -1317,7 +1361,8 @@ function frame(t){
   x.fillStyle=TR.f;x.beginPath();x.roundRect(-h,-h,h*2,h*2,18);x.fill();
   x.fillStyle='#fff';for(let i=0;i<4;i++){x.save();x.rotate(i*Math.PI/2);for(let j=0;j<N*2-1;j++){if(i===0)continue;const q=-B/2+cell/2*(j+1);x.beginPath();x.arc(q,-h+fr/2,j%2?2.6:1.5,0,7);x.fill()}x.restore()}
   x.fillStyle=TR.b;x.beginPath();x.roundRect(-B/2,-B/2,B,B,8);x.fill();
-  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const m=M[r][c];x.fillStyle=m?(m>1?'#e8a317':'#f6c445'):(r+c)%2?TR.k:'';if(x.fillStyle&&(m||(r+c)%2))x.fillRect(-B/2+c*cell,-B/2+r*cell,cell,cell)}
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const m=M[r][c],a=-B/2+c*cell,b=-B/2+r*cell;if((r+c)%2){x.fillStyle=TR.k;x.fillRect(a,b,cell,cell)}if(m)x.drawImage(spr[m>1?'mark2':'mark'],a,b,cell,cell)}
+  if(lesson&&lessonAction()==='aim'){const a=-B/2+lesson.targetCol*cell;x.fillStyle='#f6c44522';x.fillRect(a,-B/2,cell,B);x.strokeStyle='#f6c445';x.lineWidth=2;x.setLineDash([5,4]);x.strokeRect(a+2,-B/2+2,cell-4,B-4);x.setLineDash([])}
   // Seçili sütunu kaplayan yarı saydam görsel katman kaldırıldı.
   x.save();x.beginPath();x.rect(-B/2,-B/2-(ang?0:cell*3),B,B+(ang?0:cell*3));x.clip();
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){const q=G[r][c];if(!q)continue;
@@ -1328,13 +1373,14 @@ function frame(t){
   // altın kare köşeleri taşın üstünde görünür
   const k=cell*.26;x.lineCap='round';
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){const m=M[r][c];if(!m||!G[r][c])continue;const a=-B/2+c*cell+3,b=-B/2+r*cell+3,e=cell-6;
-    x.strokeStyle=m>1?'#bf7d0c':'#f6c445';x.lineWidth=m>1?5:4;x.beginPath();
-    x.moveTo(a,b+k);x.lineTo(a,b);x.lineTo(a+k,b);x.moveTo(a+e-k,b);x.lineTo(a+e,b);x.lineTo(a+e,b+k);x.moveTo(a+e,b+e-k);x.lineTo(a+e,b+e);x.lineTo(a+e-k,b+e);x.moveTo(a+k,b+e);x.lineTo(a,b+e);x.lineTo(a,b+e-k);x.stroke()}
+    x.strokeStyle='#87500a';x.lineWidth=m>1?7:6;x.beginPath();
+    x.moveTo(a,b+k);x.lineTo(a,b);x.lineTo(a+k,b);x.moveTo(a+e-k,b);x.lineTo(a+e,b);x.lineTo(a+e,b+k);x.moveTo(a+e,b+e-k);x.lineTo(a+e,b+e);x.lineTo(a+e-k,b+e);x.moveTo(a+k,b+e);x.lineTo(a,b+e);x.lineTo(a,b+e-k);x.stroke();x.strokeStyle=m>1?'#ffd26c':'#fff1a0';x.lineWidth=m>1?4:3;x.stroke()}
   if(pre.l)for(const q of pre.l){const gx=-B/2+q.c*cell,gy=-B/2+q.r*cell;drawT({k:q.k},gx+cell/2,gy+cell/2,.92,.38+.2*pulse);x.strokeStyle=COL[q.k][1];x.lineWidth=2.5;x.setLineDash([5,4]);x.beginPath();x.roundRect(gx+3,gy+3,cell-6,cell-6,cell*.16);x.stroke();x.setLineDash([])}
   for(const f of flash){f.t+=dt*3;const a=1-f.t;if(a<=0)continue;x.fillStyle=`rgba(255,255,255,${a*.9})`;const th=cell*a,fx=-B/2+(f.c+.5)*cell,fy=-B/2+(f.r+.5)*cell;
     if(f.k===KANDIL){x.fillStyle=`rgba(255,220,140,${a*.85})`;x.beginPath();x.roundRect(fx-cell*1.5,fy-cell*1.5,cell*3,cell*3,cell*.3);x.fill()}
     else if(f.k===MUHUR){x.strokeStyle=`rgba(255,255,255,${a})`;x.lineWidth=8*a;x.beginPath();x.arc(fx,fy,cell*(.5+f.t*5),0,7);x.stroke()}
     else{x.fillRect(-B/2,fy-th/2,B,th);x.fillRect(fx-th/2,-B/2,th,B)}}
+  if(lesson&&lessonAction()==='hit'&&lesson.hitCell){const [r,c]=lesson.hitCell;x.strokeStyle='#ffe36b';x.lineWidth=3;x.beginPath();x.roundRect(-B/2+c*cell+1,-B/2+r*cell+1,cell-2,cell-2,cell*.16);x.stroke()}
   if(ham&&hamCell){const [r,c]=hamCell;x.strokeStyle='#e0442f';x.lineWidth=4;x.setLineDash([6,4]);x.beginPath();x.roundRect(-B/2+c*cell+2,-B/2+r*cell+2,cell-4,cell-4,cell*.18);x.stroke();x.setLineDash([])}
   flash=flash.filter(f=>f.t<1);
   x.restore();
@@ -1444,12 +1490,12 @@ function goalsUI(){
 function hud(){
   if(!S)return;
   const E=S.D.endless;$('boost').hidden=E;$('mvL').textContent=E?t('stage'):t('moves');
-  $('lvT').textContent=E?t('endlessShort'):S.daily?t('gNo',{n:S.daily}):t('level',{n:S.L});$('lvC').textContent=E?t('beatRecord'):S.daily?t('gTitle'):t('chn')[S.D.ch];
+  $('lvT').textContent=E?t('endlessShort'):S.daily?t('gNo',{n:S.daily}):t('level',{n:S.L});$('lvC').textContent=E?t('beatRecord'):S.daily?t('gTitle'):lesson?lessonWords().title:t('chn')[S.D.ch];
   $('left').textContent=E?V.st:V.left;$('mvB').classList.toggle('low',!E&&V.left<=5);
   if(E&&$('eBar')){const G=R.eGoal(V.st),b=(prog.best||{}).sc||0;$('eBar').style.width=Math.min(100,V.eg/G*100)+'%';
     $('eTx').textContent=t('nextStage',{a:Math.min(V.eg,G),b:G})+(b?' · '+t('recordX',{x:fmt(Math.max(b,V.sc))}):'')}
-  $('score').textContent=fmt(V.sc);$('gold').innerHTML=coin(15)+fmt(prog.coin);
-  $('bHam').className='bo'+(ham?' on':'')+(prog.coin<PRICE.ham?' no':'');$('bShf').className='bo'+(prog.coin<PRICE.shf?' no':'');
+  $('score').textContent=fmt(V.sc);$('gold').innerHTML=coin(15)+fmt(gameGold());
+  $('bHam').className='bo'+(ham?' on':'')+(gameGold()<PRICE.ham?' no':'');$('bShf').className='bo'+(gameGold()<PRICE.shf?' no':'');
   const bonus=R.bonusGoal(S);const bonusEl=$('bonusGoal');if(bonusEl&&bonus)bonusEl.textContent=(bonus.done?'✓ ':'★ ')+t('bLabel',{x:t(bonus.type==='chain'?'bChain':'bBig')});
   V.rem.forEach((n,i)=>{const e=$('g'+i);if(!e)return;e.textContent=n?n:'✓';e.parentNode.classList.toggle('ok',!n)});
   [...$('pDots').children].forEach((e,i)=>e.classList.toggle('on',i<V.tilt));$('pDots').setAttribute('aria-label',t('tiltCount',{a:V.tilt,b:R.MAXT}));
@@ -1461,24 +1507,24 @@ const fromS=()=>({g:S.g,M:S.M,sc:S.score,rem:R.rem(S),tilt:S.tilt,charge:S.charg
 let recSaid=false,undoSnapshot=null,undoUsed=false;
 const cloneGame=()=>JSON.parse(JSON.stringify(S));
 function updateStrategy(){if(!S)return;
-  $('bUndo').disabled=busy||S.over||undoUsed||!undoSnapshot;
+  $('bUndo').disabled=busy||S.over||undoUsed||!undoSnapshot||(lesson&&lessonAction()!=='undo');
   $('bUndo').querySelector('small').textContent=undoUsed?'0':'1';
 }
-function undoMove(){if(!undoSnapshot||undoUsed||!S||busy||S.over)return;
-  S=undoSnapshot;undoSnapshot=null;undoUsed=true;V=fromS();px=S.col;ang=0;parts=[];pops=[];off.clear();scl.clear();hud();drawNext();updateStrategy();msg(t('undone'),900)}
+function undoMove(){if(!lessonAllows('undo')||!undoSnapshot||undoUsed||!S||busy||S.over)return;
+  S=undoSnapshot;undoSnapshot=null;undoUsed=true;V=fromS();px=S.col;ang=0;parts=[];pops=[];off.clear();scl.clear();hud();drawNext();updateStrategy();msg(t('undone'),900);if(lesson)lessonAdvance()}
 $('bUndo').onclick=undoMove;
 
 /* ---------- Oyun akışı ---------- */
 async function play(){
-  if(busy||!S||S.over)return;
+  if((lesson&&!lessonAllows('drop')&&!lessonAllows('flick'))||busy||!S||S.over)return;
   const snapshot=cloneGame();const ph=R.place(S);dLog(ph);
   if(!ph){if(S.D.endless&&!R.moves(S.g,S.cur).length){S.over=true;S.why='full';finish();return}if(!calm)shake=6;note(0,0,'sine',.12,.12);msg(t('mNoFit'),1200);return}
-  undoSnapshot=snapshot;busy=true;V.left=S.D.moves-S.used;hud();updateStrategy();
+  undoSnapshot=snapshot;busy=true;lessonAwait();V.left=S.D.moves-S.used;hud();updateStrategy();
   await run(ph);finish()}
 async function tiltIt(d){
-  if(busy||!S||S.over)return;
+  if(!lessonAllows(d<0?'tiltLeft':'tiltRight')||busy||!S||S.over)return;
   if(!S.tilt){msg(t('mNoTilt'),1600);return}
-  undoSnapshot=cloneGame();busy=true;const ph=R.tilt(S,d);if(S.daily&&ph)S.dlog.push('t');V.tilt=S.tilt;hud();await run(ph);finish()}
+  undoSnapshot=cloneGame();busy=true;lessonAwait();const ph=R.tilt(S,d);if(S.daily&&ph)S.dlog.push('t');V.tilt=S.tilt;hud();await run(ph);finish()}
 // Yeni çevirme hakkı: çubuk dolup parlar, yuva büyür, çevirme düğmeleri ışıldar. Hiçbir şeyi engellemez.
 let barLock=false,barT;
 function gainFx(n){
@@ -1488,11 +1534,11 @@ function gainFx(n){
   barT=setTimeout(()=>{barLock=false;tb.classList.add('nt');tb.classList.remove('gain');hud();requestAnimationFrame(()=>requestAnimationFrame(()=>tb.classList.remove('nt')))},calm?0:700);
   setTimeout(()=>{dot&&dot.classList.remove('new');$('bL').classList.remove('glow');$('bR').classList.remove('glow')},1400);
   say(t('sTilt'),.6,N>>1,30,'#8fe9ee');[4,7,11].forEach((i,j)=>note(i,j*.06,'sine',.1,.3));buzz([15,40,15])}
-function finish(){busy=false;if(S.tilt>V.tilt)gainFx(S.tilt);Object.assign(V,fromS());hud();drawNext();updateStrategy();idle();if(S.D.endless)save('endless',S.over?null:S);if(S.over)end()}
+function finish(){busy=false;if(S.tilt>V.tilt)gainFx(S.tilt);Object.assign(V,fromS());hud();drawNext();updateStrategy();idle();if(lessonFinish())return;if(S.D.endless)save('endless',S.over?null:S);if(S.over)end()}
 let rotA=null;
 function handCenter(){const ph=Math.max(...S.cur.map(q=>q.y))+1,p=S.cur.map(q=>[fr+(px+q.x+.5)*cell,top-(ph-q.y-.5)*cell-3]);return[p.reduce((a,q)=>a+q[0],0)/p.length,p.reduce((a,q)=>a+q[1],0)/p.length]}
-const rot=(d=1)=>{d=typeof d==='number'?d:1;if(busy||!S||S.over)return;rotA={t:performance.now(),o:handCenter(),dir:d>0?1:-1};S.cur=d>0?R.spin(S.cur):(()=>{const w=Math.max(...S.cur.map(q=>q.x));return S.cur.map(q=>({...q,x:q.y,y:w-q.x}))})();S.col=Math.max(0,Math.min(S.col,N-pw(S.cur)));note(1,0,'sine',.07,.08);hover=true};
-const move=d=>{if(!S)return;hover=true;S.col=Math.max(0,Math.min(N-pw(S.cur),S.col+d))};
+const rot=(d=1)=>{d=typeof d==='number'?d:1;if(!lessonAllows('rotate')||busy||!S||S.over)return;rotA={t:performance.now(),o:handCenter(),dir:d>0?1:-1};S.cur=d>0?R.spin(S.cur):(()=>{const w=Math.max(...S.cur.map(q=>q.x));return S.cur.map(q=>({...q,x:q.y,y:w-q.x}))})();S.col=Math.max(0,Math.min(S.col,N-pw(S.cur)));note(1,0,'sine',.07,.08);hover=true;if(lesson)lessonAdvance()};
+const move=d=>{if(lesson){lessonAim(S.col+d);return}if(!S)return;hover=true;S.col=Math.max(0,Math.min(N-pw(S.cur),S.col+d))};
 async function end(){
   const L=S.L;
   if(S.daily){dailyEnd();return}
@@ -1527,22 +1573,22 @@ async function end(){
     if(can&&prog.coin>=p){bt.classList.add('win');bt.insertAdjacentHTML('beforebegin',`<p class="lpc">${t(S.cont?'contMore':'contNote')}</p>`)}
     else if(can)bt.insertAdjacentHTML('beforebegin',`<p class="lpc">${t('contNeed',{p,c:prog.coin})}</p>`)}}
 const contPrice=()=>PRICE.more*2**(S&&S.cont||0);
-function more(){const p=contPrice();if(!S||prog.coin<p||!R.revive(S))return;prog.coin-=p;save('prog',prog);Object.assign(V,fromS());V.left=S.D.moves-S.used;note(4);note(7,.08);hud();drawNext();updateStrategy();idle();msg(t('contGo'),1300);cv.focus({preventScroll:true})}
+function more(){const p=contPrice();if(!lessonAllows('more')||!S||gameGold()<p||!R.revive(S))return;spendGameGold(p);Object.assign(V,fromS());V.left=S.D.moves-S.used;note(4);note(7,.08);hud();drawNext();updateStrategy();idle();msg(t('contGo'),1300);cv.focus({preventScroll:true});if(lesson)lessonAdvance()}
 function goalProg(){const r=R.rem(S),g0=S.goal0||r;return S.D.goals.map((q,i)=>{const tot=Math.max(1,g0[i]),left=Math.min(r[i],tot);return{q,tot,done:tot-left,f:(tot-left)/tot}})}
 function loseProg(){const gp=goalProg(),pct=Math.round(100*gp.reduce((a,g)=>a+g.f,0)/gp.length),pf=new Intl.NumberFormat(lang,{style:'percent'}).format(pct/100);
   return `<div class="lp"><div class="lpb"><i style="width:${pct}%"></i></div><b>${pf}</b></div><p class="lpm">${t(pct>=75?'lpClose':pct>=40?'lpHalf':'lpStart')}</p>
   <ul class="lpl">${gp.map(g=>`<li class="${g.f>=1?'ok':''}"><i data-ic="${gIcon(g.q)}"></i><span>${g.q.t==='color'?t('colors')[g.q.k]:t({ice:'rIce',mark:'rMark',cup:'rCup',stone:'rStone'}[g.q.t])}</span><em>${g.f>=1?'✓':g.done+' / '+g.tot}</em><s style="width:${Math.round(g.f*100)}%"></s></li>`).join('')}</ul>`}
-const pay=k=>{if(prog.coin<PRICE[k])return false;prog.coin-=PRICE[k];save('prog',prog);return true};
-async function useHam(r,c){const q=S.g[r]&&S.g[r][c];if(!q||q.k===CUP){msg(q?t('mCupHam'):t('mTapTile'),1500);return}
-  if(!pay('ham'))return;ham=false;hamCell=null;busy=true;thud(120);buzz(30);const ph=R.hammer(S,r,c);await run(ph);finish()}
-async function useShf(){if(busy||!S||S.over)return;if(prog.coin<PRICE.shf){msg(t('mNeedShf',{p:PRICE.shf}),1600);return}
-  ham=false;pay('shf');busy=true;hud();await run(R.shuffle(S));finish()}
-function toggleHam(){if(busy||!S||S.over)return;if(!ham&&prog.coin<PRICE.ham){msg(t('mNeedHam',{p:PRICE.ham}),1600);return}
-  ham=!ham;hamCell=null;hud();ham?msg(t('mHam')):idle()}
-function start(L){begin(R.newGame(L))}
+const pay=k=>spendGameGold(PRICE[k]);
+async function useHam(r,c){if(!lessonAllows('hit')||busy||!S||S.over)return;if(lesson&&(!lesson.hitCell||lesson.hitCell[0]!==r||lesson.hitCell[1]!==c))return;const q=S.g[r]&&S.g[r][c];if(!q||q.k===CUP){msg(q?t('mCupHam'):t('mTapTile'),1500);return}
+  if(!pay('ham'))return;ham=false;hamCell=null;busy=true;lessonAwait();thud(120);buzz(30);const ph=R.hammer(S,r,c);await run(ph);finish()}
+async function useShf(){if(!lessonAllows('shuffle')||busy||!S||S.over)return;if(gameGold()<PRICE.shf){msg(t('mNeedShf',{p:PRICE.shf}),1600);return}
+  ham=false;pay('shf');busy=true;lessonAwait();hud();await run(R.shuffle(S));finish()}
+function toggleHam(){if(!lessonAllows('hammer')||busy||!S||S.over)return;if(!ham&&gameGold()<PRICE.ham){msg(t('mNeedHam',{p:PRICE.ham}),1600);return}
+  ham=!ham;hamCell=null;hud();ham?msg(t('mHam')):idle();if(lesson&&ham)lessonAdvance()}
+function start(L){if(L===1)return startLesson();begin(R.newGame(L))}
 function begin(s){
   barLock=false;clearTimeout(barT);ham=false;hamCell=null;recSaid=false;undoSnapshot=null;undoUsed=false;S=s;if(!S.goal0)S.goal0=R.rem(S);V=fromS();busy=false;px=S.col;ang=0;parts=[];pops=[];off.clear();scl.clear();
-  $('home').hidden=true;$('map').hidden=true;$('app').hidden=false;setMusicMode('game');goalsUI();size();hud();drawNext();updateStrategy();idle();cv.focus({preventScroll:true});gestureTutorial()}
+  $('home').hidden=true;$('map').hidden=true;$('app').hidden=false;setMusicMode('game');goalsUI();size();hud();drawNext();updateStrategy();idle();cv.focus({preventScroll:true});if(!lesson)gestureTutorial()}
 
 /* ---------- Harita ---------- */
 const coin=n=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12.6" r="10.4" fill="#bf7d0c"/><circle cx="12" cy="11.6" r="10" fill="#f6c445"/><circle cx="12" cy="11.6" r="6.8" fill="none" stroke="#fff2c2" stroke-width="1.3"/><path d="M12 7.6l4 4-4 4-4-4z" fill="#bf7d0c"/></svg>`;
@@ -1705,7 +1751,7 @@ async function gunShare(){const r=gunToday();if(!r)return;const s=dailyText(r);
   let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch(e){}
   if(!ok){const a=document.createElement('textarea');a.value=s;a.style.position='fixed';a.style.opacity='0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove()}
   dailyCard(ok)}
-function dailyPre(){const n=dayNo(),r=gunToday();if(r)return dailyCard();
+function dailyPre(){if(!QA_MODE&&!prog.st[0]){pre(1);return}const n=dayNo(),r=gunToday();if(r)return dailyCard();
   const {L}=dailyLevel(n),D=R.level(L);
   open(`<h2 id="dT">${t('gTitle')} #${n}</h2><p class="sub">${new Date().toLocaleDateString(LOCALE[lang]||'tr-TR',{day:'numeric',month:'long'})}</p><p>${t('gIntro')}</p>
     <ul>${D.goals.map(q=>`<li><i data-ic="${gIcon(q)}"></i>${gText(q)}</li>`).join('')}
@@ -1866,8 +1912,8 @@ Object.assign(I18N.de,{"dropBtn": "Ablegen", "dropAria": "Deinen Stein fallen la
 Object.assign(I18N.fr,{"dropBtn": "Lâcher", "dropAria": "Lâcher ta pièce", "idleHint": "Touche : tourner · Glisse : viser · Vite en bas : lâcher", "mL1a": "Glisse pour viser, puis vite vers le bas pour lâcher. Quatre motifs identiques côte à côte éclatent."});
 Object.assign(I18N.es,{"dropBtn": "Soltar", "dropAria": "Soltar tu pieza", "idleHint": "Toca: girar · Desliza: apuntar · Rápido abajo: soltar", "mL1a": "Desliza para elegir columna y rápido hacia abajo para soltar. Cuatro diseños iguales juntos estallan."});
 Object.assign(I18N.ar,{"dropBtn": "إسقاط", "dropAria": "إسقاط قطعتك", "idleHint": "المس: تدوير · اسحب: تصويب · للأسفل بسرعة: إسقاط", "mL1a": "اسحب لاختيار العمود ثم بسرعة للأسفل للإسقاط. تنفجر أربع قطع متشابهة متجاورة."});
-function showMap(){
-  close();S=null;$('home').hidden=true;$('app').hidden=true;$('map').hidden=false;setMusicMode('menu');
+function showMap(keepSplash=false){
+  if(lesson)return;close();S=null;if(keepSplash!==true)$('home').hidden=true;$('app').hidden=true;$('map').hidden=false;setMusicMode('menu');
   const c=curL(),tot=prog.st.reduce((a,b)=>a+b,0);
   $('tot').innerHTML=star(1).replace('<svg','<svg width="26" height="26"')+fmt(tot)+'/300';$('coins').innerHTML=coin(24)+fmt(prog.coin);
   $('chaps').innerHTML=t('chn').map((n,ch)=>{
@@ -1885,6 +1931,7 @@ function showMap(){
 let idleMsg=null;
 $('chaps').onclick=e=>{const b=e.target.closest('.nd');if(!b||b.classList.contains('lk'))return;note(4,0,'sine',.08,.1);pre(+b.dataset.l)};
 function endless(){
+  if(!QA_MODE&&!prog.st[0]){pre(1);return}
   const best=prog.best||{sc:0,st:0},sv=load('endless');
   open(`<h2 id="dT">${t('endless')}</h2><p>Hamle sınırı yok. Taş patlattıkça seviye atlarsın; her seviyede beşinci desen, kaya yağmuru ve üçlü taşlar gibi zorluklar gelir. Seviye atlayınca tepsideki kayalar kırılır ve bir çevirme hakkı kazanırsın. Tepsi dolunca oyun biter.</p>
     <p>Rekorlar eşit olsun diye güçlendiriciler bu modda kapalı. Oyun bitince puanına göre altın kazanırsın.</p>
@@ -1895,6 +1942,7 @@ function resume(s){R.setUid(1+Math.max(0,...s.g.flat().map(q=>q?q.id:0)));begin(
 $('mEnd').onclick=()=>{note(4,0,'sine',.08,.1);endless()};
 function pre(L){
   if(L>100)return showMap();
+  if(L===1){const w=lessonWords();open('<h2 id="dT">'+t('level',{n:1})+' · '+w.title+'</h2><p>'+w.tips[0]+'</p>',[[t('start'),startLesson],[t('toMap'),showMap,1]]);return}
   const D=R.level(L),I=INTRO[D.intro]||EXTRA[L];
   open(`<h2 id="dT">${t('level',{n:L})}</h2><p class="sub">${t('chn')[D.ch]}${D.boss?t('hardLevel'):''}</p>
     ${I?`<div class="new"><i data-ic="${I[0]}" data-px="48"></i><p><b>${t('newX',{x:I[1]})}</b> ${I[2]}</p></div>`:''}
@@ -1913,7 +1961,7 @@ function open(h,btns){
   $('dlg').classList.add('on');bt.firstChild.focus({preventScroll:true})}
 const close=()=>$('dlg').classList.remove('on');
 const isOpen=()=>$('dlg').classList.contains('on');
-function help(){
+function help(after){
   const u=100,items=Object.entries(INTRO).filter(([k])=>u>=({stone:6,cup:11,ice:21,mark:31,hard:41,fuse:51,wind:61})[k]);
   open(`<h2 id="dT">${t('help')}</h2>
   <p>${(GESTURE_GUIDE[lang]||GESTURE_GUIDE.tr).slice(1,-1).join('<br>')}</p>
@@ -1926,7 +1974,7 @@ function help(){
   <p>${t('h_star')}</p>
   ${items.length?'<ul>'+items.map(([,a])=>`<li><i data-ic="${a[0]}"></i><span><b>${a[1]}.</b> ${a[2]}</span></li>`).join('')+'</ul>':''}
   <p>${t('h_endless')}</p>
-  <p>${t('h_keys')}</p>`,[[S?t('backToGame'):t('ok')]])}
+  <p>${t('h_keys')}</p>`,[[S?t('backToGame'):t('ok'),typeof after==='function'?after:null]])}
 
 const GESTURE_GUIDE={
 tr:["Yeni kontroller", "👆 <b>Dokun:</b> taş döner.", "↔️ <b>Sağa sola kaydır:</b> sütun seç.", "👇 <b>Aşağı hızlı kaydır:</b> taş düşer. İstersen Bırak düğmesine bas.", "✋ Parmağını kaldırınca taş yerinde bekler, acele yok.", "Oyna"],
@@ -1948,12 +1996,13 @@ const aim=e=>{if(!S)return false;const b=cv.getBoundingClientRect(),w=pw(S.cur);
 const stageEl=$('stage'),TAP=10,FLICK_MS=120,FLICK_PX=36,FLICK_V=.35,DRAG=.85;
 const inHand=()=>S&&!busy&&!S.over;
 const anchor=(g,e)=>{g.ax=e.clientX;g.col=S?S.col:0;g.cur=S&&S.cur};
-stageEl.onpointerdown=e=>{if(e.button||down)return;down=true;const mouse=e.pointerType==='mouse';
+stageEl.onpointerdown=e=>{if(lesson){lessonPointerDown(e);return}if(e.button||down)return;down=true;const mouse=e.pointerType==='mouse';
  gesture={id:e.pointerId,mouse,x:e.clientX,y:e.clientY,t:e.timeStamp,moved:false,drag:false,piece:isPieceTap(e),board:!!cellAt(e),live:inHand(),log:[]};
  anchor(gesture,e);gesture.log.push({t:e.timeStamp,x:e.clientX,y:e.clientY,col:gesture.col});
  try{stageEl.setPointerCapture(e.pointerId)}catch(_){}
  if(ham)hamCell=cellAt(e);else if(mouse&&gesture.board&&!busy)aim(e)};
 stageEl.onpointermove=e=>{
+ if(lesson){lessonPointerMove(e);return}
  if(ham){if(down)hamCell=cellAt(e);return}
  if(!down||!gesture){if(e.pointerType==='mouse'&&inHand())aim(e);return}
  const g=gesture;if(e.pointerId!==g.id)return;
@@ -1968,6 +2017,7 @@ stageEl.onpointermove=e=>{
   if(c!==S.col){S.col=c;note(2,0,'sine',.03,.035)}hover=true}
  g.log.push({t:e.timeStamp,x:e.clientX,y:e.clientY,col:S.col});while(g.log.length>2&&e.timeStamp-g.log[1].t>=FLICK_MS)g.log.shift()};
 stageEl.onpointerup=e=>{
+ if(lesson){lessonPointerUp(e);return}
  if(!down||!gesture||e.pointerId!==gesture.id)return;
  const g=gesture;down=false;gesture=null;
  if(ham){const q=cellAt(e);if(q&&!busy)useHam(...q);return}
@@ -1980,12 +2030,12 @@ stageEl.onpointerup=e=>{
  // Fırlatırken parmak yana kaysa da taş, fırlatmadan önce gösterilen sütuna düşer.
  if(q){S.col=Math.min(q.col,N-pw(S.cur));play()}
 };
-stageEl.onpointercancel=()=>{down=false;gesture=null};
-cv.oncontextmenu=e=>{e.preventDefault();rot()};
-$('bRot').onclick=()=>play();$('bHam').onclick=toggleHam;$('bShf').onclick=useShf;$('bL').onclick=()=>tiltIt(-1);$('bR').onclick=()=>tiltIt(1);$('bHelp').onclick=help;$('mHelp').onclick=help;
+stageEl.onpointercancel=()=>{down=false;gesture=null;lessonGesture=null};
+cv.oncontextmenu=e=>{e.preventDefault();if(!lesson)rot()};
+$('bRot').onclick=()=>play();$('bHam').onclick=toggleHam;$('bShf').onclick=useShf;$('bL').onclick=()=>tiltIt(-1);$('bR').onclick=()=>tiltIt(1);$('bHelp').onclick=()=>{if(lesson){if(!lessonAllows('helpOpen'))return;lessonAdvance();help(()=>lessonAdvance());lessonRender();return}help()};$('mHelp').onclick=help;
 $('mLang').onclick=()=>{note(4,0,'sine',.08,.1);open(`<h2 id="dT">${t('chooseLang')}</h2>`,Object.entries(LANGS).map(([k,n])=>[n,()=>{save('lang',k);applyLang(k);showMap()},k!==lang?1:0]))};
-$('bMap').onclick=()=>{if(!busy)showMap()};
-$('bNew').onclick=()=>{if(busy||!S)return;if(S.daily){msg(t('gOne'),1600);return}const again=()=>S.D.endless?(save('endless',null),begin(R.newEndless())):start(S.L);
+$('bMap').onclick=()=>{if(lesson){if(lessonAllows('map'))lessonComplete();return}if(!busy)showMap()};
+$('bNew').onclick=()=>{if(lesson){if(!lessonAllows('restart'))return;lessonAdvance();open('<h2 id="dT">'+t('rTitle')+'</h2><p>'+lessonWords().restart+'</p>',[[t('rYes'),()=>lessonAdvance()]]);lessonRender();return}if(busy||!S)return;if(S.daily){msg(t('gOne'),1600);return}const again=()=>S.D.endless?(save('endless',null),begin(R.newEndless())):start(S.L);
   S.used?open(`<h2 id="dT">${t('rTitle')}</h2><p>${S.D.endless?t('rEndless'):t('rLevel')}</p>`,[[t('rYes'),again],[t('cancel'),null,1]]):again()};
 const snd=()=>{document.querySelectorAll('.snd').forEach(b=>b.setAttribute('aria-pressed',sound));
   const v=sound?volume:0;if(master)master.gain.value=v/100;
@@ -1993,10 +2043,11 @@ const snd=()=>{document.querySelectorAll('.snd').forEach(b=>b.setAttribute('aria
   document.querySelectorAll('.volume-value').forEach(o=>o.textContent=v+'%')};
 document.querySelectorAll('.volume:not(.music-volume)').forEach(i=>i.addEventListener('input',()=>{const v=Number(i.value);volume=v;sound=v>0;save('volume',volume);save('snd',sound);snd()}));
 let volumeOpen=false;
- const toggleVolume=()=>{volumeOpen=!volumeOpen;$('app').classList.toggle('volume-open',volumeOpen);document.querySelectorAll('.volume-control').forEach(el=>el.hidden=!volumeOpen);document.querySelectorAll('.snd').forEach(b=>b.setAttribute('aria-expanded',String(volumeOpen)))};
+ const toggleVolume=()=>{if(lesson&&!lessonAllows('soundOpen')&&!lessonAllows('soundClose'))return;volumeOpen=!volumeOpen;$('app').classList.toggle('volume-open',volumeOpen);document.querySelectorAll('.volume-control').forEach(el=>el.hidden=!volumeOpen);document.querySelectorAll('.snd').forEach(b=>b.setAttribute('aria-expanded',String(volumeOpen)));if(lesson)lessonAdvance()};
  document.querySelectorAll('.volume-control').forEach(el=>el.hidden=true);
  document.querySelectorAll('.snd').forEach(b=>{b.setAttribute('aria-expanded','false');b.onclick=toggleVolume});
 addEventListener('keydown',e=>{
+  if(lesson&&lessonKey(e))return;
   if(isOpen()){if(e.key==='Escape'&&!(S&&S.over))close();return}
   if(ham&&e.key==='Escape'){toggleHam();return}
   if(!S||$('app').hidden||e.ctrlKey||e.metaKey||e.altKey)return;
@@ -2014,43 +2065,303 @@ es:['¡Piensa, inclina y combina!','Jugar','Estadísticas','Logros','Ajustes','M
 ar:['فكّر، أمِل، وطابق!','العب','الإحصاءات','الإنجازات','الإعدادات','القائمة الرئيسية','المراحل المكتملة','النجوم','مجموع النقاط','الرقم القياسي','المستوى الأول','10 مراحل','50 مرحلة','100 مرحلة','الموسيقى']};
 const homeKeys=['homeTag','homePlay','homeStats','homeAchievements','homeSettings','homeBack','homeDone','homeStars','homeScore','homeRecord','homeFirst','homeTen','homeFifty','homeHundred','homeMusic'];
 for(const [l,words] of Object.entries(HOME_WORDS))homeKeys.forEach((k,i)=>I18N[l][k]=words[i]);
-function showHome(){close();S=null;$('app').hidden=true;$('map').hidden=true;$('home').hidden=false;setMusicMode('menu')}
-$('mHome').onclick=showHome;
-$('homePlay').onclick=showMap;
-$('homeStats').onclick=()=>{
+function showStats(){
  const done=prog.st.filter(Boolean).length,stars=prog.st.reduce((a,b)=>a+b,0),score=(prog.sc||[]).reduce((a,b)=>a+(Number(b)||0),0);
- open(`<h2 id="dT">${t('homeStats')}</h2><div class="perf"><span>${t('homeDone')}<br><b>${done}/100</b></span><span>${t('homeStars')}<br><b>${stars}/300</b></span><span>${t('homeScore')}<br><b>${fmt(score)}</b></span><span>${t('homeRecord')}<br><b>${fmt(prog.best?.sc||0)}</b></span></div>`,[[t('close')]]);
+ open(`<h2 id="dT">${t('homeStats')}</h2><div class="perf"><span>${t('homeDone')}<br><b>${done}/100</b></span><span>${t('homeStars')}<br><b>${stars}/300</b></span><span>${t('homeScore')}<br><b>${fmt(score)}</b></span><span>${t('homeRecord')}<br><b>${fmt(prog.best?.sc||0)}</b></span></div>`,[[t('homeAchievements'),showAchievements],[t('close'),null,1]]);
 };
-$('homeAchievements').onclick=()=>{
+function showAchievements(){
  const done=prog.st.filter(Boolean).length;
  open(`<h2 id="dT">${t('homeAchievements')}</h2><ul>${[1,10,50,100].map((n,i)=>`<li>${star(done>=n)}<span>${t(['homeFirst','homeTen','homeFifty','homeHundred'][i])} · ${Math.min(done,n)}/${n}</span></li>`).join('')}</ul>`,[[t('close')]]);
  $('card').querySelectorAll('li svg').forEach(e=>{e.style.width='28px';e.style.height='28px';e.style.flex='none'});
-};
+}
+$('mStats').onclick=showStats;
 function homeSettings(){
  open(`<h2 id="dT">${t('homeSettings')}</h2><label class="home-setting">${t('volume')} <output id="homeSoundValue">${sound?volume:0}%</output><input id="homeSound" type="range" min="0" max="100" value="${sound?volume:0}"></label><label class="home-setting">${t('homeMusic')} <output id="homeMusicValue">${musicVolume}%</output><input id="homeMusic" type="range" min="0" max="100" value="${musicVolume}"></label>`,
  [[t('language'),()=>open(`<h2 id="dT">${t('chooseLang')}</h2>`,Object.entries(LANGS).map(([k,n])=>[n,()=>{save('lang',k);applyLang(k);homeSettings()},k!==lang?1:0]))],[t('help'),help,1],[t('close'),null,1]]);
  $('homeSound').oninput=e=>{const input=document.querySelector('.volume:not(.music-volume)');input.value=e.target.value;input.dispatchEvent(new Event('input'));$('homeSoundValue').textContent=e.target.value+'%'};
  $('homeMusic').oninput=e=>{const input=document.querySelector('.music-volume');input.value=e.target.value;input.dispatchEvent(new Event('input'));$('homeMusicValue').textContent=e.target.value+'%'};
 }
-$('homeSettings').onclick=homeSettings;$('mSettings').onclick=homeSettings;
+$('mSettings').onclick=homeSettings;
 $('mapTop').onclick=()=>$('map').scrollTo({top:0,behavior:calm?'instant':'smooth'});$('mapTop').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('mapTop').click()}};
-let edgeSwipe=null;document.addEventListener('touchstart',e=>{const p=e.touches[0];edgeSwipe=$('app').hidden&&e.touches.length===1&&p.clientX<24?{x:p.clientX,y:p.clientY}:null},{passive:true});document.addEventListener('touchend',e=>{const p=e.changedTouches[0],g=edgeSwipe;edgeSwipe=null;if(!g||!$('app').hidden||p.clientX-g.x<80||Math.abs(p.clientY-g.y)>45)return;if(isOpen())close();else if(!$('map').hidden)showHome()},{passive:true});document.addEventListener('touchcancel',()=>edgeSwipe=null,{passive:true});document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
+let edgeSwipe=null;document.addEventListener('touchstart',e=>{const p=e.touches[0];edgeSwipe=$('app').hidden&&e.touches.length===1&&p.clientX<24?{x:p.clientX,y:p.clientY}:null},{passive:true});document.addEventListener('touchend',e=>{const p=e.changedTouches[0],g=edgeSwipe;edgeSwipe=null;if(!g||!$('app').hidden||p.clientX-g.x<80||Math.abs(p.clientY-g.y)>45)return;if(isOpen())close();},{passive:true});document.addEventListener('touchcancel',()=>edgeSwipe=null,{passive:true});document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
+
+/* ---------- Zorunlu eğitim: gerçek kontroller, ayrı eğitim cüzdanı ---------- */
+const QA_MODE=true;
+const LESSON_STEPS=[
+ ['intro','#hud'],['rotate','#cv'],['aim','#cv'],['drop','#bRot'],['undo','#bUndo'],['flick','#cv'],
+ ['tiltLeft','#bL'],['tiltRight','#bR'],['hammer','#bHam'],['hit','#cv'],['shuffle','#bShf'],
+ ['more','#card .bt button'],['status','#pips'],['soundOpen','#app .snd'],['soundClose','#app .snd'],
+ ['helpOpen','#bHelp'],['helpClose','#card .bt button'],['restart','#bNew'],['restartConfirm','#card .bt button'],
+ ['review','#gold'],['map','#bMap']
+];
+const LESSON_TEXT={
+tr:{title:'Minik usta eğitimi',next:'Devam',done:'Eğitim tamamlandı!',ready:'Artık 2. bölümde gerçek oyun başlıyor.',leave:'Haritaya dön',restart:'Bu düğme bölümü baştan başlatır. Eğitim için şimdi onayla.',tips:[
+ 'Hedef, kalan hamle ve sıradaki iki taşı buradan takip et. Yan yana dört aynı desen patlar. Hazırsan devam et!',
+ 'Bekleyen taşa bir kez dokun. Taş 90° döner. Bilgisayarda yukarı ok da çalışır.',
+ 'Taşı yana kaydırarak altın çizgiyle gösterilen sütuna getir. Parmağını kaldırınca taş düşmez.',
+ 'Bırak düğmesine bas. Dört aynı mavi taş birleşip patlayacak!',
+ 'Geri al düğmesine bas. Bir bölümde son hamleni bir kez geri alabilirsin.',
+ 'Şimdi taşı aşağı doğru hızlıca kaydır; bilgisayarda aşağı ok da olur. Bırakmadan önce sütunu kontrol et.',
+ 'Sola düğmesine bas. Tepsi döner, taşlar yerçekimiyle yeni dibe kayar.',
+ 'Sağa düğmesine bas. Tepsiyi diğer yöne çevir.',
+ 'Çekici seç. 30 eğitim altınıyla bir taşı kırmayı öğreneceksin.',
+ 'Parlayan çerçeveli taşa dokun ve çekici kullan.',
+ 'Karıştır düğmesine bas. 40 eğitim altını ile taş desenleri yeniden dağılır.',
+ 'Hamlelerin biterse 60 altınla +5 hamle alabilirsin. Şimdi eğitim altınıyla devam et.',
+ 'Puanın ve çevirme hakların burada. Patlayan her 18 taş bir hak verir; en fazla 3 hak birikir.',
+ 'Ses simgesine bas. Ses ve müzik seviyelerini ayrı ayrı ayarlayabilirsin.',
+ 'Ses simgesine tekrar basıp ayarları kapat. Değiştirmek zorunda değilsin.',
+ 'Soru işaretine bas: özel taşlar, buz, kaya, fincan, altın kare, fitil ve rüzgâr kurallarını incele.',
+ 'Yardım ekranını kapatıp eğitime dön.',
+ 'Yeniden başlat düğmesine bas. Bir bölümü yeniden başlatmayı öğren.',
+ 'Onayla. Bu eğitim adımında ilerlemen korunur.',
+ 'Haritada görünüm dükkânı, günlük ödüller ve seri, günlük bulmaca, sonsuz oyun, ayarlar, istatistik ve başarımlar bulunur. Eğitim altını ayrıydı; asıl bakiyen korunuyor.',
+ 'Harita okuna bas. Eğitimi bitirip 2. bölümün kilidini aç!']},
+en:{title:'Little master training',next:'Continue',done:'Training complete!',ready:'The real game begins at Level 2.',leave:'Return to map',restart:'This button restarts the level. Confirm the practice restart.',tips:[
+ 'Track your goals, moves and next two pieces here. Four matching patterns pop. Continue when ready.',
+ 'Tap the waiting piece once to rotate 90°. The up arrow works on a computer.',
+ 'Slide the piece to the highlighted column. Lifting your finger does not drop it.',
+ 'Press Drop. Four blue tiles will match and pop!',
+ 'Press Undo. You can undo your last move once per level.',
+ 'Flick the piece down quickly, or use the down arrow on a computer.',
+ 'Press Left. The tray turns and gravity slides tiles to the new bottom.',
+ 'Press Right to tilt the other way.',
+ 'Select the hammer. You will break a tile with 30 practice gold.',
+ 'Tap the glowing tile to use the hammer.',
+ 'Press Shuffle. It rearranges patterns for 40 practice gold.',
+ 'When moves run out, 60 gold buys 5 more. Use your practice gold to continue.',
+ 'Your score and tilts are here. Every 18 popped tiles earns one tilt, up to 3.',
+ 'Press the sound icon. Sound and music have separate volume controls.',
+ 'Press sound again to close the controls. You need not change your settings.',
+ 'Press Help to learn about special tiles, ice, stones, cups, gold squares, fuses and wind.',
+ 'Close Help to return to training.',
+ 'Press Restart to learn how to restart a level.',
+ 'Confirm. Your training progress is kept.',
+ 'The map includes the style shop, daily rewards, streak, daily puzzle, endless mode, settings, statistics and achievements. Your regular gold is safe.',
+ 'Press the map arrow to finish training and unlock Level 2!']},
+de:{title:'Training für kleine Meister',next:'Weiter',done:'Training beendet!',ready:'Das eigentliche Spiel beginnt in Level 2.',leave:'Zur Karte',restart:'Damit startest du ein Level neu. Bestätige den Neustart zur Übung.',tips:[
+ 'Hier siehst du Ziele, Züge und die nächsten zwei Steine. Vier gleiche Muster platzen. Weiter!',
+ 'Tippe einmal auf den wartenden Stein, um ihn um 90° zu drehen. Am PC geht auch die Pfeiltaste nach oben.',
+ 'Schiebe den Stein in die markierte Spalte. Beim Loslassen fällt er nicht.',
+ 'Drücke Ablegen. Vier blaue Steine platzen!',
+ 'Drücke Rückgängig. Pro Level ist ein Zug rückgängig möglich.',
+ 'Wische schnell nach unten oder nutze am PC den Abwärtspfeil.',
+ 'Drücke Links. Das Brett dreht sich, Steine fallen zum neuen Boden.',
+ 'Drücke Rechts zum Kippen in die andere Richtung.',
+ 'Wähle den Hammer. Ein Stein kostet 30 Übungsgold.',
+ 'Tippe auf den leuchtenden Stein.',
+ 'Drücke Mischen. Für 40 Übungsgold werden Muster neu verteilt.',
+ 'Für 60 Gold erhältst du 5 weitere Züge. Nutze dein Übungsgold.',
+ 'Hier sind Punkte und Kipp-Rechte. 18 geplatzte Steine geben ein Recht, maximal 3.',
+ 'Drücke das Tonsymbol. Musik und Ton sind getrennt regelbar.',
+ 'Drücke das Tonsymbol erneut. Du musst nichts ändern.',
+ 'Öffne die Hilfe zu Spezialsteinen, Eis, Felsen, Tassen, Gold, Lunten und Wind.',
+ 'Schließe die Hilfe.',
+ 'Drücke Neustart, um die Funktion zu lernen.',
+ 'Bestätige. Dein Trainingsfortschritt bleibt erhalten.',
+ 'Auf der Karte findest du Laden, Tagesbelohnungen, Serie, Tagesrätsel, Endlosmodus, Einstellungen und Statistiken. Dein Gold bleibt erhalten.',
+ 'Drücke den Kartenpfeil. Level 2 wird freigeschaltet!']},
+fr:{title:'Entraînement du petit maître',next:'Continuer',done:'Entraînement terminé !',ready:'Le vrai jeu commence au niveau 2.',leave:'Retour à la carte',restart:'Ce bouton relance le niveau. Confirme pour t’entraîner.',tips:[
+ 'Voici les objectifs, les coups et les deux pièces suivantes. Quatre motifs identiques éclatent. Continue !',
+ 'Touche la pièce en attente pour la tourner de 90°. Sur ordinateur, utilise la flèche haut.',
+ 'Glisse la pièce vers la colonne éclairée. Elle ne tombe pas quand tu relâches.',
+ 'Appuie sur Lâcher : quatre pièces bleues éclatent !',
+ 'Appuie sur Annuler. Tu peux annuler un coup par niveau.',
+ 'Glisse vite vers le bas, ou utilise la flèche bas.',
+ 'Appuie sur Gauche. Le plateau tourne et les pièces tombent.',
+ 'Appuie sur Droite pour tourner dans l’autre sens.',
+ 'Choisis le marteau pour casser une pièce avec 30 ors d’entraînement.',
+ 'Touche la pièce brillante.',
+ 'Appuie sur Mélanger : 40 ors d’entraînement redistribuent les motifs.',
+ 'Pour 60 ors, tu obtiens 5 coups supplémentaires. Continue avec ton or d’entraînement.',
+ 'Voici le score et les rotations. 18 pièces éclatées donnent une rotation, maximum 3.',
+ 'Appuie sur le son. Musique et effets sont séparés.',
+ 'Appuie de nouveau pour fermer. Aucun changement obligatoire.',
+ 'Ouvre l’aide : pièces spéciales, glace, rochers, tasses, or, mèches et vent.',
+ 'Ferme l’aide pour reprendre.',
+ 'Appuie sur Recommencer pour apprendre cette fonction.',
+ 'Confirme. Ta progression d’entraînement est conservée.',
+ 'La carte contient la boutique, les récompenses, séries, défi journalier, mode infini, réglages et statistiques. Ton vrai or reste intact.',
+ 'Appuie sur la flèche de la carte pour déverrouiller le niveau 2 !']},
+es:{title:'Entrenamiento del pequeño maestro',next:'Continuar',done:'¡Entrenamiento completo!',ready:'El juego real empieza en el nivel 2.',leave:'Volver al mapa',restart:'Este botón reinicia el nivel. Confirma el reinicio de práctica.',tips:[
+ 'Aquí tienes objetivos, movimientos y las próximas dos piezas. Cuatro iguales explotan. ¡Continúa!',
+ 'Toca la pieza para girarla 90°. En ordenador usa la flecha arriba.',
+ 'Desliza a la columna marcada. Al levantar el dedo no cae.',
+ 'Pulsa Soltar. ¡Cuatro piezas azules explotan!',
+ 'Pulsa Deshacer. Puedes deshacer un movimiento por nivel.',
+ 'Desliza rápido hacia abajo o usa la flecha abajo.',
+ 'Pulsa Izquierda. La bandeja gira y las piezas caen.',
+ 'Pulsa Derecha para girar al otro lado.',
+ 'Elige el martillo. Usa 30 monedas de práctica.',
+ 'Toca la pieza luminosa para romperla.',
+ 'Pulsa Mezclar: redistribuye los diseños por 40 monedas de práctica.',
+ '60 monedas compran 5 movimientos extra. Continúa con el oro de práctica.',
+ 'Aquí están puntos y giros. Cada 18 piezas da un giro, máximo 3.',
+ 'Pulsa el icono de sonido. Música y efectos se ajustan por separado.',
+ 'Pulsa de nuevo para cerrar. No hace falta cambiar nada.',
+ 'Abre Ayuda: piezas especiales, hielo, rocas, tazas, oro, mechas y viento.',
+ 'Cierra Ayuda para volver.',
+ 'Pulsa Reiniciar para aprender esta función.',
+ 'Confirma. Tu progreso de entrenamiento se conserva.',
+ 'El mapa tiene tienda, recompensas, racha, puzle diario, modo infinito, ajustes y estadísticas. Tu oro real se conserva.',
+ 'Pulsa la flecha del mapa para desbloquear el nivel 2.']},
+ar:{title:'تدريب البطل الصغير',next:'متابعة',done:'اكتمل التدريب!',ready:'تبدأ اللعبة الفعلية من المستوى 2.',leave:'العودة للخريطة',restart:'يعيد هذا الزر المستوى من البداية. أكّد للتدريب.',tips:[
+ 'هنا الأهداف والحركات والقطعتان التاليتان. أربع قطع متطابقة تنفجر. تابع!',
+ 'المس القطعة المنتظرة لتدويرها 90 درجة أو استخدم سهم الأعلى.',
+ 'اسحب إلى العمود المضيء. رفع إصبعك لا يسقط القطعة.',
+ 'اضغط إسقاط لتنفجر أربع قطع زرقاء!',
+ 'اضغط التراجع. يمكنك التراجع عن حركة واحدة في المستوى.',
+ 'اسحب بسرعة للأسفل أو استخدم سهم الأسفل.',
+ 'اضغط اليسار لتميل الصينية وتسقط القطع.',
+ 'اضغط اليمين للإمالة في الاتجاه الآخر.',
+ 'اختر المطرقة لكسر قطعة مقابل 30 ذهب تدريب.',
+ 'المس القطعة المضيئة لاستخدام المطرقة.',
+ 'اضغط الخلط لإعادة توزيع الأنماط مقابل 40 ذهب تدريب.',
+ '60 ذهبًا تمنحك خمس حركات إضافية. تابع بذهب التدريب.',
+ 'هنا النقاط والإمالات. كل 18 قطعة تمنح إمالة واحدة، حتى 3.',
+ 'اضغط الصوت. الموسيقى والمؤثرات بمستويين مستقلين.',
+ 'اضغط الصوت مرة أخرى للإغلاق دون تغيير الإعدادات.',
+ 'افتح المساعدة لمعرفة القطع الخاصة والجليد والصخور والأكواب والذهب والفتائل والرياح.',
+ 'أغلق المساعدة للعودة إلى التدريب.',
+ 'اضغط إعادة البدء لتتعلم استخدامها.',
+ 'أكّد. سيبقى تقدم التدريب محفوظًا.',
+ 'تضم الخريطة المتجر والمكافآت والسلسلة واللغز اليومي والوضع اللانهائي والإعدادات والإحصاءات. ذهبك الحقيقي محفوظ.',
+ 'اضغط سهم الخريطة لإكمال التدريب وفتح المستوى 2!']}
+};
+let lesson=null,lessonGesture=null;
+const lessonAction=()=>lesson?LESSON_STEPS[lesson.i][0]:null;
+const lessonWords=()=>LESSON_TEXT[lang]||LESSON_TEXT.en;
+const lessonAllows=action=>!lesson||(!lesson.pending&&lessonAction()===action);
+const gameGold=()=>lesson?lesson.wallet:prog.coin;
+function spendGameGold(n){if(gameGold()<n)return false;if(lesson)lesson.wallet-=n;else{prog.coin-=n;save('prog',prog)}return true}
+const lessonRead=action=>['intro','status','review'].includes(action);
+function lessonRender(){
+  if(!lesson)return;
+  const action=lessonAction(),words=lessonWords(),card=$('lessonCard');
+  document.querySelectorAll('.lesson-target').forEach(e=>e.classList.remove('lesson-target'));
+  card.hidden=false;card.dataset.step=action;$('app').classList.add('lesson');
+  $('lessonProgress').textContent=(lesson.i+1)+' / '+LESSON_STEPS.length;
+  $('lessonTitle').textContent=words.title;$('lessonText').textContent=words.tips[lesson.i];
+  $('lessonNext').textContent=words.next;$('lessonNext').hidden=!lessonRead(action);
+  const selector=LESSON_STEPS[lesson.i][1],target=document.querySelector(selector);
+  const allowed=lessonRead(action)?$('lessonNext'):target;
+  for(const b of $('app').querySelectorAll('button')){const locked=b!==allowed||!!lesson.pending;b.classList.toggle('lesson-locked',locked);b.disabled=locked}
+  if(target&&!lesson.pending)target.classList.add('lesson-target');
+  if(lesson.pending)card.setAttribute('aria-busy','true');else card.removeAttribute('aria-busy');
+  size();
+}
+function lessonAdvance(){
+  if(!lesson)return;
+  lesson.pending=false;lesson.i++;
+  if(lesson.i>=LESSON_STEPS.length){lesson.i=LESSON_STEPS.length-1;lessonComplete();return}
+  if(lessonAction()==='hit'){
+    lesson.hitCell=null;
+    for(let r=N-1;r>=0&&!lesson.hitCell;r--)for(let c=0;c<N;c++){const q=S.g[r][c];if(q&&q.k!==CUP){lesson.hitCell=[r,c];break}}
+  }
+  if(lessonAction()==='more'){
+    // A controlled loss demonstrates the real paid revive flow, not a real account purchase.
+    S.used=S.D.moves;S.over=true;S.won=false;S.why='moves';V=fromS();hud();
+    open('<h2 id="dT">'+t('outMoves')+'</h2><p>'+lessonWords().tips[lesson.i]+'</p>',[[t('cMoves',{p:contPrice()}),more]]);
+  }
+  lessonRender();
+}
+function lessonAwait(){if(lesson){lesson.pending=true;lessonRender()}}
+function lessonFinish(){
+  if(!lesson)return false;
+  // Training never runs ordinary win/loss, scoring or account reward flow.
+  S.over=false;S.won=false;S.why='';lessonAdvance();return true;
+}
+function lessonComplete(){
+  if(!lesson||lessonAction()!=='map')return;
+  const words=lessonWords();
+  lesson=null;lessonGesture=null;$('lessonCard').hidden=true;$('app').classList.remove('lesson');
+  document.querySelectorAll('.lesson-target').forEach(e=>e.classList.remove('lesson-target'));
+  $('app').querySelectorAll('button').forEach(b=>{b.disabled=false;b.classList.remove('lesson-locked')});
+  prog.st[0]=Math.max(3,prog.st[0]||0);save('prog',prog);save('gestureGuideV33',true);
+  showMap();open('<h2 id="dT">'+words.done+'</h2><div class="stars">'+[1,2,3].map(()=>star(true)).join('')+'</div><p>'+words.ready+'</p>',[[t('level',{n:2}),()=>pre(2)],[t('toMap'),showMap,1]]);
+}
+function startLesson(){
+  // Lesson is deterministic; no grant/deduction ever touches the normal account.
+  lesson={i:0,wallet:PRICE.ham+PRICE.shf+PRICE.more,pending:false,targetCol:5,hitCell:null};
+  const s=R.newGame(1,0,183190);
+  s.g=Array.from({length:N},()=>Array(N).fill(null));s.M=Array.from({length:N},()=>Array(N).fill(0));
+  for(const [r,c,k] of [[8,1,1],[8,2,2],[8,5,0],[7,5,0],[8,7,3],[8,8,1],[7,8,2]])s.g[r][c]=R.mk(k);
+  s.cur=[{x:0,y:0,k:0},{x:1,y:0,k:0}];s.next=[{x:0,y:0,k:2},{x:1,y:0,k:3}];s.col=3;
+  s.D.goals=[{t:'color',k:0,n:8}];s.D.moves=12;s.D.rain=0;s.D.wind=0;s.D.triple=0;s.D.fuses=0;s.tilt=3;
+  begin(s);lessonRender();
+}
+function lessonAim(col,advance=true){
+ if(!lessonAllows('aim'))return;
+ S.col=Math.max(0,Math.min(N-pw(S.cur),col));hover=true;
+ if(advance&&S.col===lesson.targetCol)lessonAdvance();
+}
+function lessonPointerDown(e){
+ if(e.target!==cv||e.button||lesson.pending||!['rotate','aim','flick','hit'].includes(lessonAction()))return;
+ lessonGesture={action:lessonAction(),id:e.pointerId,x:e.clientX,y:e.clientY,col:S.col,t:e.timeStamp,log:[{t:e.timeStamp,x:e.clientX,y:e.clientY}]};
+ try{stageEl.setPointerCapture(e.pointerId)}catch(_){}
+}
+function lessonPointerMove(e){const g=lessonGesture;if(!g||g.id!==e.pointerId||g.action!==lessonAction())return;if(g.action==='aim')lessonAim(g.col+Math.round((e.clientX-g.x)/(cell*DRAG)),false);g.log.push({t:e.timeStamp,x:e.clientX,y:e.clientY});while(g.log.length>2&&e.timeStamp-g.log[1].t>=FLICK_MS)g.log.shift()}
+function lessonPointerUp(e){
+ const g=lessonGesture;lessonGesture=null;if(!g||g.id!==e.pointerId||g.action!==lessonAction())return;
+ const dx=e.clientX-g.x,dy=e.clientY-g.y;
+ if(g.action==='rotate'&&Math.hypot(dx,dy)<TAP)rot();
+ if(g.action==='aim'){if(Math.abs(dx)<TAP&&e.pointerType==='mouse'){const b=cv.getBoundingClientRect();lessonAim(Math.floor((e.clientX-b.left-fr)/cell))}else lessonAim(S.col)}
+ if(g.action==='flick'&&g.log.some(a=>{const ms=e.timeStamp-a.t,fx=e.clientX-a.x,fy=e.clientY-a.y;return ms<=FLICK_MS&&fy>=FLICK_PX&&fy/Math.max(16,ms)>=FLICK_V&&fy>Math.abs(fx)*1.4}))play();
+ if(g.action==='hit'){const q=cellAt(e);if(q)useHam(...q)}
+}
+function lessonKey(e){
+ if(!lesson)return false;
+ const k=e.key.toLowerCase(),action=lessonAction(),btn=e.target.closest&&e.target.closest('button');
+ if(action==='soundClose'&&e.target.matches?.('input[type=range]'))return true;
+ if((k==='enter'||k===' ')&&btn&&!btn.disabled)return false;
+ const f=action==='rotate'&&k==='arrowup'?()=>rot():action==='aim'&&k==='arrowleft'?()=>lessonAim(S.col-1):action==='aim'&&k==='arrowright'?()=>lessonAim(S.col+1):action==='flick'&&k==='arrowdown'?()=>play():action==='tiltLeft'&&k==='q'?()=>tiltIt(-1):action==='tiltRight'&&k==='e'?()=>tiltIt(1):null;
+ if(f){e.preventDefault();if(!e.repeat)f();return true}
+ if(['escape','arrowleft','arrowright','arrowup','arrowdown',' ','enter','q','e'].includes(k)){e.preventDefault();return true}return false;
+}
+$('lessonNext').onclick=()=>{if(lesson&&lessonRead(lessonAction())&&!lesson.pending)lessonAdvance()};
+
+/* ---------- Cold start: automatic brand show, then map ---------- */
+const SPLASH_TIMING={impact:640,rebound:790,reveal:1060,transition:1900,fade:340};
+function showSplash(next){
+ const home=$('home'),particles=$('splashParticles');
+ home.hidden=false;home.classList.remove('splash-run','splash-out');home.setAttribute('aria-busy','true');
+ particles.replaceChildren();
+ if(!calm){
+  const radius=Math.min(innerWidth,innerHeight),colors=[0,1,2,3,4];
+  for(let i=0;i<16;i++){
+   const a=(i/16)*Math.PI*2+.12,dist=radius*(.32+(i%4)*.043),dx=Math.cos(a)*dist,dy=Math.sin(a)*dist;
+   const c=ico(colors[i%colors.length],i%3===0?30:18);c.className='splash-piece';
+   const st=c.style;st.setProperty('--dx',dx+'px');st.setProperty('--dy',(dy+radius*.22)+'px');
+   st.setProperty('--mx',dx*.72+'px');st.setProperty('--my',(dy*.75-radius*.09)+'px');
+   st.setProperty('--rot',((i%2?1:-1)*(160+i*11))+'deg');st.setProperty('--midrot',((i%2?1:-1)*(90+i*5))+'deg');st.setProperty('--delay',(i%4)*17+'ms');particles.append(c);
+  }
+  // A cold web page may be denied audio until a user gesture. Do not queue
+  // delayed effects: synchronize only when the audio context is actually running.
+  if(sound&&volume)try{
+   if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=volume/100;master.connect(ac.destination)}
+   if(ac.state==='suspended')ac.resume().catch(()=>{});
+  }catch(e){}
+ }
+ const impact=()=>{if(document.hidden||!sound||!volume||!ac||ac.state!=='running')return;thud(100);rumble(.25);[3,5,8].forEach((k,i)=>note(k,i*.055,'triangle',.11,.29));buzz([18,28,12])};
+ const rebound=()=>{if(!document.hidden&&sound&&volume&&ac&&ac.state==='running')note(8,0,'sine',.10,.18)};
+ const finish=()=>{next(true);home.classList.add('splash-out');setTimeout(()=>{home.hidden=true;home.setAttribute('aria-busy','false');particles.replaceChildren()},calm?0:SPLASH_TIMING.fade)};
+ requestAnimationFrame(()=>{home.classList.add('splash-run');if(calm){setTimeout(finish,380);return}setTimeout(impact,SPLASH_TIMING.impact);setTimeout(rebound,SPLASH_TIMING.rebound);setTimeout(finish,SPLASH_TIMING.transition)});
+}
 
 /* ---------- Başlat ---------- */
 function boot(d){
   applyLang(pickLang());
-  const webTestRun='61';
-  $('buildVersion').textContent=/^\d+$/.test(webTestRun)?"v1.8.3":'v1.8.3';
+  const webTestRun='62';
+  $('buildVersion').textContent=/^\d+$/.test(webTestRun)?"v1.9.0":'v1.9.0';
   $('buildVersion').textContent+=' · QA';
   snd();const ro=new ResizeObserver(size);ro.observe($('stage'));ro.observe($('msg'));window.visualViewport?.addEventListener('resize',size);requestAnimationFrame(frame);
   document.fonts&&document.fonts.load('20px Lalezar').then(()=>{size()}).catch(()=>{});
-  const s=d&&d.S;
-  if(s&&s.g&&s.g.length===N&&!s.over)resume(s)
-  else showHome();
-  const gq=+new URLSearchParams(location.search).get('g');
-  if(gq&&!(s&&s.g&&!s.over)){const n=dayNo();showMap();if(gq===n)gunToday()?dailyCard():dailyPre();else open(`<h2 id="dT">${t('gTitle')}</h2><p>${t('gOld',{a:gq,b:n})}</p>`,[[t('play'),dailyPre],[t('close'),null,1]])}}
+  const s=d&&d.S,gq=+new URLSearchParams(location.search).get('g');
+  if(s&&s.g&&s.g.length===N&&!s.over){resume(s);return}
+  showSplash(keep=>{showMap(keep);if(gq){const n=dayNo();if(!QA_MODE&&!prog.st[0])pre(1);else if(gq===n)gunToday()?dailyCard():dailyPre();else open(`<h2 id="dT">${t('gTitle')}</h2><p>${t('gOld',{a:gq,b:n})}</p>`,[[t('play'),dailyPre],[t('close'),null,1]])}});
+}
 const hot=window.claude&&window.claude.hot;
-hot&&hot.snapshot&&hot.snapshot(()=>({S:S&&!S.over?S:null}));
+hot&&hot.snapshot&&hot.snapshot(()=>({S:S&&!S.over&&!lesson?S:null}));
 window.__t={R,art,begin,endless,load,get S(){return S},get busy(){return busy},more,useHam,useShf,toggleHam,start,pre,showMap,prog,save,end,hud};
 hot&&hot.ready?hot.ready(boot):boot(hot&&hot.data||{});
 }
