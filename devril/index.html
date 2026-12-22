@@ -506,7 +506,7 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 
 /* Yayın sürümü Actions tarafından güncellenir; oyun kayıtları korunur. */
 if(typeof window!=='undefined'){
-window.DEVRIL_BUILD='0971f483cad332a3e786a2995b724d1b50284fb8';
+window.DEVRIL_BUILD='8d42e3af1ad0fe5a41a914835014cdf53b50b902';
 (function(){
   if(!/^https:\/\/codvexsoftware\.github\.io\/devril\/?/.test(location.href))return;
   let checking=false;
@@ -519,7 +519,7 @@ window.DEVRIL_BUILD='0971f483cad332a3e786a2995b724d1b50284fb8';
       if(response.ok){
         const html=await response.text();
         const match=html.match(/window\.DEVRIL_BUILD='([^']+)'/);
-        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='0971f483cad332a3e786a2995b724d1b50284fb8'){
+        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='8d42e3af1ad0fe5a41a914835014cdf53b50b902'){
           const next=new URL(location.href);next.searchParams.set('v',match[1]);next.searchParams.delete('_check');
           location.replace(next.href);
         }
@@ -1347,11 +1347,16 @@ function size(){
 const keyOf=t=>t.k===STONE?(t.hp>1?'s2':'s1'):t.k;
 function drawT(t,cx,cy,s=1,a=1,rot=0){if(s<=0)return;x.save();x.globalAlpha=a;x.translate(cx,cy);if(rot)x.rotate(rot);const d=cell*s;
   x.drawImage(spr[keyOf(t)],-d/2,-d/2,d,d);if(t.ice)x.drawImage(spr.ice,-d/2,-d/2,d,d);if(t.f)badge(x,t.f,d);x.restore()}
+// Only the immediately upcoming piece is visible; preserve the hidden queue for deterministic games and old saves.
 function drawNext(){
-  const c=$('next'),y=c.getContext('2d');c.width=74*dpr;c.height=60*dpr;y.scale(dpr,dpr);if(!S)return;
-  if(!S.next2)S.next2=R.newPiece(S);   // eski kayıtlarda yalnızca bir sıradaki taş var
-  const sh=(p,cx,cy,s)=>{const h=Math.max(...p.map(q=>q.y))+1;for(const q of p){y.save();y.translate(cx+(q.x-.5)*s,cy+(q.y-(h-1)/2)*s);art(y,q.k,s);y.restore()}};
-  sh(S.next,26,30,22);y.globalAlpha=.6;sh(S.next2,61,30,12);y.globalAlpha=1}
+  const c=$('next'),box=c.getBoundingClientRect(),w=box.width||74,h=box.height||60,y=c.getContext('2d');
+  c.width=Math.max(1,Math.round(w*dpr));c.height=Math.max(1,Math.round(h*dpr));y.scale(c.width/w,c.height/h);
+  if(!S||!S.next?.length)return;
+  if(!S.next2)S.next2=R.newPiece(S);   // preserve the legacy save migration and queued random sequence
+  const p=S.next,minX=Math.min(...p.map(q=>q.x)),maxX=Math.max(...p.map(q=>q.x)),minY=Math.min(...p.map(q=>q.y)),maxY=Math.max(...p.map(q=>q.y));
+  const pad=Math.min(w,h)*.067,step=Math.min((w-2*pad)/(maxX-minX+1),(h-2*pad)/(maxY-minY+1));
+  for(const q of p){y.save();y.translate(w/2+(q.x-(minX+maxX)/2)*step,h/2+(q.y-(minY+maxY)/2)*step);art(y,q.k,step);y.restore()}
+}
 function will(){
   const l=land(S.g,S.cur,S.col);if(!l)return{l,hit:new Set()};
   const g=S.g.map(r=>r.slice());for(const q of l)g[q.r][q.c]={k:q.k};
@@ -2117,7 +2122,7 @@ const LESSON_STEPS=[
 ];
 const LESSON_TEXT={
 tr:{title:'Minik usta eğitimi',next:'Devam',done:'Eğitim tamamlandı!',ready:'Artık 2. bölümde gerçek oyun başlıyor.',leave:'Haritaya dön',restart:'Bu düğme bölümü baştan başlatır. Eğitim için şimdi onayla.',tips:[
- 'Hedef, kalan hamle ve sıradaki iki taşı buradan takip et. Yan yana dört aynı desen patlar. Hazırsan devam et!',
+ 'Hedef, kalan hamle ve sıradaki taş grubunu buradan takip et. Yan yana dört aynı desen patlar. Hazırsan devam et!',
  'Bekleyen taşa bir kez dokun. Taş 90° döner. Bilgisayarda yukarı ok da çalışır.',
  'Taşı yana kaydırarak altın çizgiyle gösterilen sütuna getir. Parmağını kaldırınca taş düşmez.',
  'Bırak düğmesine bas. Dört aynı mavi taş birleşip patlayacak!',
@@ -2139,7 +2144,7 @@ tr:{title:'Minik usta eğitimi',next:'Devam',done:'Eğitim tamamlandı!',ready:'
  'Haritada görünüm dükkânı, günlük ödüller ve seri, günlük bulmaca, sonsuz oyun, ayarlar, istatistik ve başarımlar bulunur. Eğitim altını ayrıydı; asıl bakiyen korunuyor.',
  'Harita okuna bas. Eğitimi bitirip 2. bölümün kilidini aç!']},
 en:{title:'Little master training',next:'Continue',done:'Training complete!',ready:'The real game begins at Level 2.',leave:'Return to map',restart:'This button restarts the level. Confirm the practice restart.',tips:[
- 'Track your goals, moves and next two pieces here. Four matching patterns pop. Continue when ready.',
+ 'Track your goals, moves and next piece here. Four matching patterns pop. Continue when ready.',
  'Tap the waiting piece once to rotate 90°. The up arrow works on a computer.',
  'Slide the piece to the highlighted column. Lifting your finger does not drop it.',
  'Press Drop. Four blue tiles will match and pop!',
@@ -2161,7 +2166,7 @@ en:{title:'Little master training',next:'Continue',done:'Training complete!',rea
  'The map includes the style shop, daily rewards, streak, daily puzzle, endless mode, settings, statistics and achievements. Your regular gold is safe.',
  'Press the map arrow to finish training and unlock Level 2!']},
 de:{title:'Training für kleine Meister',next:'Weiter',done:'Training beendet!',ready:'Das eigentliche Spiel beginnt in Level 2.',leave:'Zur Karte',restart:'Damit startest du ein Level neu. Bestätige den Neustart zur Übung.',tips:[
- 'Hier siehst du Ziele, Züge und die nächsten zwei Steine. Vier gleiche Muster platzen. Weiter!',
+ 'Hier siehst du Ziele, Züge und die nächste Steingruppe. Vier gleiche Muster platzen. Weiter!',
  'Tippe einmal auf den wartenden Stein, um ihn um 90° zu drehen. Am PC geht auch die Pfeiltaste nach oben.',
  'Schiebe den Stein in die markierte Spalte. Beim Loslassen fällt er nicht.',
  'Drücke Ablegen. Vier blaue Steine platzen!',
@@ -2183,7 +2188,7 @@ de:{title:'Training für kleine Meister',next:'Weiter',done:'Training beendet!',
  'Auf der Karte findest du Laden, Tagesbelohnungen, Serie, Tagesrätsel, Endlosmodus, Einstellungen und Statistiken. Dein Gold bleibt erhalten.',
  'Drücke den Kartenpfeil. Level 2 wird freigeschaltet!']},
 fr:{title:'Entraînement du petit maître',next:'Continuer',done:'Entraînement terminé !',ready:'Le vrai jeu commence au niveau 2.',leave:'Retour à la carte',restart:'Ce bouton relance le niveau. Confirme pour t’entraîner.',tips:[
- 'Voici les objectifs, les coups et les deux pièces suivantes. Quatre motifs identiques éclatent. Continue !',
+ 'Voici les objectifs, les coups et la prochaine pièce. Quatre motifs identiques éclatent. Continue !',
  'Touche la pièce en attente pour la tourner de 90°. Sur ordinateur, utilise la flèche haut.',
  'Glisse la pièce vers la colonne éclairée. Elle ne tombe pas quand tu relâches.',
  'Appuie sur Lâcher : quatre pièces bleues éclatent !',
@@ -2205,7 +2210,7 @@ fr:{title:'Entraînement du petit maître',next:'Continuer',done:'Entraînement 
  'La carte contient la boutique, les récompenses, séries, défi journalier, mode infini, réglages et statistiques. Ton vrai or reste intact.',
  'Appuie sur la flèche de la carte pour déverrouiller le niveau 2 !']},
 es:{title:'Entrenamiento del pequeño maestro',next:'Continuar',done:'¡Entrenamiento completo!',ready:'El juego real empieza en el nivel 2.',leave:'Volver al mapa',restart:'Este botón reinicia el nivel. Confirma el reinicio de práctica.',tips:[
- 'Aquí tienes objetivos, movimientos y las próximas dos piezas. Cuatro iguales explotan. ¡Continúa!',
+ 'Aquí tienes objetivos, movimientos y la próxima pieza. Cuatro iguales explotan. ¡Continúa!',
  'Toca la pieza para girarla 90°. En ordenador usa la flecha arriba.',
  'Desliza a la columna marcada. Al levantar el dedo no cae.',
  'Pulsa Soltar. ¡Cuatro piezas azules explotan!',
@@ -2227,7 +2232,7 @@ es:{title:'Entrenamiento del pequeño maestro',next:'Continuar',done:'¡Entrenam
  'El mapa tiene tienda, recompensas, racha, puzle diario, modo infinito, ajustes y estadísticas. Tu oro real se conserva.',
  'Pulsa la flecha del mapa para desbloquear el nivel 2.']},
 ar:{title:'تدريب البطل الصغير',next:'متابعة',done:'اكتمل التدريب!',ready:'تبدأ اللعبة الفعلية من المستوى 2.',leave:'العودة للخريطة',restart:'يعيد هذا الزر المستوى من البداية. أكّد للتدريب.',tips:[
- 'هنا الأهداف والحركات والقطعتان التاليتان. أربع قطع متطابقة تنفجر. تابع!',
+ 'هنا الأهداف والحركات والقطعة التالية. أربع قطع متطابقة تنفجر. تابع!',
  'المس القطعة المنتظرة لتدويرها 90 درجة أو استخدم سهم الأعلى.',
  'اسحب إلى العمود المضيء. رفع إصبعك لا يسقط القطعة.',
  'اضغط إسقاط لتنفجر أربع قطع زرقاء!',
@@ -2372,9 +2377,9 @@ function showSplash(next){
 /* ---------- Başlat ---------- */
 function boot(d){
   applyLang(pickLang());
-  const webTestRun='63';
-  $('buildVersion').textContent=/^\d+$/.test(webTestRun)?"v1.10.0":'v1.10.0';
-  snd();const ro=new ResizeObserver(size);ro.observe($('stage'));ro.observe($('msg'));window.visualViewport?.addEventListener('resize',size);requestAnimationFrame(frame);
+  const webTestRun='64';
+  $('buildVersion').textContent=/^\d+$/.test(webTestRun)?"v1.10.1":'v1.10.1';
+  snd();const ro=new ResizeObserver(size);ro.observe($('stage'));ro.observe($('msg'));const nextRO=new ResizeObserver(()=>{if(!$('app').hidden&&S)drawNext()});nextRO.observe($('next'));window.visualViewport?.addEventListener('resize',size);requestAnimationFrame(frame);
   document.fonts&&document.fonts.load('20px Lalezar').then(()=>{size()}).catch(()=>{});
   const s=d&&d.S,gq=+new URLSearchParams(location.search).get('g');
   if(s&&s.g&&s.g.length===N&&!s.over){resume(s);return}
