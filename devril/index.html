@@ -412,7 +412,7 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 
 /* Yayın sürümü Actions tarafından güncellenir; oyun kayıtları korunur. */
 if(typeof window!=='undefined'){
-window.DEVRIL_BUILD='e62514fd8032b7c3216e654adf2311441f8ba1ff';
+window.DEVRIL_BUILD='7ed20d6ca2c1797b254dd29fa9b1f99c86aaec80';
 (function(){
   if(!/^https:\/\/codvexsoftware\.github\.io\/devril\/?/.test(location.href))return;
   let checking=false;
@@ -425,7 +425,7 @@ window.DEVRIL_BUILD='e62514fd8032b7c3216e654adf2311441f8ba1ff';
       if(response.ok){
         const html=await response.text();
         const match=html.match(/window\.DEVRIL_BUILD='([^']+)'/);
-        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='e62514fd8032b7c3216e654adf2311441f8ba1ff'){
+        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='7ed20d6ca2c1797b254dd29fa9b1f99c86aaec80'){
           const next=new URL(location.href);next.searchParams.set('v',match[1]);next.searchParams.delete('_check');
           location.replace(next.href);
         }
@@ -440,7 +440,7 @@ window.DEVRIL_BUILD='e62514fd8032b7c3216e654adf2311441f8ba1ff';
 
 // Devril oyun kuralları. Ekrandan bağımsızdır; tools/calibrate.js ve testler de bu dosyayı kullanır.
 // CAL: her bölüm için [tepsi düzeni, hamle sınırı, 3 yıldız sınırı, 2 yıldız sınırı]. tools/calibrate.js üretir.
-const CAL=/*CAL*/[[1,17,9,12],[0,12,6,10],[9,12,6,10],[4,15,8,11],[3,20,11,16],[2,14,7,10],[3,15,8,11],[0,14,7,11],[2,10,6,7],[1,16,10,13],[3,14,7,13],[0,21,12,21],[0,18,11,15],[0,15,8,12],[5,15,8,15],[5,20,11,18],[3,27,16,25],[8,26,15,26],[5,20,13,17],[0,23,16,22],[8,17,9,14],[2,20,11,20],[1,23,14,23],[8,20,14,20],[2,23,13,23],[8,21,12,20],[6,32,21,29],[5,15,9,14],[7,25,19,23],[0,30,23,30],[0,18,10,18],[8,32,20,31],[6,31,20,31],[0,29,21,28],[3,31,19,31],[2,21,12,21],[4,32,20,32],[2,24,18,23],[12,25,16,25],[6,32,28,32],[2,22,15,22],[4,30,23,30],[3,25,18,25],[8,27,19,27],[7,28,19,28],[2,23,18,21],[4,22,15,21],[8,30,23,30],[6,26,19,26],[3,34,29,34],[5,20,15,20],[4,38,25,38],[0,17,13,15],[8,19,14,19],[8,32,22,32],[2,41,35,41],[2,13,8,13],[7,18,14,18],[5,35,31,35],[8,36,32,36],[9,24,18,24],[5,33,23,33],[4,20,16,20],[2,31,26,31],[6,22,19,22],[0,24,20,24],[1,28,23,28],[5,12,10,12],[7,27,25,26],[7,34,32,34],[8,26,24,26],[6,36,32,36],[0,30,22,30],[5,29,25,29],[8,21,17,21],[9,31,28,31],[0,30,28,30],[7,19,17,19],[2,21,17,21],[0,44,44,44],[6,20,18,20],[4,35,33,35],[8,39,37,39],[7,33,31,33],[2,43,41,43],[9,8,6,8],[9,30,28,30],[6,28,26,28],[6,29,27,29],[0,55,55,55],[3,38,37,38],[1,27,26,27],[3,35,34,35],[6,43,41,43],[3,43,43,43],[2,31,30,31],[4,18,17,18],[3,35,34,35],[0,34,34,34],[3,29,29,29]]/*CALEND*/;
+const CAL=/*CAL*/[[1,12,7,9],[1,8,6,7],[6,11,9,9],[1,14,7,11],[3,14,11,13],[6,28,9,16],[1,14,6,8],[5,26,8,17],[3,15,8,10],[3,22,14,18],[3,20,6,15],[0,18,12,16],[0,20,10,20],[1,26,9,23],[5,15,10,15],[4,28,17,22],[3,29,15,19],[4,26,17,25],[5,26,13,26],[5,20,14,20],[15,29,15,17],[11,22,8,15],[0,6,4,5],[5,29,15,26],[2,24,12,22],[0,26,13,25],[2,22,11,16],[5,22,12,17],[2,24,13,21],[3,34,18,34],[6,26,16,23],[0,34,18,34],[3,23,21,23],[7,32,30,30],[1,31,16,31],[2,21,14,21],[1,34,23,34],[2,27,18,27],[5,19,10,19],[6,31,29,31],[3,31,18,29],[5,31,24,31],[4,21,14,21],[4,24,21,24],[7,23,14,23],[4,15,13,15],[3,25,23,25],[5,16,14,16],[3,28,24,28],[7,26,23,26],[3,17,11,12],[13,42,23,42],[0,16,14,14],[1,57,35,56],[6,19,15,19],[3,38,22,38],[0,34,31,34],[4,30,16,23],[5,37,25,37],[24,14,12,12],[2,28,26,28],[3,26,24,26],[4,27,15,27],[1,24,22,24],[6,26,21,26],[2,28,26,28],[1,30,25,30],[5,14,12,14],[0,32,30,32],[0,33,31,33],[14,29,21,29],[0,36,32,36],[6,47,29,47],[1,32,30,32],[3,20,16,20],[0,24,22,24],[2,19,17,19],[3,14,12,14],[3,20,10,20],[0,56,54,56],[7,41,39,39],[13,31,27,31],[4,34,32,34],[7,31,29,31],[2,39,37,38],[5,42,34,42],[1,22,20,22],[3,34,28,34],[1,23,21,23],[0,50,48,50],[6,45,42,45],[1,29,27,29],[0,12,10,12],[6,52,50,52],[4,33,31,33],[2,38,36,38],[4,44,29,44],[14,48,31,48],[0,37,35,37],[9,40,38,40]]/*CALEND*/;
 const R=(()=>{
 const N=9,NEED=4,NZ_AT=6,STONE=8,NAZAR=9,CUP=10,KANDIL=11,MUHUR=12,MAXT=3,TEVERY=18;
 const SPEC=t=>t&&(t.k===NAZAR||t.k===KANDIL||t.k===MUHUR);
@@ -496,7 +496,9 @@ function land(g,p,c){if(c<0||c+pw(p)>N)return null;const used={},out=[];
   for(const q of [...p].sort((a,b)=>b.y-a.y)){const x=c+q.x,r=free(g,x)-1-(used[x]||0);if(r<0)return null;used[x]=(used[x]||0)+1;out.push({r,c:x,k:q.k,y:q.y})}
   return out}
 function moves(g,p){const m=[];for(let o=0;o<4;o++){for(let c=0;c<N;c++){const l=land(g,p,c);if(l)m.push({o,c,l})}p=spin(p)}return m}
-function piece(S){const n=S.D.colors,k=()=>Math.floor(Math.random()*n),p=[{x:0,y:0,k:k()},{x:1,y:0,k:k()}];
+// Renkler torbadan çekilir: her renkten ikişer taş karıştırılır ve sırayla gelir. Böylece bir renk uzun süre hiç gelmeyemez, sıra yine tahmin edilemez.
+function bagK(S){if(!S.bag||!S.bag.length){const n=S.D.colors,b=[];for(let c=0;c<n;c++)b.push(c,c);for(let j=b.length-1;j>0;j--){const q=Math.random()*(j+1)|0;[b[j],b[q]]=[b[q],b[j]]}S.bag=b}return S.bag.pop()}
+function piece(S){const k=()=>bagK(S),p=[{x:0,y:0,k:k()},{x:1,y:0,k:k()}];
   if(Math.random()<S.D.triple){p.forEach(q=>q.y=1);p.push({x:0,y:0,k:k()})}return p}
 function rng(s){return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 
@@ -564,7 +566,7 @@ const done=S=>!S.D.endless&&rem(S).every(n=>!n);
 const snap=S=>({sc:S.score,rem:rem(S),tilt:S.tilt,charge:S.charge,st:S.stage,eg:S.eGot});
 const points=(res,ch)=>(res.gone.length*10+res.ice*20+res.marks*20+res.groups.reduce((s,q)=>s+(q.length-NEED)*15,0))*ch;
 function newGame(L,v){const D=level(L,v),S={L,D,g:D.g0,M:D.M0,score:0,used:0,tilt:D.tilt,charge:0,rainN:D.rain,windN:D.wind,windDir:1,got:{col:[0,0,0,0,0],cups:0,stones:0},chain:0,bestGroup:0,tiltCombos:0,bonusPoints:0,over:false,won:false,why:''};
-  delete D.g0;delete D.M0;S.cur=piece(S);S.next=piece(S);S.col=Math.min(N>>1,N-pw(S.cur));return S}
+  delete D.g0;delete D.M0;S.cur=piece(S);S.next=piece(S);S.next2=piece(S);S.col=Math.min(N>>1,N-pw(S.cur));return S}
 function step(S,ph,ch,seed){const g0=cp(S.g),M0=cp(S.M),res=pop(S.g,S.M,seed);if(!res)return false;
   if(S.D.endless)S.eGot+=res.gone.length;
   const groupMax=Math.max(0,...res.groups.map(g=>g.length));S.bestGroup=Math.max(S.bestGroup||0,groupMax);
@@ -587,7 +589,7 @@ function place(S){
   const ph=[],h=Math.max(...S.cur.map(q=>q.y))+1,mv=[];
   for(const q of l){const t=mk(q.k);S.g[q.r][q.c]=t;mv.push({id:t.id,from:q.y-h-.3,to:q.r})}
   S.used++;ph.push({t:'drop',mv,g:cp(S.g),place:1});
-  S.cur=S.next;S.next=piece(S);S.col=Math.min(S.col,N-pw(S.cur));
+  S.cur=S.next;S.next=S.next2||piece(S);S.next2=piece(S);S.col=Math.min(S.col,N-pw(S.cur));   // sıradaki iki taş görünür
   resolve(S,ph);
   if(!done(S)){
     if(S.D.rain&&--S.rainN<=0){S.rainN=S.D.rain;const cs=[...Array(N).keys()].filter(c=>free(S.g,c)>0),mv=[];
@@ -628,7 +630,7 @@ function newEndless(){
   eRules(D,1);const g=empty(null),M=empty(0);
   for(let y=N-D.rows;y<N;y++)for(let c=0;c<N;c++){let n=0;do g[y][c]=mk(Math.random()*4|0);while(groups(g).length&&++n<50)}
   const S={L:0,D,g,M,score:0,used:0,tilt:D.tilt,charge:0,rainN:0,windN:0,windDir:1,got:{col:[0,0,0,0,0],cups:0,stones:0},chain:0,over:false,won:false,why:'',stage:1,eGot:0};
-  S.cur=piece(S);S.next=piece(S);S.col=Math.min(N>>1,N-pw(S.cur));return S}
+  S.cur=piece(S);S.next=piece(S);S.next2=piece(S);S.col=Math.min(N>>1,N-pw(S.cur));return S}
 // Seviye atlayınca: oyun zorlaşır, bir çevirme hakkı gelir, tepsideki kayalar kırılır
 function stageUp(S,ph){
   while(S.D.endless&&!S.over&&S.eGot>=eGoal(S.stage)){
@@ -1206,8 +1208,9 @@ function drawT(t,cx,cy,s=1,a=1,rot=0){if(s<=0)return;x.save();x.globalAlpha=a;x.
   x.drawImage(spr[keyOf(t)],-d/2,-d/2,d,d);if(t.ice)x.drawImage(spr.ice,-d/2,-d/2,d,d);if(t.f)badge(x,t.f,d);x.restore()}
 function drawNext(){
   const c=$('next'),y=c.getContext('2d');c.width=74*dpr;c.height=60*dpr;y.scale(dpr,dpr);if(!S)return;
-  const p=S.next,h=Math.max(...p.map(q=>q.y))+1,s=27;
-  for(const q of p){y.save();y.translate(37+(q.x-.5)*s,30+(q.y-(h-1)/2)*s);art(y,q.k,s);y.restore()}}
+  if(!S.next2)S.next2=R.newPiece(S);   // eski kayıtlarda yalnızca bir sıradaki taş var
+  const sh=(p,cx,cy,s)=>{const h=Math.max(...p.map(q=>q.y))+1;for(const q of p){y.save();y.translate(cx+(q.x-.5)*s,cy+(q.y-(h-1)/2)*s);art(y,q.k,s);y.restore()}};
+  sh(S.next,26,30,22);y.globalAlpha=.6;sh(S.next2,61,30,12);y.globalAlpha=1}
 function will(){
   const l=land(S.g,S.cur,S.col);if(!l)return{l,hit:new Set()};
   const g=S.g.map(r=>r.slice());for(const q of l)g[q.r][q.c]={k:q.k};
@@ -1702,7 +1705,7 @@ let edgeSwipe=null;document.addEventListener('touchstart',e=>{const p=e.touches[
 /* ---------- Başlat ---------- */
 function boot(d){
   applyLang(pickLang());
-  const webTestRun='48';
+  const webTestRun='49';
   $('buildVersion').textContent=/^\d+$/.test(webTestRun)?'v1.0.'+webTestRun:'v1.4.0 (11)';
   snd();const ro=new ResizeObserver(size);ro.observe($('stage'));ro.observe($('msg'));window.visualViewport?.addEventListener('resize',size);requestAnimationFrame(frame);
   document.fonts&&document.fonts.load('20px Lalezar').then(()=>{size()}).catch(()=>{});
