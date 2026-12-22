@@ -352,6 +352,21 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
  #app .volume-control>output{grid-column:2;grid-row:1}
  #app .volume-control>.volume{grid-column:1 / -1;grid-row:2;height:16px}
 }
+#card .bt.win button:first-child{height:66px;font-size:22px;border-radius:18px;box-shadow:inset 0 -5px 0 #a62b1b;animation:nb 1.1s ease-in-out infinite alternate}
+@keyframes nb{to{transform:scale(1.035)}}
+#card .bt.win button.link{height:auto;background:none;color:var(--deep);font-weight:700;text-decoration:underline;padding:6px}
+#card .cbar{display:flex;align-items:center;gap:10px;margin-top:12px;padding:8px 12px;border-radius:14px;background:#fff3cc}
+#card .cbar b{display:block;font-size:14px}
+#card .cbar .pips{display:flex;gap:5px;margin-top:5px}
+#card .cbar .pips i{width:22px;height:8px;border-radius:4px;background:#e6d29a}
+#card .cbar .pips i.on{background:#f2a600}
+#card .chest{display:flex;justify-content:center;margin:6px 0}
+#card .chest.pop svg{animation:cp .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes cp{from{transform:scale(.6) rotate(-8deg)}}
+.nd .chb{position:absolute;top:-12px;right:-12px;line-height:0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.nd .chb.done{opacity:.75}
+.nd.lk .chb{filter:none}
+@media (prefers-reduced-motion:reduce){#card .bt.win button:first-child,#card .chest.pop svg{animation:none}}
 </style></head><body>
 
 <svg id="art" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1200 800" aria-hidden="true">
@@ -412,7 +427,7 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 
 /* Yayın sürümü Actions tarafından güncellenir; oyun kayıtları korunur. */
 if(typeof window!=='undefined'){
-window.DEVRIL_BUILD='7532314de13aaf364ee2351d8d78a314094bb41b';
+window.DEVRIL_BUILD='9bc75cce2c32db78e48a60837dfd44322b89331c';
 (function(){
   if(!/^https:\/\/codvexsoftware\.github\.io\/devril\/?/.test(location.href))return;
   let checking=false;
@@ -425,7 +440,7 @@ window.DEVRIL_BUILD='7532314de13aaf364ee2351d8d78a314094bb41b';
       if(response.ok){
         const html=await response.text();
         const match=html.match(/window\.DEVRIL_BUILD='([^']+)'/);
-        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='7532314de13aaf364ee2351d8d78a314094bb41b'){
+        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='9bc75cce2c32db78e48a60837dfd44322b89331c'){
           const next=new URL(location.href);next.searchParams.set('v',match[1]);next.searchParams.delete('_check');
           location.replace(next.href);
         }
@@ -651,7 +666,7 @@ const {N,STONE,NAZAR,CUP,KANDIL,MUHUR}=R,$=i=>document.getElementById(i);
 const KEY='devril-v2',mem={};
 const load=k=>{try{const v=localStorage.getItem(KEY+k);return v==null?mem[k]??null:JSON.parse(v)}catch(e){return mem[k]??null}};
 const save=(k,v)=>{mem[k]=v;try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
-let prog=load('prog');if(!prog||!prog.st)prog={st:Array(100).fill(0),sc:Array(100).fill(0)};if(prog.coin==null)prog.coin=150;if(!Array.isArray(prog.bonus))prog.bonus=Array(100).fill(false);
+let prog=load('prog');if(!prog||!prog.st)prog={st:Array(100).fill(0),sc:Array(100).fill(0)};if(prog.coin==null)prog.coin=150;if(!Array.isArray(prog.bonus))prog.bonus=Array(100).fill(false);if(!Array.isArray(prog.chest))prog.chest=Array.from({length:20},(_,i)=>!!prog.st[i*5+4]);
 const PRICE={ham:30,shf:40,more:60};
 const savedVolume=load('volume');let volume=typeof savedVolume==='number'&&savedVolume>=0&&savedVolume<=100?Math.round(savedVolume):100;
 let sound=load('snd')!==false,S=null,V=null,busy=false,hover=true;
@@ -1430,9 +1445,11 @@ async function end(){
     const gain=st*10+(prog.st[L-1]?0:20)+bonusCoins;prog.coin+=gain;
     prog.st[L-1]=Math.max(prog.st[L-1],st);prog.sc[L-1]=Math.max(prog.sc[L-1],S.score);save('prog',prog);hud();qTrack('win',1,st);
     const last=L===100;
+    openChest(L,()=>{
     open(`<h2 id="dT">${last?t('lastDone'):t('levelDone',{n:L})}</h2><div class="stars">${[1,2,3].map(i=>star(i<=st)).join('')}</div>
       <div class="n" style="text-align:center">${fmt(S.score)}</div><div class="perf"><span>${t('pChain',{n:performance.chain})}</span><span>${t('pGroup',{n:performance.group})}</span><span>${t('pLeft',{n:performance.left})}</span><span>${t('pTilt',{n:performance.tilt})}</span></div>${challenge?`<p style="text-align:center">${challenge.done?'✓ '+t('bDone')+(bonusCoins?' · '+t('gain',{n:15}):''):t('bFail')}</p>`:''}<p style="text-align:center">${last?t('allDone'):t('finishedIn',{m:S.used})+(S.chain>2?t('longestChain',{c:S.chain}):'')+'.'}${st<3?'<br>'+t('threeStar'):''}</p><p class="gain">${coin(22)}${t('gain',{n:gain})}</p>`,
       last?[[t('toMap'),showMap]]:[[t('nextLevel'),()=>pre(L+1)],[t('toMap'),showMap,1]]);
+    if(!last){const bt=$('card').querySelector('.bt');bt.classList.add('win');bt.lastChild.classList.add('link');bt.insertAdjacentHTML('beforebegin',chestBar())}});
   }else{
     [5,4,2,0].forEach((i,j)=>note(i,j*.16,'triangle',.14,.4));
     const why={moves:t('outMoves'),full:t('full'),fuse:t('outFuse')}[S.why]||t('outOther');
@@ -1493,6 +1510,12 @@ Object.assign(I18N.de,{"idleHint": "Spalte antippen: fallen lassen · Wischen: z
 Object.assign(I18N.fr,{"idleHint": "Touche une colonne : lâcher · Glisse : viser / tourner", "undone": "Coup annulé", "bChain": "faire 2 chaînes", "bBig": "faire une combinaison de 5", "bLabel": "Objectif bonus : {x}", "bDone": "Objectif bonus réussi", "bFail": "Objectif bonus manqué", "bCard": "Objectif bonus : {x} (+15 or, la première fois)", "pChain": "Plus longue chaîne : x{n}", "pGroup": "Plus grande combinaison : {n}", "pLeft": "Coups restants : {n}", "pTilt": "Combo de bascule : {n}", "undoAria": "Annuler le dernier coup", "progAria": "Progression et score", "buildAria": "Numéro de version de test"});
 Object.assign(I18N.es,{"idleHint": "Toca una columna: soltar · Desliza: apuntar / girar", "undone": "Movimiento deshecho", "bChain": "haz 2 cadenas", "bBig": "haz una combinación de 5", "bLabel": "Objetivo extra: {x}", "bDone": "Objetivo extra cumplido", "bFail": "Objetivo extra fallido", "bCard": "Objetivo extra: {x} (+15 de oro, solo la primera vez)", "pChain": "Cadena más larga: x{n}", "pGroup": "Mayor combinación: {n}", "pLeft": "Movimientos restantes: {n}", "pTilt": "Combo de giro: {n}", "undoAria": "Deshacer el último movimiento", "progAria": "Progreso y puntuación", "buildAria": "Número de compilación de prueba"});
 Object.assign(I18N.ar,{"idleHint": "المس عمودًا للإسقاط · اسحب للتصويب أو التدوير", "undone": "تم التراجع عن الحركة", "bChain": "اصنع سلسلتين", "bBig": "طابِق 5 قطع", "bLabel": "هدف إضافي: {x}", "bDone": "اكتمل الهدف الإضافي", "bFail": "لم يكتمل الهدف الإضافي", "bCard": "هدف إضافي: {x} (+15 ذهبة، في المرة الأولى فقط)", "pChain": "أطول سلسلة: ×{n}", "pGroup": "أكبر تطابق: {n}", "pLeft": "الحركات المتبقية: {n}", "pTilt": "كومبو الإمالة: {n}", "undoAria": "تراجع عن آخر حركة", "progAria": "تقدّم اللعبة والنقاط", "buildAria": "رقم النسخة التجريبية"});
+Object.assign(I18N.tr,{"chestT": "Sandık!", "chestBigT": "Büyük sandık!", "chestOpen": "Sandığı aç", "chestCont": "Devam", "chestNext": {"one": "Sonraki sandığa 1 bölüm", "other": "Sonraki sandığa {n} bölüm"}, "chestAria": "Sandık", "chestDone": "Açıldı", "chestHint": "Her 5 bölümde bir sandık açılır."});
+Object.assign(I18N.en,{"chestT": "Chest!", "chestBigT": "Big chest!", "chestOpen": "Open the chest", "chestCont": "Continue", "chestNext": {"one": "1 level to the next chest", "other": "{n} levels to the next chest"}, "chestAria": "Chest", "chestDone": "Opened", "chestHint": "A chest opens every 5 levels."});
+Object.assign(I18N.de,{"chestT": "Truhe!", "chestBigT": "Große Truhe!", "chestOpen": "Truhe öffnen", "chestCont": "Weiter", "chestNext": {"one": "Noch 1 Level bis zur nächsten Truhe", "other": "Noch {n} Level bis zur nächsten Truhe"}, "chestAria": "Truhe", "chestDone": "Geöffnet", "chestHint": "Alle 5 Level öffnet sich eine Truhe."});
+Object.assign(I18N.fr,{"chestT": "Coffre !", "chestBigT": "Grand coffre !", "chestOpen": "Ouvrir le coffre", "chestCont": "Continuer", "chestNext": {"one": "Encore 1 niveau avant le prochain coffre", "other": "Encore {n} niveaux avant le prochain coffre"}, "chestAria": "Coffre", "chestDone": "Ouvert", "chestHint": "Un coffre s'ouvre tous les 5 niveaux."});
+Object.assign(I18N.es,{"chestT": "¡Cofre!", "chestBigT": "¡Cofre grande!", "chestOpen": "Abrir el cofre", "chestCont": "Continuar", "chestNext": {"one": "Falta 1 nivel para el próximo cofre", "other": "Faltan {n} niveles para el próximo cofre"}, "chestAria": "Cofre", "chestDone": "Abierto", "chestHint": "Cada 5 niveles se abre un cofre."});
+Object.assign(I18N.ar,{"chestT": "صندوق!", "chestBigT": "صندوق كبير!", "chestOpen": "افتح الصندوق", "chestCont": "متابعة", "chestNext": {"one": "بقيت مرحلة واحدة على الصندوق التالي", "two": "بقيت مرحلتان على الصندوق التالي", "few": "بقيت {n} مراحل على الصندوق التالي", "other": "بقيت {n} مرحلة على الصندوق التالي"}, "chestAria": "صندوق", "chestDone": "تم الفتح", "chestHint": "يُفتح صندوق كل 5 مراحل."});
 const DREW=[20,30,40,50,60,80,150],QALL=60;
 const dayStr=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 // Tarihten üç görev: aynı gün hep aynı görevler
@@ -1542,6 +1565,27 @@ function daily(){
     else{if(d.all||!d.q.every(q=>q.claimed))return;d.all=true;save('daily',d);gainCoins(QALL)}
     dailyBadge();daily()}}
 $('mDaily').onclick=()=>{note(4,0,'sine',.08,.1);daily()};
+/* ---------- Sandıklar: her 5 bölümde bir ---------- */
+const chestGold=L=>40+L*2;   // 5. bölüm 50, 100. bölüm 240 altın
+function chestSVG(n,opened,lit){const lid=opened?'<g transform="rotate(-28 8 30)">':'<g>';
+  return `<svg width="${n}" height="${n}" viewBox="0 0 64 64" aria-hidden="true">${lit?'<circle cx="32" cy="30" r="30" fill="#ffe27a" opacity=".55"/>':''}
+  <rect x="8" y="30" width="48" height="26" rx="4" fill="${opened&&!lit?'#9aa7c2':'#a0521d'}"/><rect x="8" y="30" width="48" height="6" fill="${opened&&!lit?'#7f8ba6':'#7c3d12'}"/>
+  <rect x="14" y="30" width="6" height="26" fill="${opened&&!lit?'#c7d0e2':'#f6c445'}"/><rect x="44" y="30" width="6" height="26" fill="${opened&&!lit?'#c7d0e2':'#f6c445'}"/>
+  ${opened&&lit?'<circle cx="26" cy="27" r="5" fill="#f6c445" stroke="#bf7d0c" stroke-width="1.5"/><circle cx="36" cy="25" r="5" fill="#f6c445" stroke="#bf7d0c" stroke-width="1.5"/><circle cx="31" cy="21" r="5" fill="#f6c445" stroke="#bf7d0c" stroke-width="1.5"/>':''}
+  ${lid}<path d="M8 30V22a10 10 0 0 1 10-10h28a10 10 0 0 1 10 10v8z" fill="${opened&&!lit?'#9aa7c2':'#b8622a'}"/><rect x="14" y="12" width="6" height="18" fill="${opened&&!lit?'#c7d0e2':'#f6c445'}"/><rect x="44" y="12" width="6" height="18" fill="${opened&&!lit?'#c7d0e2':'#f6c445'}"/></g>
+  ${opened?'':'<rect x="27" y="26" width="10" height="12" rx="2" fill="#f6c445" stroke="#bf7d0c" stroke-width="1.5"/><circle cx="32" cy="31" r="1.8" fill="#7c3d12"/>'}</svg>`}
+// Sonraki açılmamış sandığa kaç bölüm kaldı ve o 5'lik dilimde kaç bölüm bitti
+function chestProgress(){const i=prog.chest.findIndex(x=>!x);if(i<0)return null;let done=0;for(let L=i*5+1;L<=i*5+5;L++)if(prog.st[L-1])done++;return {i,done,left:5-done}}
+function chestBar(){const p=chestProgress();if(!p)return '';
+  return `<div class="cbar">${chestSVG(34,false)}<div><b>${t('chestNext',{n:p.left})}</b><span class="pips">${[0,1,2,3,4].map(k=>`<i class="${k<p.done?'on':''}"></i>`).join('')}</span></div></div>`}
+function openChest(L,then){const i=L/5-1;if(L%5||prog.chest[i]){then();return}
+  const big=L%10===0,g=chestGold(L);
+  const shake=()=>{[0,2,4].forEach((k,j)=>note(k,j*.12,'sine',.1,.2))};
+  open(`<h2 id="dT" style="text-align:center">${big?t('chestBigT'):t('chestT')}</h2><div class="chest">${chestSVG(big?150:130,false)}</div><p style="text-align:center">${t('level',{n:L})}</p>`,[[t('chestOpen'),()=>{
+    prog.chest[i]=true;prog.coin+=g;save('prog',prog);hud();
+    [0,4,7,12,16].forEach((k,j)=>note(k,j*.08,'triangle',.16,.45));thud(120);buzz(40);
+    open(`<h2 id="dT" style="text-align:center">${big?t('chestBigT'):t('chestT')}</h2><div class="chest pop">${chestSVG(big?150:130,true,true)}</div><p class="gain">${coin(26)}${t('gain',{n:g})}</p>${chestBar()}`,[[t('chestCont'),then]])}]]);
+  shake()}
 function showMap(){
   close();S=null;$('home').hidden=true;$('app').hidden=true;$('map').hidden=false;setMusicMode('menu');
   const c=curL(),tot=prog.st.reduce((a,b)=>a+b,0);
@@ -1550,7 +1594,7 @@ function showMap(){
     const ord=[1,2,3,4,5,10,9,8,7,6].map(i=>ch*10+i);
     return `<section class="ch"><h2><i data-ic="${CHI[ch]}" data-px="38"></i>${ch+1}. ${n}</h2><p>${t('chs')[ch]}</p><div class="nodes"><i style="top:23px;left:10%;right:10%;height:8px"></i><i style="top:107px;left:10%;right:10%;height:8px"></i><i style="top:27px;height:84px;right:calc(10% - 4px);width:8px"></i>${ord.map(L=>{
       const s=prog.st[L-1],lk=L>c,cls=['nd',L%10?'':'boss',lk?'lk':'',L===c?'cur':''].join(' ');
-      return `<button class="${cls}" data-l="${L}" ${lk?'aria-disabled="true"':''} aria-label="${t('level',{n:L})}${lk?t('locked'):s?t('nStars',{n:s}):''}">${L}${s?`<span class="st">${[1,2,3].map(i=>star(i<=s)).join('')}</span>`:''}</button>`}).join('')}</div></section>`}).join('');
+      return `<button class="${cls}" data-l="${L}" ${lk?'aria-disabled="true"':''} aria-label="${t('level',{n:L})}${lk?t('locked'):s?t('nStars',{n:s}):''}">${L}${s?`<span class="st">${[1,2,3].map(i=>star(i<=s)).join('')}</span>`:''}${L%5?'':`<span class="chb${prog.chest[L/5-1]?' done':''}" title="${prog.chest[L/5-1]?t('chestDone'):t('chestAria')}">${chestSVG(26,prog.chest[L/5-1])}</span>`}</button>`}).join('')}</div></section>`}).join('');
   fillIcons($('chaps'));
   const best=prog.best||{sc:0,st:0},sv=load('endless');
   $('mRec').textContent=sv?t('cont'):best.sc?t('recordX',{x:fmt(best.sc)}):t('beatRecord');
@@ -1718,8 +1762,8 @@ let edgeSwipe=null;document.addEventListener('touchstart',e=>{const p=e.touches[
 /* ---------- Başlat ---------- */
 function boot(d){
   applyLang(pickLang());
-  const webTestRun='51';
-  $('buildVersion').textContent=/^\d+$/.test(webTestRun)?"v1.4.3":'v1.4.0 (11)';
+  const webTestRun='52';
+  $('buildVersion').textContent=/^\d+$/.test(webTestRun)?"v1.4.4":'v1.4.0 (11)';
   snd();const ro=new ResizeObserver(size);ro.observe($('stage'));ro.observe($('msg'));window.visualViewport?.addEventListener('resize',size);requestAnimationFrame(frame);
   document.fonts&&document.fonts.load('20px Lalezar').then(()=>{size()}).catch(()=>{});
   const s=d&&d.S;
