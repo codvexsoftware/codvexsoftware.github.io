@@ -367,6 +367,19 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 .nd .chb.done{opacity:.75}
 .nd.lk .chb{filter:none}
 @media (prefers-reduced-motion:reduce){#card .bt.win button:first-child,#card .chest.pop svg{animation:none}}
+.mbar{position:sticky;bottom:calc(12px + var(--safe-b,0px));display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px;z-index:2}
+.mbar .endb{position:static;margin:0;flex-direction:column;gap:4px;padding:8px 10px}
+.mbar .endb b{font-size:21px}
+.mbar .endb canvas{display:none}
+.gunb{display:flex;align-items:center;gap:10px;width:100%;min-height:64px;padding:8px 12px;border-radius:18px;background:#14949d;box-shadow:inset 0 -5px 0 #0b6a71,0 6px 16px rgba(8,20,70,.25);color:#fff;text-align:start}
+.gunb svg{flex:none}
+.gunb b{display:block;font:400 19px/1.05 Lalezar,sans-serif;padding-top:3px}
+.gunb span{display:block;font-size:11.5px;font-weight:700;opacity:.92;line-height:1.25}
+.gunb.done{background:#2a4592;box-shadow:inset 0 -5px 0 #1a2f6c,0 6px 16px rgba(8,20,70,.25)}
+#card .ggrid{direction:ltr;font-size:20px;line-height:1.25;text-align:center;letter-spacing:1px;margin:8px auto;max-width:300px;word-break:break-all}
+#card .gstat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px;text-align:center}
+#card .gstat span{font-size:11px;font-weight:700;color:#3a4a7a;background:#e4e9f4;border-radius:10px;padding:6px 2px}
+#card .gstat b{display:block;font:400 22px/1 Lalezar,sans-serif;color:var(--deep)}
 </style></head><body>
 
 <svg id="art" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1200 800" aria-hidden="true">
@@ -396,7 +409,7 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 <div class="map-stats" data-ta="progAria" aria-label="Oyun ilerlemesi ve puan"><span class="tot" id="tot"></span><span class="tot" id="coins"></span></div>
 <div id="chaps"><div class="ch"><h2>Oyun burada açılmıyor</h2><p style="margin-top:8px">Bu önizleme oyunu çalıştıramaz. Oyunu Claude uygulamasında ya da tarayıcıda (Safari, Chrome) aç.</p></div></div>
 </div>
-<button id="mEnd" class="endb"><b data-t="endless">Sonsuz oyun</b><span id="mRec"></span></button>
+<div class="mbar"><button id="mGun" class="gunb"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="22" rx="4" fill="#fff"/><rect x="4" y="6" width="24" height="7" rx="3" fill="#ffd23f"/><rect x="9" y="3" width="3" height="6" rx="1.5" fill="#fff"/><rect x="20" y="3" width="3" height="6" rx="1.5" fill="#fff"/><g transform="rotate(-12 16 21)"><rect x="9" y="17" width="6" height="6" rx="1.5" fill="#2f6fd6"/><rect x="16" y="17" width="6" height="6" rx="1.5" fill="#e0442f"/></g></svg><div><b></b><span></span></div></button><button id="mEnd" class="endb"><b data-t="endless">Sonsuz oyun</b><span id="mRec"></span></button></div>
 </div></section>
 
 <div id="app" hidden>
@@ -427,7 +440,7 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 
 /* Yayın sürümü Actions tarafından güncellenir; oyun kayıtları korunur. */
 if(typeof window!=='undefined'){
-window.DEVRIL_BUILD='9bc75cce2c32db78e48a60837dfd44322b89331c';
+window.DEVRIL_BUILD='ff3e84d3216529fa312310c9494bf5651e895b2f';
 (function(){
   if(!/^https:\/\/codvexsoftware\.github\.io\/devril\/?/.test(location.href))return;
   let checking=false;
@@ -440,7 +453,7 @@ window.DEVRIL_BUILD='9bc75cce2c32db78e48a60837dfd44322b89331c';
       if(response.ok){
         const html=await response.text();
         const match=html.match(/window\.DEVRIL_BUILD='([^']+)'/);
-        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='9bc75cce2c32db78e48a60837dfd44322b89331c'){
+        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='ff3e84d3216529fa312310c9494bf5651e895b2f'){
           const next=new URL(location.href);next.searchParams.set('v',match[1]);next.searchParams.delete('_check');
           location.replace(next.href);
         }
@@ -512,9 +525,11 @@ function land(g,p,c){if(c<0||c+pw(p)>N)return null;const used={},out=[];
   return out}
 function moves(g,p){const m=[];for(let o=0;o<4;o++){for(let c=0;c<N;c++){const l=land(g,p,c);if(l)m.push({o,c,l})}p=spin(p)}return m}
 // Renkler torbadan çekilir: her renkten ikişer taş karıştırılır ve sırayla gelir. Böylece bir renk uzun süre hiç gelmeyemez, sıra yine tahmin edilemez.
-function bagK(S){if(!S.bag||!S.bag.length){const n=S.D.colors,b=[];for(let c=0;c<n;c++)b.push(c,c);for(let j=b.length-1;j>0;j--){const q=Math.random()*(j+1)|0;[b[j],b[q]]=[b[q],b[j]]}S.bag=b}return S.bag.pop()}
+// Tohumlu rastgelelik: S.rs varsa (günlük bulmaca, meydan okuma) herkes aynı taş sırasını görür; yoksa Math.random
+function rnd(S){if(S.rs==null)return Math.random();const a=S.rs=(S.rs+0x6D2B79F5)>>>0;let t=Math.imul(a^a>>>15,a|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}
+function bagK(S){if(!S.bag||!S.bag.length){const n=S.D.colors,b=[];for(let c=0;c<n;c++)b.push(c,c);for(let j=b.length-1;j>0;j--){const q=rnd(S)*(j+1)|0;[b[j],b[q]]=[b[q],b[j]]}S.bag=b}return S.bag.pop()}
 function piece(S){const k=()=>bagK(S),p=[{x:0,y:0,k:k()},{x:1,y:0,k:k()}];
-  if(Math.random()<S.D.triple){p.forEach(q=>q.y=1);p.push({x:0,y:0,k:k()})}return p}
+  if(rnd(S)<S.D.triple){p.forEach(q=>q.y=1);p.push({x:0,y:0,k:k()})}return p}
 function rng(s){return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 
 /* ---------- 100 bölüm ---------- */
@@ -580,7 +595,7 @@ const rem=S=>S.D.goals.map(q=>Math.max(0,q.t==='color'?q.n-S.got.col[q.k]:q.t===
 const done=S=>!S.D.endless&&rem(S).every(n=>!n);
 const snap=S=>({sc:S.score,rem:rem(S),tilt:S.tilt,charge:S.charge,st:S.stage,eg:S.eGot});
 const points=(res,ch)=>(res.gone.length*10+res.ice*20+res.marks*20+res.groups.reduce((s,q)=>s+(q.length-NEED)*15,0))*ch;
-function newGame(L,v){const D=level(L,v),S={L,D,g:D.g0,M:D.M0,score:0,used:0,tilt:D.tilt,charge:0,rainN:D.rain,windN:D.wind,windDir:1,got:{col:[0,0,0,0,0],cups:0,stones:0},chain:0,bestGroup:0,tiltCombos:0,bonusPoints:0,over:false,won:false,why:''};
+function newGame(L,v,seed){const D=level(L,v),S={rs:seed==null?null:seed>>>0,L,D,g:D.g0,M:D.M0,score:0,used:0,tilt:D.tilt,charge:0,rainN:D.rain,windN:D.wind,windDir:1,got:{col:[0,0,0,0,0],cups:0,stones:0},chain:0,bestGroup:0,tiltCombos:0,bonusPoints:0,over:false,won:false,why:''};
   delete D.g0;delete D.M0;S.cur=piece(S);S.next=piece(S);S.next2=piece(S);S.col=Math.min(N>>1,N-pw(S.cur));return S}
 function step(S,ph,ch,seed){const g0=cp(S.g),M0=cp(S.M),res=pop(S.g,S.M,seed);if(!res)return false;
   if(S.D.endless)S.eGot+=res.gone.length;
@@ -608,7 +623,7 @@ function place(S){
   resolve(S,ph);
   if(!done(S)){
     if(S.D.rain&&--S.rainN<=0){S.rainN=S.D.rain;const cs=[...Array(N).keys()].filter(c=>free(S.g,c)>0),mv=[];
-      for(let i=S.D.endless?1+Math.floor(S.stage/5):S.L>90?2:1;i--&&cs.length;){const c=cs.splice(Math.floor(Math.random()*cs.length),1)[0],y=free(S.g,c)-1,t=mk(STONE,{hp:Math.random()<S.D.hard?2:1});S.g[y][c]=t;mv.push({id:t.id,from:-1.3,to:y})}
+      for(let i=S.D.endless?1+Math.floor(S.stage/5):S.L>90?2:1;i--&&cs.length;){const c=cs.splice(Math.floor(rnd(S)*cs.length),1)[0],y=free(S.g,c)-1,t=mk(STONE,{hp:rnd(S)<S.D.hard?2:1});S.g[y][c]=t;mv.push({id:t.id,from:-1.3,to:y})}
       if(mv.length){ph.push({t:'drop',mv,g:cp(S.g),rain:1});resolve(S,ph)}}
     let boom=null,any=false;
     for(let y=0;y<N;y++)for(let c=0;c<N;c++){const t=S.g[y][c];if(t&&t.f){any=true;S.g[y][c]={...t,f:t.f-1};if(t.f<=1)boom=[y,c]}}
@@ -617,21 +632,22 @@ function place(S){
     if(S.D.wind&&--S.windN<=0){S.windN=S.D.wind;rotate(S,S.windDir,ph,1);S.windDir=-S.windDir}
   }
   stageUp(S,ph);check(S);return ph}
+function mirror(S){S.g=S.g.map(r=>r.slice().reverse());S.M=S.M.map(r=>r.slice().reverse());return S}
 function tilt(S,d){if(S.over||!S.tilt)return null;S.tilt--;const ph=[];rotate(S,d,ph);stageUp(S,ph);check(S);return ph}
 const stars=S=>S.used<=S.D.s3?3:S.used<=S.D.s2?2:1;
-const bonusGoal=S=>S.L>0&&S.L%5===0?{type:'chain',target:2,done:(S.chain||0)>=2}:S.L>0&&S.L%3===0?{type:'large',target:5,done:(S.bestGroup||0)>=5}:null;
+const bonusGoal=S=>S.daily?null:S.L>0&&S.L%5===0?{type:'chain',target:2,done:(S.chain||0)>=2}:S.L>0&&S.L%3===0?{type:'large',target:5,done:(S.bestGroup||0)>=5}:null;
 /* ---------- Güçlendiriciler ve kutlama ---------- */
 function hammer(S,r,c){const t=S.g[r]&&S.g[r][c];if(S.over||!t||t.k===CUP)return null;const ph=[];step(S,ph,1,[[r,c]]);resolve(S,ph);check(S);return ph}
 function shuffle(S){if(S.over)return null;const cells=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const t=S.g[r][c];if(isC(t)&&!t.ice)cells.push([r,c])}
   const g0=cp(S.g),ks=cells.map(([r,c])=>S.g[r][c].k);
-  for(let i=0;i<60;i++){for(let j=ks.length-1;j>0;j--){const q=Math.random()*(j+1)|0;[ks[j],ks[q]]=[ks[q],ks[j]]}
+  for(let i=0;i<60;i++){for(let j=ks.length-1;j>0;j--){const q=rnd(S)*(j+1)|0;[ks[j],ks[q]]=[ks[q],ks[j]]}
     cells.forEach(([r,c],j)=>S.g[r][c]={...g0[r][c],k:ks[j]});if(!groups(S.g).length)break}
   const ph=[{t:'shuffle',g0,g:cp(S.g)}];resolve(S,ph);check(S);return ph}
 function extra(S,n){if(S.why!=='moves')return false;S.D.moves+=n;S.over=false;S.why='';return true}
 // Bölüm sonu: artan her hamle bir özel taşa dönüşür, sonra hepsi patlar.
 function celebrate(S){const ph=[],left=Math.max(0,S.D.moves-S.used),n=Math.min(left,10);
   for(let i=0;i<n;i++){const cs=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){const t=S.g[r][c];if(isC(t)&&!t.ice)cs.push([r,c])}
-    if(!cs.length)break;const [r,c]=cs[Math.random()*cs.length|0],t=mk(i%3===2?NAZAR:KANDIL);S.g[r][c]=t;S.score+=50;
+    if(!cs.length)break;const [r,c]=cs[rnd(S)*cs.length|0],t=mk(i%3===2?NAZAR:KANDIL);S.g[r][c]=t;S.score+=50;
     ph.push({t:'spark',cell:[r,c,t.id],i,g:cp(S.g),left:left-i-1,...snap(S)})}
   S.score+=(left-n)*50;ph.push({t:'sync',left:0,...snap(S)});
   for(let guard=0;guard<40;guard++){let sp=null;for(let r=N-1;r>=0&&!sp;r--)for(let c=0;c<N;c++)if(SPEC(S.g[r][c])){sp=[r,c];break}
@@ -653,7 +669,7 @@ function stageUp(S,ph){
     S.tilt=Math.min(MAXT,S.tilt+1);S.score+=100*S.stage;
     const st=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(S.g[r][c]&&S.g[r][c].k===STONE)st.push([r,c]);
     ph.push({t:'stage',n:S.stage,...snap(S)});if(st.length){step(S,ph,1,st);resolve(S,ph)}}}
-return {newEndless,eGoal,N,STONE,NAZAR,CUP,KANDIL,MUHUR,hammer,shuffle,extra,celebrate,MAXT,TEVERY,CHN,NEW,mk,cp,groups,land,moves,spin,pw,free,level,newGame,place,tilt,rem,done,stars,bonusGoal,newPiece:piece,setUid:n=>{uid=n}};
+return {newEndless,eGoal,N,STONE,NAZAR,CUP,KANDIL,MUHUR,hammer,shuffle,extra,celebrate,MAXT,TEVERY,CHN,NEW,mk,cp,groups,land,moves,spin,pw,free,level,newGame,place,tilt,rem,done,stars,bonusGoal,newPiece:piece,mirror,setUid:n=>{uid=n}};
 })();
 </script>
 
@@ -1379,7 +1395,7 @@ function goalsUI(){
 function hud(){
   if(!S)return;
   const E=S.D.endless;$('boost').hidden=E;$('mvL').textContent=E?t('stage'):t('moves');
-  $('lvT').textContent=E?t('endlessShort'):t('level',{n:S.L});$('lvC').textContent=E?t('beatRecord'):t('chn')[S.D.ch];
+  $('lvT').textContent=E?t('endlessShort'):S.daily?t('gNo',{n:S.daily}):t('level',{n:S.L});$('lvC').textContent=E?t('beatRecord'):S.daily?t('gTitle'):t('chn')[S.D.ch];
   $('left').textContent=E?V.st:V.left;$('mvB').classList.toggle('low',!E&&V.left<=5);
   if(E&&$('eBar')){const G=R.eGoal(V.st),b=(prog.best||{}).sc||0;$('eBar').style.width=Math.min(100,V.eg/G*100)+'%';
     $('eTx').textContent=t('nextStage',{a:Math.min(V.eg,G),b:G})+(b?' · '+t('recordX',{x:fmt(Math.max(b,V.sc))}):'')}
@@ -1406,14 +1422,14 @@ $('bUndo').onclick=undoMove;
 /* ---------- Oyun akışı ---------- */
 async function play(){
   if(busy||!S||S.over)return;
-  const snapshot=cloneGame();const ph=R.place(S);
+  const snapshot=cloneGame();const ph=R.place(S);dLog(ph);
   if(!ph){if(S.D.endless&&!R.moves(S.g,S.cur).length){S.over=true;S.why='full';finish();return}if(!calm)shake=6;note(0,0,'sine',.12,.12);msg(t('mNoFit'),1200);return}
   undoSnapshot=snapshot;busy=true;V.left=S.D.moves-S.used;hud();updateStrategy();
   await run(ph);finish()}
 async function tiltIt(d){
   if(busy||!S||S.over)return;
   if(!S.tilt){msg(t('mNoTilt'),1600);return}
-  undoSnapshot=cloneGame();busy=true;const ph=R.tilt(S,d);V.tilt=S.tilt;hud();await run(ph);finish()}
+  undoSnapshot=cloneGame();busy=true;const ph=R.tilt(S,d);if(S.daily&&ph)S.dlog.push('t');V.tilt=S.tilt;hud();await run(ph);finish()}
 // Yeni çevirme hakkı: çubuk dolup parlar, yuva büyür, çevirme düğmeleri ışıldar. Hiçbir şeyi engellemez.
 let barLock=false,barT;
 function gainFx(n){
@@ -1430,6 +1446,7 @@ const rot=(d=1)=>{d=typeof d==='number'?d:1;if(busy||!S||S.over)return;rotA={t:p
 const move=d=>{if(!S)return;hover=true;S.col=Math.max(0,Math.min(N-pw(S.cur),S.col+d))};
 async function end(){
   const L=S.L;
+  if(S.daily){dailyEnd();return}
   if(S.D.endless){
     const best=prog.best||{sc:0,st:0},rec=S.score>best.sc,gain=Math.min(60,Math.floor(S.score/500));
     if(rec)prog.best={sc:S.score,st:S.stage};prog.coin+=gain;save('prog',prog);save('endless',null);hud();qTrack('endless',S.score);
@@ -1586,6 +1603,76 @@ function openChest(L,then){const i=L/5-1;if(L%5||prog.chest[i]){then();return}
     [0,4,7,12,16].forEach((k,j)=>note(k,j*.08,'triangle',.16,.45));thud(120);buzz(40);
     open(`<h2 id="dT" style="text-align:center">${big?t('chestBigT'):t('chestT')}</h2><div class="chest pop">${chestSVG(big?150:130,true,true)}</div><p class="gain">${coin(26)}${t('gain',{n:g})}</p>${chestBar()}`,[[t('chestCont'),then]])}]]);
   shake()}
+/* ---------- Günlük Tiltray: herkes aynı gün aynı tepsiyi aynı taş sırasıyla oynar ----------
+   Numara 22 Aralık 2026'dan (#1) itibaren yerel takvim günüdür. Bölüm 6–45 arasından (hamle sınırı en az 12) seçilir, tek günlerde tepsi aynalanır.
+   Tek deneme: ilk biten oyun kaydedilir. Kayıt 'gunluk' = {res:{n,won,used,moves,st,tilts,grid}, played, wins, streak, best, lastWin}. */
+Object.assign(I18N.tr,{gTitle:"Günlük Tiltray",gNo:"Günlük #{n}",gCardPlay:"Bugünün bulmacası · herkes aynı taşlarla",gCardWon:"✓ {m} hamlede bitti · Paylaş",gCardLost:"Bugün olmadı · Paylaş",
+ gIntro:"Bugün herkes aynı tepsiyi aynı taş sırasıyla oynuyor. Tek deneme hakkın var; bitince sonucunu paylaş.",gOne:"Günlük bulmacada tek deneme hakkı var.",
+ gWon:"Günlük #{n} tamam!",gLost:"Günlük #{n}: olmadı",gShare:"Paylaş",gCopied:"Sonuç kopyalandı, istediğin yere yapıştır.",gNext:"Yeni bulmacaya {h} sa {m} dk",
+ gPlayed:"Oynanan",gWins:"Kazanılan",gStreak:"Seri",gBest:"En uzun seri",gOld:"#{a} numaralı bulmacanın günü geçti. Bugünkü bulmaca #{b}.",gMovesTxt:"{a}/{b} hamle",gGain:"Bugünkü bulmacayı bitirince +20 altın ve yıldız başına +10 altın."});
+Object.assign(I18N.en,{gTitle:"Daily Tiltray",gNo:"Daily #{n}",gCardPlay:"Today's puzzle · same tiles for everyone",gCardWon:"✓ Done in {m} moves · Share",gCardLost:"Not today · Share",
+ gIntro:"Everyone plays the same tray with the same tile order today. You get one try; share your result when you finish.",gOne:"The daily puzzle has only one try.",
+ gWon:"Daily #{n} complete!",gLost:"Daily #{n}: not this time",gShare:"Share",gCopied:"Result copied. Paste it anywhere.",gNext:"New puzzle in {h}h {m}m",
+ gPlayed:"Played",gWins:"Won",gStreak:"Streak",gBest:"Best streak",gOld:"Puzzle #{a} is over. Today's puzzle is #{b}.",gMovesTxt:"{a}/{b} moves",gGain:"Finish today's puzzle for +20 gold and +10 per star."});
+Object.assign(I18N.de,{gTitle:"Tägliches Tiltray",gNo:"Täglich #{n}",gCardPlay:"Heutiges Rätsel · für alle dieselben Steine",gCardWon:"✓ In {m} Zügen geschafft · Teilen",gCardLost:"Heute nicht · Teilen",
+ gIntro:"Heute spielen alle dasselbe Brett mit derselben Steinfolge. Du hast einen Versuch; teile dein Ergebnis, wenn du fertig bist.",gOne:"Beim täglichen Rätsel gibt es nur einen Versuch.",
+ gWon:"Täglich #{n} geschafft!",gLost:"Täglich #{n}: diesmal nicht",gShare:"Teilen",gCopied:"Ergebnis kopiert. Füge es ein, wo du willst.",gNext:"Neues Rätsel in {h} Std. {m} Min.",
+ gPlayed:"Gespielt",gWins:"Gewonnen",gStreak:"Serie",gBest:"Beste Serie",gOld:"Rätsel #{a} ist vorbei. Das heutige Rätsel ist #{b}.",gMovesTxt:"{a}/{b} Züge",gGain:"Schaffe das heutige Rätsel für +20 Gold und +10 pro Stern."});
+Object.assign(I18N.fr,{gTitle:"Tiltray du jour",gNo:"Du jour #{n}",gCardPlay:"Puzzle du jour · mêmes carreaux pour tous",gCardWon:"✓ Réussi en {m} coups · Partager",gCardLost:"Pas aujourd'hui · Partager",
+ gIntro:"Aujourd'hui, tout le monde joue le même plateau avec le même ordre de carreaux. Un seul essai ; partage ton résultat à la fin.",gOne:"Le puzzle du jour n'a qu'un seul essai.",
+ gWon:"Puzzle du jour #{n} réussi !",gLost:"Puzzle du jour #{n} : pas cette fois",gShare:"Partager",gCopied:"Résultat copié. Colle-le où tu veux.",gNext:"Nouveau puzzle dans {h} h {m} min",
+ gPlayed:"Joués",gWins:"Gagnés",gStreak:"Série",gBest:"Meilleure série",gOld:"Le puzzle #{a} est terminé. Celui d'aujourd'hui est le #{b}.",gMovesTxt:"{a}/{b} coups",gGain:"Termine le puzzle du jour pour +20 or et +10 par étoile."});
+Object.assign(I18N.es,{gTitle:"Tiltray diario",gNo:"Diario #{n}",gCardPlay:"Puzle de hoy · las mismas piezas para todos",gCardWon:"✓ Superado en {m} movimientos · Compartir",gCardLost:"Hoy no · Compartir",
+ gIntro:"Hoy todos juegan la misma bandeja con el mismo orden de piezas. Tienes un solo intento; comparte tu resultado al terminar.",gOne:"El puzle diario solo tiene un intento.",
+ gWon:"¡Diario #{n} superado!",gLost:"Diario #{n}: esta vez no",gShare:"Compartir",gCopied:"Resultado copiado. Pégalo donde quieras.",gNext:"Nuevo puzle en {h} h {m} min",
+ gPlayed:"Jugados",gWins:"Ganados",gStreak:"Racha",gBest:"Mejor racha",gOld:"El puzle #{a} ya terminó. El de hoy es el #{b}.",gMovesTxt:"{a}/{b} movimientos",gGain:"Supera el puzle de hoy y gana +20 de oro y +10 por estrella."});
+Object.assign(I18N.ar,{gTitle:"تيلتراي اليومي",gNo:"اليومي #{n}",gCardPlay:"لغز اليوم · القطع نفسها للجميع",gCardWon:"✓ أُنجز بعدد حركات {m} · شارك",gCardLost:"ليس اليوم · شارك",
+ gIntro:"اليوم يلعب الجميع الصينية نفسها بترتيب القطع نفسه. لديك محاولة واحدة؛ شارك نتيجتك عند الانتهاء.",gOne:"للغز اليومي محاولة واحدة فقط.",
+ gWon:"اكتمل اليومي #{n}!",gLost:"اليومي #{n}: ليس هذه المرة",gShare:"شارك",gCopied:"نُسخت النتيجة. الصقها أينما تريد.",gNext:"لغز جديد بعد {h} س {m} د",
+ gPlayed:"لُعب",gWins:"فاز",gStreak:"أيام متتالية",gBest:"أطول سلسلة",gOld:"انتهى يوم اللغز #{a}. لغز اليوم هو #{b}.",gMovesTxt:"{a}/{b} حركة",gGain:"أنهِ لغز اليوم لتحصل على 20 ذهبة و10 لكل نجمة."});
+const GUN_URL='https://codvexsoftware.github.io/devril/';
+function dayNo(){const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,22))/864e5)+1}
+function dailyLevel(n){const k=Math.max(1,n);let L=6+((k*17)%40);for(let i=0;i<40&&R.level(L).moves<12;i++)L=6+((L-6+7)%40);   // çok kısa bölümler günlük bulmaca olmaz
+  return {L,seed:(Math.imul(k,2654435761)^0x9e3779b9)>>>0,flip:k%2===1}}
+function newDaily(n){const {L,seed,flip}=dailyLevel(n),S=R.newGame(L,undefined,seed);if(flip)R.mirror(S);S.daily=n;S.dlog=[];return S}
+const gunLoad=()=>{const g=load('gunluk');return g&&typeof g==='object'?g:{played:0,wins:0,streak:0,best:0}};
+const gunToday=()=>{const g=gunLoad(),n=dayNo();return g.res&&g.res.n===n?g.res:null};
+// Her yerleştirmenin izi: b = zincir ya da özel taş, p = patlama, n = patlamasız; t = tepsi çevrildi
+function dLog(ph){if(!S||!S.daily||!ph)return;const pops=ph.filter(p=>p.t==='pop');
+  S.dlog.push(pops.some(p=>p.ch>=2||p.res.born.length)?'b':pops.some(p=>p.res.gone.length)?'p':'n')}
+function dailyText(r){const em={b:'🟨',p:'🟦',n:'⬜',t:'🔄'},cells=[...r.grid].slice(0,49).map(c=>em[c]||'⬜');cells.push(r.won?'✅':'❌');
+  const rows=[];for(let i=0;i<cells.length;i+=10)rows.push(cells.slice(i,i+10).join(''));
+  return `Tiltray #${r.n} ${r.won?'⭐'.repeat(r.st)+'☆'.repeat(3-r.st):'❌'}\n${t('gMovesTxt',{a:r.used,b:r.moves})} · 🔄 ${r.tilts}\n${rows.join('\n')}\n${GUN_URL}?g=${r.n}`}
+async function gunShare(){const r=gunToday();if(!r)return;const s=dailyText(r);
+  try{if(navigator.share){await navigator.share({text:s});dailyCard();return}}catch(e){if(e&&e.name==='AbortError'){dailyCard();return}}
+  let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch(e){}
+  if(!ok){const a=document.createElement('textarea');a.value=s;a.style.position='fixed';a.style.opacity='0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove()}
+  dailyCard(ok)}
+function dailyPre(){const n=dayNo(),r=gunToday();if(r)return dailyCard();
+  const {L}=dailyLevel(n),D=R.level(L);
+  open(`<h2 id="dT">${t('gTitle')} #${n}</h2><p class="sub">${new Date().toLocaleDateString(LOCALE[lang]||'tr-TR',{day:'numeric',month:'long'})}</p><p>${t('gIntro')}</p>
+    <ul>${D.goals.map(q=>`<li><i data-ic="${gIcon(q)}"></i>${gText(q)}</li>`).join('')}
+    <li><b style="font:400 30px/1 Lalezar,sans-serif;width:34px;text-align:center;color:#c9351f">${D.moves}</b>${t('withinMoves')}</li></ul><p class="dnote">${t('gGain')}</p>`,
+    [[t('start'),()=>begin(newDaily(n))],[t('toMap'),showMap,1]])}
+function dailyCard(copied){const r=gunToday(),g=gunLoad();if(!r)return dailyPre();
+  const left=24*60-(new Date().getHours()*60+new Date().getMinutes()),em={b:'🟨',p:'🟦',n:'⬜',t:'🔄'};
+  open(`<h2 id="dT">${r.won?t('gWon',{n:r.n}):t('gLost',{n:r.n})}</h2>${r.won?`<div class="stars">${[1,2,3].map(i=>star(i<=r.st)).join('')}</div>`:''}
+    <p style="text-align:center"><b>${t('gMovesTxt',{a:r.used,b:r.moves})}</b> · 🔄 ${r.tilts}</p>
+    <div class="ggrid" aria-hidden="true">${[...r.grid].slice(0,49).map(c=>em[c]||'⬜').join('')}${r.won?'✅':'❌'}</div>
+    <div class="gstat"><span><b>${g.played}</b>${t('gPlayed')}</span><span><b>${g.wins}</b>${t('gWins')}</span><span><b>${g.streak}</b>${t('gStreak')}</span><span><b>${g.best}</b>${t('gBest')}</span></div>
+    ${copied?`<p class="dnote"><b>${t('gCopied')}</b></p>`:''}<p class="dnote">${t('gNext',{h:Math.floor(left/60),m:left%60})}</p>`,
+    [[t('gShare'),gunShare],[t('toMap'),showMap,1]])}
+async function dailyEnd(){const n=S.daily,won=S.won,st=won?R.stars(S):0;
+  if(won){[0,4,7,12].forEach((i,j)=>note(i,j*.09,'triangle',.15,.4));say(t('sDone'),3,N>>1,64,'#ffd23f');await wait(700)}else[5,4,2,0].forEach((i,j)=>note(i,j*.16,'triangle',.14,.4));
+  const g=gunLoad();
+  if(!g.res||g.res.n!==n){g.res={n,won,used:S.used,moves:S.D.moves,st,tilts:S.dlog.filter(x=>x==='t').length,grid:S.dlog.join('')};g.played=(g.played||0)+1;
+    if(won){g.wins=(g.wins||0)+1;g.streak=g.lastWin===n-1?(g.streak||0)+1:1;g.lastWin=n;g.best=Math.max(g.best||0,g.streak);prog.coin+=20+st*10;save('prog',prog);hud();qTrack('win',1,st)}else g.streak=0;
+    save('gunluk',g)}
+  dailyCard()}
+function gunButton(){const b=$('mGun');if(!b)return;const n=dayNo(),r=gunToday();
+  b.querySelector('b').textContent=`${t('gTitle')} #${n}`;
+  b.querySelector('span').textContent=r?(r.won?t('gCardWon',{m:r.used}):t('gCardLost')):t('gCardPlay');b.classList.toggle('done',!!r)}
+$('mGun').onclick=()=>{note(4,0,'sine',.08,.1);gunToday()?dailyCard():dailyPre()};
 function showMap(){
   close();S=null;$('home').hidden=true;$('app').hidden=true;$('map').hidden=false;setMusicMode('menu');
   const c=curL(),tot=prog.st.reduce((a,b)=>a+b,0);
@@ -1600,7 +1687,7 @@ function showMap(){
   $('mRec').textContent=sv?t('cont'):best.sc?t('recordX',{x:fmt(best.sc)}):t('beatRecord');
   const eb=$('mEnd');eb.querySelector('canvas')?.remove();eb.prepend(ico(NAZAR,34));
   const cur=$('chaps').querySelector('.cur');if(cur)cur.scrollIntoView({block:'center'});
-  idleMsg=null;dailyBadge();
+  idleMsg=null;dailyBadge();gunButton();
   const dd=dly();if(prog.st[0]&&loginReady(dd)&&dd.shown!==dd.day){dd.shown=dd.day;save('daily',dd);setTimeout(()=>{if(!$('map').hidden&&!isOpen())daily()},350)}}
 let idleMsg=null;
 $('chaps').onclick=e=>{const b=e.target.closest('.nd');if(!b||b.classList.contains('lk'))return;note(4,0,'sine',.08,.1);pre(+b.dataset.l)};
@@ -1708,7 +1795,7 @@ cv.oncontextmenu=e=>{e.preventDefault();rot()};
 $('bRot').onclick=rot;$('bHam').onclick=toggleHam;$('bShf').onclick=useShf;$('bL').onclick=()=>tiltIt(-1);$('bR').onclick=()=>tiltIt(1);$('bHelp').onclick=help;$('mHelp').onclick=help;
 $('mLang').onclick=()=>{note(4,0,'sine',.08,.1);open(`<h2 id="dT">${t('chooseLang')}</h2>`,Object.entries(LANGS).map(([k,n])=>[n,()=>{save('lang',k);applyLang(k);showMap()},k!==lang?1:0]))};
 $('bMap').onclick=()=>{if(!busy)showMap()};
-$('bNew').onclick=()=>{if(busy||!S)return;const again=()=>S.D.endless?(save('endless',null),begin(R.newEndless())):start(S.L);
+$('bNew').onclick=()=>{if(busy||!S)return;if(S.daily){msg(t('gOne'),1600);return}const again=()=>S.D.endless?(save('endless',null),begin(R.newEndless())):start(S.L);
   S.used?open(`<h2 id="dT">${t('rTitle')}</h2><p>${S.D.endless?t('rEndless'):t('rLevel')}</p>`,[[t('rYes'),again],[t('cancel'),null,1]]):again()};
 const snd=()=>{document.querySelectorAll('.snd').forEach(b=>b.setAttribute('aria-pressed',sound));
   const v=sound?volume:0;if(master)master.gain.value=v/100;
@@ -1762,13 +1849,15 @@ let edgeSwipe=null;document.addEventListener('touchstart',e=>{const p=e.touches[
 /* ---------- Başlat ---------- */
 function boot(d){
   applyLang(pickLang());
-  const webTestRun='52';
+  const webTestRun='53';
   $('buildVersion').textContent=/^\d+$/.test(webTestRun)?"v1.4.4":'v1.4.0 (11)';
   snd();const ro=new ResizeObserver(size);ro.observe($('stage'));ro.observe($('msg'));window.visualViewport?.addEventListener('resize',size);requestAnimationFrame(frame);
   document.fonts&&document.fonts.load('20px Lalezar').then(()=>{size()}).catch(()=>{});
   const s=d&&d.S;
   if(s&&s.g&&s.g.length===N&&!s.over)resume(s)
-  else showHome()}
+  else showHome();
+  const gq=+new URLSearchParams(location.search).get('g');
+  if(gq&&!(s&&s.g&&!s.over)){const n=dayNo();showMap();if(gq===n)gunToday()?dailyCard():dailyPre();else open(`<h2 id="dT">${t('gTitle')}</h2><p>${t('gOld',{a:gq,b:n})}</p>`,[[t('play'),dailyPre],[t('close'),null,1]])}}
 const hot=window.claude&&window.claude.hot;
 hot&&hot.snapshot&&hot.snapshot(()=>({S:S&&!S.over?S:null}));
 window.__t={R,art,begin,endless,load,get S(){return S},get busy(){return busy},more,useHam,useShf,toggleHam,start,pre,showMap,prog,save,end,hud};
