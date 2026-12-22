@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440">
+<defs>
+ <linearGradient id="red" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ff7660"/><stop offset=".48" stop-color="#fa342d"/><stop offset="1" stop-color="#c70d1a"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff47b"/><stop offset=".45" stop-color="#ffcf26"/><stop offset="1" stop-color="#e69700"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#58c4ff"/><stop offset=".44" stop-color="#1676ef"/><stop offset="1" stop-color="#0341af"/></linearGradient>
+ <linearGradient id="green" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#67e7d3"/><stop offset=".45" stop-color="#0eb9ae"/><stop offset="1" stop-color="#007d86"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#38b6fc" stop-opacity=".95"/><stop offset=".65" stop-color="#1678dc" stop-opacity=".5"/><stop offset="1" stop-color="#1678dc" stop-opacity="0"/></radialGradient>
+ <filter id="shadow" x="-35%" y="-35%" width="170%" height="200%"><feDropShadow dx="0" dy="12" stdDeviation="9" flood-color="#03163e" flood-opacity=".7"/></filter>
+ <path id="spark" d="M0 -14Q3 -3 14 0Q3 3 0 14Q-3 3 -14 0Q-3 -3 0 -14Z" fill="#efffff"/>
+ <g id="flower"><g fill="#fff"><ellipse rx="12" ry="31" cy="-22"/><ellipse rx="12" ry="31" cy="-22" transform="rotate(45)"/><ellipse rx="12" ry="31" cy="-22" transform="rotate(90)"/><ellipse rx="12" ry="31" cy="-22" transform="rotate(135)"/><ellipse rx="12" ry="31" cy="-22" transform="rotate(180)"/><ellipse rx="12" ry="31" cy="-22" transform="rotate(225)"/><ellipse rx="12" ry="31" cy="-22" transform="rotate(270)"/><ellipse rx="12" ry="31" cy="-22" transform="rotate(315)"/></g><circle r="16" fill="#eda800"/></g>
+ <g id="tulip"><path d="M-48 -47Q-57 45 0 57Q57 45 48 -47L22 -20L0 -55L-22 -20Z" fill="#fff"/><path d="M0 34Q-21 7 0 -22Q21 7 0 34Z" fill="#e62427"/></g>
+ <g id="gear"><path d="M0 -56L15 -40L37 -43L42 -22L56 -8L43 10L43 32L22 38L8 55L-10 43L-32 43L-38 22L-55 8L-43 -10L-43 -32L-21 -38Z" fill="#fff"/><circle r="17" fill="#0862d7"/></g>
+ <g id="leaf"><path d="M-52 46Q-67 -10 -8 -39Q22 -55 56 -49Q58 23 1 47Q-29 57 -52 46Z" fill="#fff"/><path d="M-53 52L35 -31M-23 24L-27 -7M2 3L27 8M18 -12L18 -32" stroke="#009c98" stroke-width="8" stroke-linecap="round" fill="none"/></g>
+</defs>
+<ellipse cx="300" cy="200" rx="292" ry="200" fill="url(#glow)"/>
+<g opacity=".8"><use href="#spark" x="75" y="97"/><use href="#spark" x="517" y="120" transform="translate(-22 -10)"/><use href="#spark" transform="translate(155 65) scale(.45)"/><use href="#spark" transform="translate(548 202) scale(.5)"/></g>
+<g filter="url(#shadow)">
+<g transform="translate(143 262) rotate(-13)"><rect x="-91" y="-82" width="182" height="182" rx="36" fill="#af6200"/><rect x="-91" y="-91" width="182" height="172" rx="36" fill="url(#gold)" stroke="#ffe987" stroke-width="2.5"/><rect x="-80" y="-80" width="160" height="150" rx="28" fill="none" stroke="#ffffff" opacity=".19" stroke-width="3"/><use href="#flower" transform="scale(1.02)"/></g>
+<g transform="translate(452 263) rotate(13)"><rect x="-91" y="-82" width="182" height="182" rx="36" fill="#005361"/><rect x="-91" y="-91" width="182" height="172" rx="36" fill="url(#green)" stroke="#81e7dd" stroke-width="2.5"/><rect x="-80" y="-80" width="160" height="150" rx="28" fill="none" stroke="#fff" opacity=".17" stroke-width="3"/><use href="#leaf"/></g>
+<g transform="translate(300 326) rotate(-4)"><rect x="-88" y="-83" width="176" height="172" rx="36" fill="#063180"/><rect x="-88" y="-92" width="176" height="170" rx="36" fill="url(#blue)" stroke="#71c8ff" stroke-width="2.5"/><rect x="-77" y="-81" width="154" height="148" rx="28" fill="none" stroke="#fff" opacity=".18" stroke-width="3"/><use href="#gear"/></g>
+<g transform="translate(303 132) rotate(-8)"><rect x="-103" y="-92" width="206" height="196" rx="42" fill="#9d1220"/><rect x="-103" y="-104" width="206" height="190" rx="42" fill="url(#red)" stroke="#ffac99" stroke-width="3"/><rect x="-91" y="-92" width="182" height="166" rx="32" fill="none" stroke="#fff" opacity=".23" stroke-width="3"/><use href="#tulip" transform="scale(1.05)"/></g>
+</g>
+</svg>
