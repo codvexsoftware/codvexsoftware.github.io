@@ -412,7 +412,7 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 
 /* Yayın sürümü Actions tarafından güncellenir; oyun kayıtları korunur. */
 if(typeof window!=='undefined'){
-window.DEVRIL_BUILD='7ed20d6ca2c1797b254dd29fa9b1f99c86aaec80';
+window.DEVRIL_BUILD='73cab163ff5f284fed711156b02027652125989b';
 (function(){
   if(!/^https:\/\/codvexsoftware\.github\.io\/devril\/?/.test(location.href))return;
   let checking=false;
@@ -425,7 +425,7 @@ window.DEVRIL_BUILD='7ed20d6ca2c1797b254dd29fa9b1f99c86aaec80';
       if(response.ok){
         const html=await response.text();
         const match=html.match(/window\.DEVRIL_BUILD='([^']+)'/);
-        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='7ed20d6ca2c1797b254dd29fa9b1f99c86aaec80'){
+        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='73cab163ff5f284fed711156b02027652125989b'){
           const next=new URL(location.href);next.searchParams.set('v',match[1]);next.searchParams.delete('_check');
           location.replace(next.href);
         }
@@ -1090,6 +1090,11 @@ function thud(f=170){
   if(!sound||!volume||!master)return;
   const t=ac.currentTime,o=ac.createOscillator(),a=ac.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.35,t+.1);
   a.gain.setValueAtTime(.25,t);a.gain.exponentialRampToValueAtTime(.001,t+.13);o.connect(a).connect(master);o.start(t);o.stop(t+.14)}
+// Ağır tepsinin kayma sesi: alçak, yavaşça düşen bir uğultu
+function rumble(len=.5){
+  if(!sound||!volume||!master)return;
+  const t=ac.currentTime,o=ac.createOscillator(),a=ac.createGain();o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(55,t+len);
+  a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(.16,t+len*.6);a.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(a).connect(master);o.start(t);o.stop(t+len+.02)}
 const buzz=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
 
 /* ---------- Çizim: taşlar ve simgeler ---------- */
@@ -1277,18 +1282,21 @@ let spd=1;
 const tween=(ms,f)=>new Promise(ok=>{ms*=spd;if(calm)ms=Math.min(ms,60);let s0;const st=t=>{s0??=t;const p=Math.min(1,(t-s0)/ms);f(p);p<1?requestAnimationFrame(st):ok()};requestAnimationFrame(st)});
 const wait=ms=>tween(ms,()=>{});
 const bounce=p=>p<.72?(p/.72)**2:1-.28*(1-((p-.86)/.14)**2)*.28;
-async function drop(mv,heavy){
+async function drop(mv,heavy,slow){
   if(!mv.length)return;
-  const m=Math.max(...mv.map(v=>v.to-v.from)),D=130+60*Math.sqrt(m);
+  const a0=slow?165:130,a1=slow?72:60;   // devirmeden sonra taşlar daha ağır düşer
+  const m=Math.max(...mv.map(v=>v.to-v.from)),D=a0+a1*Math.sqrt(m);
   for(const v of mv)off.set(v.id,v.from);
   let hit=false;
-  await tween(D,p=>{for(const v of mv){const d=v.to-v.from,q=Math.min(1,p*D/(130+60*Math.sqrt(d)));off.set(v.id,v.from+d*bounce(q))}if(!hit&&p>.7){hit=true;thud(heavy?110:170);buzz(8);if(heavy&&!calm)shake=6}});
+  await tween(D,p=>{for(const v of mv){const d=v.to-v.from,q=Math.min(1,p*D/(a0+a1*Math.sqrt(d)));off.set(v.id,v.from+d*bounce(q))}if(!hit&&p>.7){hit=true;thud(heavy?110:170);buzz(8);if(heavy&&!calm)shake=6}});
   off.clear()}
 
 /* ---------- Adımları oynat ---------- */
 async function run(ph){
+  let afterTilt=false;
   for(const p of ph){
-    if(p.t==='drop'){V.g=p.g;await drop(p.mv,p.rain)}
+    const fell=afterTilt;afterTilt=false;
+    if(p.t==='drop'){V.g=p.g;await drop(p.mv,p.rain||fell,fell)}
     else if(p.t==='pop'){
       V.g=p.g0;V.M=p.M0;const ids=p.res.groups.flat().concat(p.at?[p.at]:[]).map(([r,c])=>p.g0[r][c]&&p.g0[r][c].id);
       await tween(130,q=>ids.forEach(i=>scl.set(i,1+.16*Math.sin(q*Math.PI))));scl.clear();
@@ -1317,10 +1325,15 @@ async function run(ph){
     else if(p.t==='shuffle'){const ids=p.g0.flat().filter(t=>t&&t.k<5&&!t.ice).map(t=>t.id);let sw=false;note(2,0,'sine',.1,.2);note(5,.1,'sine',.1,.2);
       await tween(420,q=>{if(q>.5&&!sw){sw=true;V.g=p.g}ids.forEach(i=>scl.set(i,Math.abs(1-2*q)*.8+.2))});scl.clear();V.g=p.g}
     else if(p.t==='tilt'){
-      V.g=p.g0;V.M=p.M0;note(3,0,'sine',.14,.3);note(6,.1,'sine',.12,.3);
+      V.g=p.g0;V.M=p.M0;
       if(!p.auto)qTrack('tilt');if(p.auto){say(t('sWind'),N/2-1,N>>1,44,'#bdf3f7');thud(90)}
-      await tween(p.auto?520:380,q=>{ang=p.d*Math.PI/2*(q<.5?4*q**3:1-((2-2*q)**3)/2)});
-      ang=0;V.g=p.g;V.M=p.M}
+      // Ağır tepsi: önce hafifçe geri çekilir, sonra yerçekimi gibi hızlanarak devrilir, yere oturunca sarsılır ve küçük bir sekme yapar
+      const full=p.d*Math.PI/2,back=calm?0:p.d*.07;
+      rumble(.55);note(3,.08,'sine',.1,.3);
+      if(back)await tween(120,q=>{ang=-back*Math.sin(q*Math.PI/2)});
+      await tween(p.auto?560:440,q=>{ang=-back*(1-q)+full*q*q*q});
+      ang=full;thud(75);buzz(35);if(!calm){shake=10;await tween(170,q=>{ang=full+p.d*.05*Math.sin(q*Math.PI)*(1-q)})}
+      ang=0;V.g=p.g;V.M=p.M;afterTilt=true}
     else if(p.t==='tick'){V.g=p.g;
       if(p.boom){const [r,c]=p.boom;burst(r,c,1,24);flash.push({r,c,t:0});if(!calm)shake=18;thud(60);buzz(120);say(t('sFuse'),r,c,40,'#ffd23f');await wait(500)}
       else note(0,0,'square',.03,.05)}
@@ -1705,7 +1718,7 @@ let edgeSwipe=null;document.addEventListener('touchstart',e=>{const p=e.touches[
 /* ---------- Başlat ---------- */
 function boot(d){
   applyLang(pickLang());
-  const webTestRun='49';
+  const webTestRun='50';
   $('buildVersion').textContent=/^\d+$/.test(webTestRun)?'v1.0.'+webTestRun:'v1.4.0 (11)';
   snd();const ro=new ResizeObserver(size);ro.observe($('stage'));ro.observe($('msg'));window.visualViewport?.addEventListener('resize',size);requestAnimationFrame(frame);
   document.fonts&&document.fonts.load('20px Lalezar').then(()=>{size()}).catch(()=>{});
