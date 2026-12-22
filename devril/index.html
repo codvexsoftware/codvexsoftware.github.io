@@ -8,6 +8,8 @@
 
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
+/* Approved brand wordmark: authentic locally bundled Nunito ExtraBold (OFL). */
+@font-face{font-family:Nunito;src:url("fonts/nunito-extrabold.woff") format("woff");font-style:normal;font-weight:800;font-display:swap}
 :root{color-scheme:light;--bg:#1c3fa8;--deep:#122a78;--ink:#fff;--red:#e0442f;--tq:#17a3ad;--gold:#f6c445;--paper:#f7faf8}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -260,7 +262,7 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 #home{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,4vh,44px);padding:calc(14px + var(--safe-t)) calc(18px + var(--safe-r)) calc(14px + var(--safe-b)) calc(18px + var(--safe-l));background:#071d50 radial-gradient(ellipse at 50% 40%,#1f68d5 0%,#0c3b9a 40%,#071d50 76%);overflow:hidden}
 .home-hero{width:min(86vw,420px);min-height:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:0}
 .home-hero img{display:block;width:min(100%,350px);height:auto;max-height:35vh;object-fit:contain}
-.home-logo{font:900 clamp(60px,14vw,104px)/.98 "Nunito Sans",system-ui,sans-serif;letter-spacing:.025em;color:#fff;text-shadow:0 5px 0 #09265d,0 8px 18px #051636;direction:ltr}
+.home-logo{font:800 clamp(60px,14vw,104px)/.98 Nunito,system-ui,sans-serif;letter-spacing:.025em;color:#fff;text-shadow:0 5px 0 #09265d,0 8px 18px #051636;direction:ltr}
 .home-underline{display:block;width:50%;height:13px;margin:12px auto 12px;border-radius:100%;background:#ffcf2d;transform:rotate(-5deg);box-shadow:0 4px 0 #b67c00}
 .home-tag{font-size:clamp(15px,3.7vw,21px);font-weight:800;margin:5px 0 0}
 .home-actions{width:min(100%,350px);display:grid;gap:22px;min-height:0}
@@ -270,7 +272,7 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 .home-links button svg{width:54px;height:54px;padding:13px;border-radius:17px;color:#fff;background:linear-gradient(#3876da,#103c95);box-shadow:inset 0 0 0 2px #73acff55,inset 0 -4px 0 #10316f,0 5px 8px #06194c77}
 .home-links button:active svg,#homePlay:active{transform:translateY(2px)}
 #map>div{padding-top:calc(10px + var(--safe-t));padding-bottom:calc(20px + var(--safe-b));padding-left:max(12px,var(--safe-l));padding-right:max(12px,var(--safe-r))}
-#map .map-header h1{font-size:clamp(23px,6.5vw,36px)}
+#map .map-header h1{font-family:Nunito,"Nunito Sans",system-ui,sans-serif;font-weight:800;letter-spacing:.025em;font-size:clamp(23px,6.5vw,36px)}
 #app{height:100%;height:100dvh;width:100%;max-width:900px;overflow:hidden;display:flex;flex-direction:column;gap:clamp(3px,.65vh,8px);padding:calc(5px + var(--safe-t)) max(6px,var(--safe-r)) calc(5px + var(--safe-b)) max(6px,var(--safe-l))}
 #app>header,#app>#hud,#app>#tools,#app>#row,#app>footer,#buildVersion{flex:none}
 #app>header{gap:5px;min-height:44px}
@@ -407,7 +409,7 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 
 /* Yayın sürümü Actions tarafından güncellenir; oyun kayıtları korunur. */
 if(typeof window!=='undefined'){
-window.DEVRIL_BUILD='__DEVRIL_BUILD__';
+window.DEVRIL_BUILD='8c0e301c1584a256bb4544fb216d7356c2ed8c10';
 (function(){
   if(!/^https:\/\/codvexsoftware\.github\.io\/devril\/?/.test(location.href))return;
   let checking=false;
@@ -420,7 +422,7 @@ window.DEVRIL_BUILD='__DEVRIL_BUILD__';
       if(response.ok){
         const html=await response.text();
         const match=html.match(/window\.DEVRIL_BUILD='([^']+)'/);
-        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='__DEVRIL_BUILD__'){
+        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='8c0e301c1584a256bb4544fb216d7356c2ed8c10'){
           const next=new URL(location.href);next.searchParams.set('v',match[1]);next.searchParams.delete('_check');
           location.replace(next.href);
         }
@@ -1691,7 +1693,8 @@ let edgeSwipe=null;document.addEventListener('touchstart',e=>{const p=e.touches[
 /* ---------- Başlat ---------- */
 function boot(d){
   applyLang(pickLang());
-  $('buildVersion').textContent='v1.0.45';
+  const webTestRun='46';
+  $('buildVersion').textContent=/^\d+$/.test(webTestRun)?'v1.0.'+webTestRun:'v1.4.0 (10)';
   snd();const ro=new ResizeObserver(size);ro.observe($('stage'));ro.observe($('msg'));window.visualViewport?.addEventListener('resize',size);requestAnimationFrame(frame);
   document.fonts&&document.fonts.load('20px Lalezar').then(()=>{size()}).catch(()=>{});
   const s=d&&d.S;
