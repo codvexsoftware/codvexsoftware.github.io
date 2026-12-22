@@ -232,6 +232,8 @@ footer{gap:8px}footer button{height:52px;font-size:16px}
 @media (min-width:820px) and (min-aspect-ratio:1/1){#tools{grid-area:rw;align-self:end;justify-content:flex-start}#row{grid-area:rw;align-self:start}}
 
 #bonusGoal{font:600 12px system-ui,sans-serif;color:#ffe39a;text-align:center;margin:3px 0}
+#card .lp{display:flex;align-items:center;gap:10px;margin:14px 0 4px}#card .lpb{flex:1;height:14px;border-radius:8px;background:rgba(12,31,92,.12);overflow:hidden}#card .lpb i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#e8a317,#ffd23f)}#card .lp b{font-size:22px;min-width:3.2em;text-align:end}
+#card .lpm{margin:2px 0 10px;font-weight:700;text-align:center}#card .lpl{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:6px}#card .lpl li{position:relative;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;background:rgba(12,31,92,.06);overflow:hidden}#card .lpl li span{flex:1}#card .lpl li em{font-style:normal;font-weight:700;direction:ltr}#card .lpl li s{position:absolute;inset:auto auto 0 0;height:3px;background:#e8a317;text-decoration:none}#card .lpl li.ok{background:rgba(13,114,123,.12)}#card .lpl li.ok em{color:#0d727b}#card .lpl li i{position:relative}#card .lpc{font-size:14px;text-align:center;opacity:.8;margin:4px 0 8px}
 #card .perf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
 #card .perf span{background:#eaf0ff;border-radius:9px;padding:9px;text-align:center;font:600 13px system-ui,sans-serif;color:#183a80}
 .ic.daily{position:relative;color:#ffd23f}
@@ -465,7 +467,7 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 
 /* Yayın sürümü Actions tarafından güncellenir; oyun kayıtları korunur. */
 if(typeof window!=='undefined'){
-window.DEVRIL_BUILD='ac4dd7db0a5a2b9e7821eb3d8b85d6be3ed25304';
+window.DEVRIL_BUILD='85ffedfca5bec60a22c72e7a8eb3e383e3eb7906';
 (function(){
   if(!/^https:\/\/codvexsoftware\.github\.io\/devril\/?/.test(location.href))return;
   let checking=false;
@@ -478,7 +480,7 @@ window.DEVRIL_BUILD='ac4dd7db0a5a2b9e7821eb3d8b85d6be3ed25304';
       if(response.ok){
         const html=await response.text();
         const match=html.match(/window\.DEVRIL_BUILD='([^']+)'/);
-        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='ac4dd7db0a5a2b9e7821eb3d8b85d6be3ed25304'){
+        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='85ffedfca5bec60a22c72e7a8eb3e383e3eb7906'){
           const next=new URL(location.href);next.searchParams.set('v',match[1]);next.searchParams.delete('_check');
           location.replace(next.href);
         }
@@ -668,6 +670,12 @@ function shuffle(S){if(S.over)return null;const cells=[];for(let r=0;r<N;r++)for
   for(let i=0;i<60;i++){for(let j=ks.length-1;j>0;j--){const q=rnd(S)*(j+1)|0;[ks[j],ks[q]]=[ks[q],ks[j]]}
     cells.forEach(([r,c],j)=>S.g[r][c]={...g0[r][c],k:ks[j]});if(!groups(S.g).length)break}
   const ph=[{t:'shuffle',g0,g:cp(S.g)}];resolve(S,ph);check(S);return ph}
+function revive(S){if(!S.over||S.won)return false;const w=S.why;
+  if(w==='moves')S.D.moves+=5;
+  else if(w==='fuse'){for(let y=0;y<N;y++)for(let c=0;c<N;c++){const t=S.g[y][c];if(t&&t.f===0)S.g[y][c]={...t,f:5}}if(S.used>=S.D.moves)S.D.moves+=5}
+  else if(w==='full'){for(let k=0;k<4;k++){for(let c=0;c<N;c++)for(let y=0;y<N;y++){const t=S.g[y][c];if(!t)continue;if(t.k<5&&!t.ice&&!t.f)S.g[y][c]=null;break}if(moves(S.g,S.cur).length)break}}
+  else return false;
+  S.over=false;S.why='';S.cont=(S.cont||0)+1;return true}
 function extra(S,n){if(S.why!=='moves')return false;S.D.moves+=n;S.over=false;S.why='';return true}
 // Bölüm sonu: artan her hamle bir özel taşa dönüşür, sonra hepsi patlar.
 function celebrate(S){const ph=[],left=Math.max(0,S.D.moves-S.used),n=Math.min(left,10);
@@ -694,7 +702,7 @@ function stageUp(S,ph){
     S.tilt=Math.min(MAXT,S.tilt+1);S.score+=100*S.stage;
     const st=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(S.g[r][c]&&S.g[r][c].k===STONE)st.push([r,c]);
     ph.push({t:'stage',n:S.stage,...snap(S)});if(st.length){step(S,ph,1,st);resolve(S,ph)}}}
-return {newEndless,eGoal,N,STONE,NAZAR,CUP,KANDIL,MUHUR,hammer,shuffle,extra,celebrate,MAXT,TEVERY,CHN,NEW,mk,cp,groups,land,moves,spin,pw,free,level,newGame,place,tilt,rem,done,stars,bonusGoal,newPiece:piece,mirror,setUid:n=>{uid=n}};
+return {newEndless,eGoal,N,STONE,NAZAR,CUP,KANDIL,MUHUR,hammer,shuffle,extra,revive,celebrate,MAXT,TEVERY,CHN,NEW,mk,cp,groups,land,moves,spin,pw,free,level,newGame,place,tilt,rem,done,stars,bonusGoal,newPiece:piece,mirror,setUid:n=>{uid=n}};
 })();
 </script>
 
@@ -1483,7 +1491,7 @@ async function end(){
       <p style="text-align:center">${t('eSummary',{s:S.stage,m:S.used})}${S.chain>1?t('longestChain',{c:S.chain}):''}.${!rec?'<br>'+t('yourRecord',{x:fmt(best.sc)}):''}</p>${gain?`<p class="gain">${coin(22)}${t('gain',{n:gain})}</p>`:''}`,
       [[t('playAgain'),()=>begin(R.newEndless())],[t('toMap'),showMap,1]]);return}
   if(S.won){
-    busy=true;const st=R.stars(S);const performance={chain:S.chain||0,group:S.bestGroup||0,tilt:S.tiltCombos||0,left:Math.max(0,S.D.moves-S.used)};const challenge=R.bonusGoal(S);[0,4,7,12].forEach((i,j)=>note(i,j*.09,'triangle',.15,.4));say(t('sDone'),3,N>>1,64,'#ffd23f');await wait(700);
+    busy=true;const st=S.cont?1:R.stars(S);const performance={chain:S.chain||0,group:S.bestGroup||0,tilt:S.tiltCombos||0,left:Math.max(0,S.D.moves-S.used)};const challenge=R.bonusGoal(S);[0,4,7,12].forEach((i,j)=>note(i,j*.09,'triangle',.15,.4));say(t('sDone'),3,N>>1,64,'#ffd23f');await wait(700);
     if(S.D.moves>S.used){msg(t('mCelebrate'));spd=.55;qOff=true;try{await run(R.celebrate(S))}finally{qOff=false}spd=1;await wait(300)}
     V.left=0;V.sc=S.score;hud();msg('');busy=false;
     const bonusCoins=challenge&&challenge.done&&!prog.bonus[L-1]?15:0;if(bonusCoins)prog.bonus[L-1]=true;
@@ -1499,11 +1507,18 @@ async function end(){
   }else{
     [5,4,2,0].forEach((i,j)=>note(i,j*.16,'triangle',.14,.4));
     const why={moves:t('outMoves'),full:t('full'),fuse:t('outFuse')}[S.why]||t('outOther');
-    const left=S.D.goals.map((q,i)=>[q,R.rem(S)[i]]).filter(a=>a[1]);
-    open(`<h2 id="dT">${why}</h2><p class="sub">${t('level',{n:L})}</p><p>${t('goalsLeft')}</p><ul>${left.map(([q,n])=>`<li><i data-ic="${gIcon(q)}"></i>${remText(q,n)}</li>`).join('')}</ul>`,
-      S.why==='moves'&&prog.coin>=PRICE.more?[[t('plus5',{p:PRICE.more}),more],[t('retry'),()=>start(L),1],[t('toMap'),showMap,1]]:[[t('retry'),()=>start(L)],[t('toMap'),showMap,1]]);
-    if(S.why==='moves'&&prog.coin<PRICE.more)$('card').querySelector('ul').insertAdjacentHTML('afterend',`<p>${t('need5',{p:PRICE.more,c:prog.coin})}</p>`)}}
-function more(){if(!S||prog.coin<PRICE.more||!R.extra(S,5))return;prog.coin-=PRICE.more;save('prog',prog);V.left=S.D.moves-S.used;note(4);note(7,.08);hud();idle();cv.focus({preventScroll:true})}
+    const p=contPrice(),can=['moves','full','fuse'].includes(S.why),cl=t({moves:'cMoves',full:'cFull',fuse:'cFuse'}[S.why]||'cMoves',{p});
+    open(`<h2 id="dT">${why}</h2><p class="sub">${t('level',{n:L})}</p>${loseProg()}`,
+      can&&prog.coin>=p?[[cl,more],[t('retry'),()=>start(L),1],[t('toMap'),showMap,1]]:[[t('retry'),()=>start(L)],[t('toMap'),showMap,1]]);
+    const bt=$('card').querySelector('.bt');
+    if(can&&prog.coin>=p){bt.classList.add('win');bt.insertAdjacentHTML('beforebegin',`<p class="lpc">${t(S.cont?'contMore':'contNote')}</p>`)}
+    else if(can)bt.insertAdjacentHTML('beforebegin',`<p class="lpc">${t('contNeed',{p,c:prog.coin})}</p>`)}}
+const contPrice=()=>PRICE.more*2**(S&&S.cont||0);
+function more(){const p=contPrice();if(!S||prog.coin<p||!R.revive(S))return;prog.coin-=p;save('prog',prog);Object.assign(V,fromS());V.left=S.D.moves-S.used;note(4);note(7,.08);hud();drawNext();updateStrategy();idle();msg(t('contGo'),1300);cv.focus({preventScroll:true})}
+function goalProg(){const r=R.rem(S),g0=S.goal0||r;return S.D.goals.map((q,i)=>{const tot=Math.max(1,g0[i]),left=Math.min(r[i],tot);return{q,tot,done:tot-left,f:(tot-left)/tot}})}
+function loseProg(){const gp=goalProg(),pct=Math.round(100*gp.reduce((a,g)=>a+g.f,0)/gp.length),pf=new Intl.NumberFormat(lang,{style:'percent'}).format(pct/100);
+  return `<div class="lp"><div class="lpb"><i style="width:${pct}%"></i></div><b>${pf}</b></div><p class="lpm">${t(pct>=75?'lpClose':pct>=40?'lpHalf':'lpStart')}</p>
+  <ul class="lpl">${gp.map(g=>`<li class="${g.f>=1?'ok':''}"><i data-ic="${gIcon(g.q)}"></i><span>${g.q.t==='color'?t('colors')[g.q.k]:t({ice:'rIce',mark:'rMark',cup:'rCup',stone:'rStone'}[g.q.t])}</span><em>${g.f>=1?'✓':g.done+' / '+g.tot}</em><s style="width:${Math.round(g.f*100)}%"></s></li>`).join('')}</ul>`}
 const pay=k=>{if(prog.coin<PRICE[k])return false;prog.coin-=PRICE[k];save('prog',prog);return true};
 async function useHam(r,c){const q=S.g[r]&&S.g[r][c];if(!q||q.k===CUP){msg(q?t('mCupHam'):t('mTapTile'),1500);return}
   if(!pay('ham'))return;ham=false;hamCell=null;busy=true;thud(120);buzz(30);const ph=R.hammer(S,r,c);await run(ph);finish()}
@@ -1513,7 +1528,7 @@ function toggleHam(){if(busy||!S||S.over)return;if(!ham&&prog.coin<PRICE.ham){ms
   ham=!ham;hamCell=null;hud();ham?msg(t('mHam')):idle()}
 function start(L){begin(R.newGame(L))}
 function begin(s){
-  barLock=false;clearTimeout(barT);ham=false;hamCell=null;recSaid=false;undoSnapshot=null;undoUsed=false;S=s;V=fromS();busy=false;px=S.col;ang=0;parts=[];pops=[];off.clear();scl.clear();
+  barLock=false;clearTimeout(barT);ham=false;hamCell=null;recSaid=false;undoSnapshot=null;undoUsed=false;S=s;if(!S.goal0)S.goal0=R.rem(S);V=fromS();busy=false;px=S.col;ang=0;parts=[];pops=[];off.clear();scl.clear();
   $('home').hidden=true;$('map').hidden=true;$('app').hidden=false;setMusicMode('game');goalsUI();size();hud();drawNext();updateStrategy();idle();cv.focus({preventScroll:true});gestureTutorial()}
 
 /* ---------- Harita ---------- */
@@ -1826,6 +1841,12 @@ function regionDone(L,then){const ch=Math.floor((L-1)/10);if(!Array.isArray(prog
   open(`<h2 id="dT" style="text-align:center">${t('regT',{x:t('chn')[ch]})}</h2>${sceneSVG(ch,true)}<p style="text-align:center">${t('regTxt')}</p><p class="gain">${coin(26)}${t('gain',{n:100})}</p>`,[[t('chestCont'),then]])}
 applySkin();
 $('mShop').onclick=()=>{note(4,0,'sine',.08,.1);shop()};
+Object.assign(I18N.tr,{"lpClose": "Çok yaklaştın! Biraz daha.", "lpHalf": "Yarıyı geçtin.", "lpStart": "Bir dahaki sefere!", "cMoves": "+5 hamleyle devam et · {p} altın", "cFull": "Üstteki taşları temizle, devam et · {p} altın", "cFuse": "Fitili söndür, devam et · {p} altın", "contNote": "Kaldığın yerden sürer; devamla kazanılan bölüm 1 yıldız sayılır.", "contMore": "Her devam bir öncekinin iki katı tutar.", "contNeed": "Devam etmek için {p} altın gerekir; sende {c} var.", "contGo": "Devam!"});
+Object.assign(I18N.en,{"lpClose": "So close! Just a bit more.", "lpHalf": "You're past halfway.", "lpStart": "Next time!", "cMoves": "Continue with +5 moves · {p} gold", "cFull": "Clear the top tiles and continue · {p} gold", "cFuse": "Put out the fuse and continue · {p} gold", "contNote": "You pick up right where you left off; a level won after continuing counts as 1 star.", "contMore": "Each continue costs twice the last one.", "contNeed": "Continuing costs {p} gold; you have {c}.", "contGo": "Keep going!"});
+Object.assign(I18N.de,{"lpClose": "Ganz knapp! Nur noch ein bisschen.", "lpHalf": "Mehr als die Hälfte geschafft.", "lpStart": "Beim nächsten Mal!", "cMoves": "Mit +5 Zügen weiter · {p} Gold", "cFull": "Obere Steine räumen und weiter · {p} Gold", "cFuse": "Lunte löschen und weiter · {p} Gold", "contNote": "Du machst genau dort weiter; ein so gewonnenes Level zählt 1 Stern.", "contMore": "Jedes Weiterspielen kostet doppelt so viel wie das letzte.", "contNeed": "Weiterspielen kostet {p} Gold; du hast {c}.", "contGo": "Weiter!"});
+Object.assign(I18N.fr,{"lpClose": "Si près ! Encore un peu.", "lpHalf": "Plus de la moitié est faite.", "lpStart": "La prochaine fois !", "cMoves": "Continuer avec +5 coups · {p} or", "cFull": "Vider les tuiles du haut et continuer · {p} or", "cFuse": "Éteindre la mèche et continuer · {p} or", "contNote": "Tu reprends là où tu t'es arrêté ; un niveau gagné ainsi compte 1 étoile.", "contMore": "Chaque reprise coûte le double de la précédente.", "contNeed": "Continuer coûte {p} or ; tu en as {c}.", "contGo": "On continue !"});
+Object.assign(I18N.es,{"lpClose": "¡Casi! Solo un poco más.", "lpHalf": "Ya pasaste la mitad.", "lpStart": "¡La próxima vez!", "cMoves": "Continuar con +5 movimientos · {p} de oro", "cFull": "Quitar las fichas de arriba y continuar · {p} de oro", "cFuse": "Apagar la mecha y continuar · {p} de oro", "contNote": "Sigues justo donde lo dejaste; un nivel ganado así cuenta 1 estrella.", "contMore": "Cada continuación cuesta el doble que la anterior.", "contNeed": "Continuar cuesta {p} de oro; tienes {c}.", "contGo": "¡Sigue!"});
+Object.assign(I18N.ar,{"lpClose": "قريب جدًا! قليلًا بعد.", "lpHalf": "تجاوزت المنتصف.", "lpStart": "في المرة القادمة!", "cMoves": "تابع بـ ‎+5 حركات · {p} ذهبة", "cFull": "أزل البلاطات العلوية وتابع · {p} ذهبة", "cFuse": "أطفئ الفتيل وتابع · {p} ذهبة", "contNote": "تكمل من حيث توقفت؛ المرحلة التي تفوز بها بعد المتابعة تُحسب بنجمة واحدة.", "contMore": "كل متابعة تكلّف ضعف السابقة.", "contNeed": "المتابعة تكلّف {p} ذهبة؛ لديك {c}.", "contGo": "تابع!"});
 function showMap(){
   close();S=null;$('home').hidden=true;$('app').hidden=true;$('map').hidden=false;setMusicMode('menu');
   const c=curL(),tot=prog.st.reduce((a,b)=>a+b,0);
@@ -2002,8 +2023,8 @@ let edgeSwipe=null;document.addEventListener('touchstart',e=>{const p=e.touches[
 /* ---------- Başlat ---------- */
 function boot(d){
   applyLang(pickLang());
-  const webTestRun='56';
-  $('buildVersion').textContent=/^\d+$/.test(webTestRun)?"v1.7.0":'v1.4.0 (11)';
+  const webTestRun='57';
+  $('buildVersion').textContent=/^\d+$/.test(webTestRun)?"v1.8.0":'v1.8.0';
   snd();const ro=new ResizeObserver(size);ro.observe($('stage'));ro.observe($('msg'));window.visualViewport?.addEventListener('resize',size);requestAnimationFrame(frame);
   document.fonts&&document.fonts.load('20px Lalezar').then(()=>{size()}).catch(()=>{});
   const s=d&&d.S;
