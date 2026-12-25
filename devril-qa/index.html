@@ -480,7 +480,7 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 <button class="ic snd" data-ta="sound" aria-label="Ses" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
 <div class="volume-row"><button class="langb" id="mLang" data-ta="language" aria-label="Dil"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3.2 3 15.8 0 19M12 2.5c-3 3.2-3 15.8 0 19"/></svg><span id="mLangC">TR</span></button><label class="volume-control"><span data-t="volume">Ses seviyesi</span><input class="volume" type="range" min="0" max="100" step="1" value="100" data-ta="volume" aria-label="Ses seviyesi"><output class="volume-value">100%</output></label><label class="volume-control music-control"><span data-music-label data-t="homeMusic">Müzik</span><input class="volume music-volume" type="range" min="0" max="100" step="1" value="65" data-ta="homeMusic" aria-label="Müzik"><output class="music-volume-value">65%</output></label></div>
 <p class="qa-label">QA · TEST</p><div class="map-stats" data-ta="progAria" aria-label="Oyun ilerlemesi ve puan"><span class="tot" id="tot"></span><span class="tot" id="coins"></span><button id="mShop" class="shopb"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span data-t="shop">Dükkân</span></button></div>
-<div id="chaps"><div class="ch"><h2>Oyun burada açılmıyor</h2><p style="margin-top:8px">Bu önizleme oyunu çalıştıramaz. Oyunu Claude uygulamasında ya da tarayıcıda (Safari, Chrome) aç.</p></div></div>
+<div id="chaps"></div>
 </div>
 <div class="mbar"><button id="mGun" class="gunb"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="22" rx="4" fill="#fff"/><rect x="4" y="6" width="24" height="7" rx="3" fill="#ffd23f"/><rect x="9" y="3" width="3" height="6" rx="1.5" fill="#fff"/><rect x="20" y="3" width="3" height="6" rx="1.5" fill="#fff"/><g transform="rotate(-12 16 21)"><rect x="9" y="17" width="6" height="6" rx="1.5" fill="#2f6fd6"/><rect x="16" y="17" width="6" height="6" rx="1.5" fill="#e0442f"/></g></svg><div><b></b><span></span></div></button><button id="mEnd" class="endb"><b data-t="endless">Sonsuz oyun</b><span id="mRec"></span></button></div>
 </div></section>
@@ -513,7 +513,7 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 
 /* Yayın sürümü Actions tarafından güncellenir; oyun kayıtları korunur. */
 if(typeof window!=='undefined'){
-window.DEVRIL_BUILD='7f70f568306d6d57da6d93069e71c68b2bcd0007';
+window.DEVRIL_BUILD='a3d78cbe4c30046aa756de7cdeeff701207176aa';
 (function(){
   if(!/^https:\/\/codvexsoftware\.github\.io\/devril\/?/.test(location.href))return;
   let checking=false;
@@ -526,7 +526,7 @@ window.DEVRIL_BUILD='7f70f568306d6d57da6d93069e71c68b2bcd0007';
       if(response.ok){
         const html=await response.text();
         const match=html.match(/window\.DEVRIL_BUILD='([^']+)'/);
-        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='7f70f568306d6d57da6d93069e71c68b2bcd0007'){
+        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='a3d78cbe4c30046aa756de7cdeeff701207176aa'){
           const next=new URL(location.href);next.searchParams.set('v',match[1]);next.searchParams.delete('_check');
           location.replace(next.href);
         }
@@ -1967,8 +1967,8 @@ $('chaps').onclick=e=>{const h=e.target.closest('.chh');
 function endless(){
   if(!QA_MODE&&!prog.st[0]){pre(1);return}
   const best=prog.best||{sc:0,st:0},sv=load('endless');
-  open(`<h2 id="dT">${t('endless')}</h2><p>Hamle sınırı yok. Taş patlattıkça seviye atlarsın; her seviyede beşinci desen, kaya yağmuru ve üçlü taşlar gibi zorluklar gelir. Seviye atlayınca tepsideki kayalar kırılır ve bir çevirme hakkı kazanırsın. Tepsi dolunca oyun biter.</p>
-    <p>Rekorlar eşit olsun diye güçlendiriciler bu modda kapalı. Oyun bitince puanına göre altın kazanırsın.</p>
+  open(`<h2 id="dT">${t('endless')}</h2><p>${t('eP1')}</p>
+    <p>${t('eP2')}</p>
     <div class="n" style="text-align:center">${fmt(best.sc)}</div><p style="text-align:center;margin-top:0">${best.sc?t('yourRecordS')+(best.st?t('atStage',{s:best.st}):''):t('noRecord')}</p>`,
     sv&&sv.g?[[t('contPts',{x:fmt(sv.score)}),()=>resume(sv)],[t('newGame'),()=>{save('endless',null);begin(R.newEndless())},1],[t('close'),null,1]]
             :[[t('play'),()=>begin(R.newEndless())],[t('close'),null,1]])}
@@ -2424,8 +2424,8 @@ function showSplash(next){
 /* ---------- Başlat ---------- */
 function boot(d){
   applyLang(pickLang());
-  const webTestRun='67';
-  $('buildVersion').textContent=/^\d+$/.test(webTestRun)?"v1.10.4":'v1.10.4';
+  const webTestRun='68';
+  $('buildVersion').textContent=/^\d+$/.test(webTestRun)?"v1.10.5":'v1.10.5';
   $('buildVersion').textContent+=' · QA';
   snd();const ro=new ResizeObserver(size);ro.observe($('stage'));ro.observe($('msg'));const nextRO=new ResizeObserver(()=>{if(!$('app').hidden&&S)drawNext()});nextRO.observe($('next'));window.visualViewport?.addEventListener('resize',size);requestAnimationFrame(frame);
   document.fonts&&document.fonts.load('20px Lalezar').then(()=>{size()}).catch(()=>{});
