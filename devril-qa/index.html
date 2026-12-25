@@ -117,6 +117,7 @@ footer #bRot{background:var(--paper);color:var(--deep);box-shadow:inset 0 -5px 0
 footer .off{background:var(--deep);box-shadow:inset 0 -5px 0 #0c1f5c;color:#b9c6ef}
 footer .need{animation:cu .7s infinite alternate}
 .snd .off{display:none}.snd[aria-pressed=false] .on{display:none}.snd[aria-pressed=false] .off{display:inline}
+.privacy-copy{font-size:.88rem;line-height:1.55;text-align:start;overflow-wrap:anywhere}.privacy-copy h3{font-size:1rem;margin:14px 0 4px}.privacy-copy p{margin:4px 0 10px}.privacy-copy .privacy-date{font-size:.82rem}.privacy-copy a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 #dlg{position:fixed;inset:0;display:none;place-items:center;z-index:5;background:rgba(10,24,74,.6);padding:16px}
 #dlg.on{display:grid}
 #card{background:var(--paper);color:var(--deep);border-radius:22px;padding:22px;width:min(400px,100%);max-height:100%;overflow:auto;box-shadow:0 8px 0 #0c1f5c}
@@ -512,7 +513,7 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 
 /* Yayın sürümü Actions tarafından güncellenir; oyun kayıtları korunur. */
 if(typeof window!=='undefined'){
-window.DEVRIL_BUILD='cc9ff2ccd2f9dca5ea77de853827d9ac40dd2e87';
+window.DEVRIL_BUILD='b94d3c7503e71def7eb5386f2ec53586b06b0397';
 (function(){
   if(!/^https:\/\/codvexsoftware\.github\.io\/devril\/?/.test(location.href))return;
   let checking=false;
@@ -525,7 +526,7 @@ window.DEVRIL_BUILD='cc9ff2ccd2f9dca5ea77de853827d9ac40dd2e87';
       if(response.ok){
         const html=await response.text();
         const match=html.match(/window\.DEVRIL_BUILD='([^']+)'/);
-        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='cc9ff2ccd2f9dca5ea77de853827d9ac40dd2e87'){
+        if(match&&match[1]!==window.DEVRIL_BUILD&&match[1]!=='b94d3c7503e71def7eb5386f2ec53586b06b0397'){
           const next=new URL(location.href);next.searchParams.set('v',match[1]);next.searchParams.delete('_check');
           location.replace(next.href);
         }
@@ -1994,6 +1995,177 @@ function open(h,btns){
   $('dlg').classList.add('on');bt.firstChild.focus({preventScroll:true})}
 const close=()=>$('dlg').classList.remove('on');
 const isOpen=()=>$('dlg').classList.contains('on');
+const PRIVACY_URL="https://codvexsoftware.github.io/devril/privacy.html";
+const PRIVACY={
+  "tr": {
+    "title": "Gizlilik Politikası",
+    "date": "Yürürlük: 25 Aralık 2026",
+    "sections": [
+      [
+        "Veri sorumlusu",
+        "Tiltray: Tile Match Puzzle, bireysel geliştirici İlker Koç (CODVEX Software) tarafından sunulmaktadır."
+      ],
+      [
+        "Oyundaki veriler",
+        "Oyun, hesap açmanızı istemez ve oyuncunun kişisel verilerini geliştiriciye göndermez. İlerleme, puanlar, oyun içi altınlar ve tercihler cihazınızda saklanır. Reklam, analiz/izleme SDK’sı veya gerçek para ile oyun içi satın alma bulunmaz."
+      ],
+      [
+        "İnternet ve paylaşım",
+        "Mobil oyun çevrimdışı çalışır. Web sürümüne erişim ve Windows sürümünün güncelleme kontrolü sırasında barındırma hizmeti (GitHub Pages/GitHub) IP adresi ve standart bağlantı bilgilerini işleyebilir; oyun kayıtları gönderilmez. İsteğinizle paylaşım yaptığınızda seçtiğiniz uygulamanın kendi gizlilik koşulları geçerlidir."
+      ],
+      [
+        "Saklama ve silme",
+        "Yerel kayıtlar, uygulama verilerini veya web sitesinin verilerini temizleyene kadar saklanır. Uygulamayı kaldırmak yerel kayıtları kaldırabilir; cihazın yedekleri işletim sisteminizin ayarlarına bağlıdır. Destek e-postası gönderirseniz adresiniz ve mesajınız talebinizi yanıtlamak için kullanılır, yalnızca gerektiği sürece saklanır. Bilgilerinize erişim, düzeltme veya silme talebinizi bize iletebilirsiniz."
+      ],
+      [
+        "İletişim",
+        "Gizlilik soruları ve veri talepleri için: kocilker32@gmail.com. Politika değişirse güncel metin bu sayfada yayımlanır."
+      ]
+    ],
+    "online": "Web üzerindeki güncel politika"
+  },
+  "en": {
+    "title": "Privacy Policy",
+    "date": "Effective: December 25, 2026",
+    "sections": [
+      [
+        "Developer",
+        "Tiltray: Tile Match Puzzle is provided by individual developer İlker Koç (CODVEX Software)."
+      ],
+      [
+        "Game data",
+        "The game does not require an account or send players’ personal data to the developer. Progress, scores, in-game coins and preferences are stored on your device. There are no ads, analytics/tracking SDKs or real-money in-app purchases."
+      ],
+      [
+        "Internet and sharing",
+        "The mobile game works offline. When accessing the web version or checking for Windows updates, the hosting service (GitHub Pages/GitHub) may process IP addresses and standard connection details; game saves are not transmitted. If you choose to share, the privacy terms of your selected app apply."
+      ],
+      [
+        "Retention and deletion",
+        "Local records remain until you clear app or website data. Uninstalling may remove local records; device backups depend on your operating system settings. If you email support, your address and message are used to respond and retained only as needed. You may contact us to request access, correction or deletion of your information."
+      ],
+      [
+        "Contact",
+        "For privacy questions and data requests: kocilker32@gmail.com. If the policy changes, the updated text will be published on this page."
+      ]
+    ],
+    "online": "Current policy on the web"
+  },
+  "de": {
+    "title": "Datenschutzerklärung",
+    "date": "Gültig ab: 25. Dezember 2026",
+    "sections": [
+      [
+        "Anbieter",
+        "Tiltray: Tile Match Puzzle wird vom Einzelentwickler İlker Koç (CODVEX Software) angeboten."
+      ],
+      [
+        "Spieldaten",
+        "Das Spiel benötigt kein Konto und übermittelt keine personenbezogenen Daten der Spieler an den Entwickler. Spielfortschritt, Punkte, Spielmünzen und Einstellungen bleiben auf Ihrem Gerät. Es gibt keine Werbung, Analyse-/Tracking-SDKs oder In-App-Käufe mit echtem Geld."
+      ],
+      [
+        "Internet und Teilen",
+        "Das mobile Spiel funktioniert offline. Beim Aufruf der Webversion oder der Windows-Updatesuche kann der Hostingdienst (GitHub Pages/GitHub) IP-Adressen und übliche Verbindungsdaten verarbeiten; Spielstände werden nicht übertragen. Beim freiwilligen Teilen gelten die Datenschutzbedingungen der gewählten App."
+      ],
+      [
+        "Speicherung und Löschung",
+        "Lokale Daten bleiben bis zum Löschen der App- oder Websitedaten gespeichert. Eine Deinstallation kann lokale Daten löschen; Gerätesicherungen hängen von den Systemeinstellungen ab. Bei Support-E-Mails werden Adresse und Nachricht zur Beantwortung verwendet und nur so lange wie nötig gespeichert. Sie können Auskunft, Berichtigung oder Löschung Ihrer Informationen verlangen."
+      ],
+      [
+        "Kontakt",
+        "Datenschutzfragen und Datenanfragen: kocilker32@gmail.com. Änderungen werden auf dieser Seite veröffentlicht."
+      ]
+    ],
+    "online": "Aktuelle Erklärung im Web"
+  },
+  "fr": {
+    "title": "Politique de confidentialité",
+    "date": "En vigueur : 25 décembre 2026",
+    "sections": [
+      [
+        "Éditeur",
+        "Tiltray: Tile Match Puzzle est proposé par le développeur individuel İlker Koç (CODVEX Software)."
+      ],
+      [
+        "Données de jeu",
+        "Le jeu ne nécessite aucun compte et n’envoie pas de données personnelles des joueurs au développeur. La progression, les scores, les pièces et les préférences restent sur votre appareil. Il n’y a ni publicité, ni SDK d’analyse/de suivi, ni achats intégrés avec de l’argent réel."
+      ],
+      [
+        "Internet et partage",
+        "Le jeu mobile fonctionne hors ligne. Lors de l’accès à la version web ou de la recherche de mises à jour Windows, l’hébergeur (GitHub Pages/GitHub) peut traiter les adresses IP et les informations de connexion habituelles ; les sauvegardes de jeu ne sont pas transmises. En cas de partage volontaire, la politique de l’application choisie s’applique."
+      ],
+      [
+        "Conservation et suppression",
+        "Les données locales restent jusqu’à l’effacement des données de l’application ou du site. La désinstallation peut les supprimer ; les sauvegardes de l’appareil dépendent des réglages du système. Si vous envoyez un e-mail au support, votre adresse et votre message servent à répondre et sont conservés uniquement le temps nécessaire. Vous pouvez demander l’accès, la rectification ou la suppression de vos informations."
+      ],
+      [
+        "Contact",
+        "Questions de confidentialité et demandes relatives aux données : kocilker32@gmail.com. Toute modification sera publiée sur cette page."
+      ]
+    ],
+    "online": "Politique à jour sur le web"
+  },
+  "es": {
+    "title": "Política de privacidad",
+    "date": "Vigente desde: 25 de diciembre de 2026",
+    "sections": [
+      [
+        "Desarrollador",
+        "Tiltray: Tile Match Puzzle es ofrecido por el desarrollador individual İlker Koç (CODVEX Software)."
+      ],
+      [
+        "Datos del juego",
+        "El juego no requiere cuenta ni envía datos personales de los jugadores al desarrollador. El progreso, las puntuaciones, las monedas y las preferencias se guardan en tu dispositivo. No hay publicidad, SDK de análisis/seguimiento ni compras con dinero real dentro de la aplicación."
+      ],
+      [
+        "Internet y compartir",
+        "El juego móvil funciona sin conexión. Al acceder a la versión web o comprobar actualizaciones de Windows, el alojamiento (GitHub Pages/GitHub) puede tratar las direcciones IP y datos habituales de conexión; no se transmiten partidas guardadas. Si decides compartir, se aplica la política de la aplicación elegida."
+      ],
+      [
+        "Conservación y eliminación",
+        "Los registros locales se conservan hasta borrar los datos de la aplicación o del sitio. Desinstalar puede eliminar los registros; las copias de seguridad dependen de los ajustes del sistema. Si escribes al soporte, tu dirección y mensaje se usan para responder y se conservan solo el tiempo necesario. Puedes solicitar acceso, rectificación o eliminación de tus datos."
+      ],
+      [
+        "Contacto",
+        "Consultas de privacidad y solicitudes de datos: kocilker32@gmail.com. Los cambios se publicarán en esta página."
+      ]
+    ],
+    "online": "Política actualizada en la web"
+  },
+  "ar": {
+    "title": "سياسة الخصوصية",
+    "date": "سارية منذ: 25 ديسمبر 2026",
+    "sections": [
+      [
+        "المطور",
+        "يقدم لعبة Tiltray: Tile Match Puzzle المطور الفردي İlker Koç (CODVEX Software)."
+      ],
+      [
+        "بيانات اللعبة",
+        "لا تتطلب اللعبة حسابًا ولا ترسل البيانات الشخصية للاعبين إلى المطور. يُحفظ التقدم والنقاط والعملات والتفضيلات على جهازك. لا توجد إعلانات أو أدوات تحليل وتتبع أو عمليات شراء داخل التطبيق بأموال حقيقية."
+      ],
+      [
+        "الإنترنت والمشاركة",
+        "تعمل لعبة الهاتف دون اتصال. عند استخدام نسخة الويب أو التحقق من تحديثات Windows، قد تعالج خدمة الاستضافة (GitHub Pages/GitHub) عنوان IP ومعلومات الاتصال المعتادة؛ ولا تُرسل سجلات اللعبة. عند المشاركة باختيارك، تسري سياسة خصوصية التطبيق الذي اخترته."
+      ],
+      [
+        "الاحتفاظ والحذف",
+        "تبقى البيانات المحلية حتى تمحو بيانات التطبيق أو الموقع. قد يؤدي إلغاء التثبيت إلى حذفها، وتعتمد النسخ الاحتياطية للجهاز على إعدادات النظام. إذا أرسلت بريدًا للدعم، يُستخدم عنوانك ورسالتك للرد ويُحتفظ بهما للمدة اللازمة فقط. يمكنك طلب الوصول إلى معلوماتك أو تصحيحها أو حذفها."
+      ],
+      [
+        "التواصل",
+        "لأسئلة الخصوصية وطلبات البيانات: kocilker32@gmail.com. ستُنشر التغييرات في هذه الصفحة."
+      ]
+    ],
+    "online": "السياسة الحالية على الويب"
+  }
+};
+const privacyText=()=>PRIVACY[lang]||PRIVACY.en;
+function showPrivacy(back){
+ const a=privacyText();
+ open(`<h2 id="dT">${a.title}</h2><div class="privacy-copy" lang="${PRIVACY[lang]?lang:'en'}" dir="${lang==='ar'?'rtl':'ltr'}"><p class="privacy-date">${a.date}</p>${a.sections.map(([h,body])=>'<h3>'+h+'</h3><p>'+body+'</p>').join('')}<p><a href="${PRIVACY_URL}" target="_blank" rel="noopener noreferrer">${a.online}</a></p></div>`,[[t('close'),typeof back==='function'?back:null]]);
+ $('card').scrollTop=0;
+}
 function help(after){
   const u=R.LV,items=Object.entries(INTRO).filter(([k])=>u>=R.AT[k]);
   open(`<h2 id="dT">${t('help')}</h2>
@@ -2007,7 +2179,7 @@ function help(after){
   <p>${t('h_star')}</p>
   ${items.length?'<ul>'+items.map(([,a])=>`<li><i data-ic="${a[0]}"></i><span><b>${a[1]}.</b> ${a[2]}</span></li>`).join('')+'</ul>':''}
   <p>${t('h_endless')}</p>
-  <p>${t('h_keys')}</p>`,[[S?t('backToGame'):t('ok'),typeof after==='function'?after:null]])}
+  <p>${t('h_keys')}</p>`,[[S?t('backToGame'):t('ok'),typeof after==='function'?after:null],[privacyText().title,()=>showPrivacy(()=>help(after)),1]])}
 
 const GESTURE_GUIDE={
 tr:["Yeni kontroller", "👆 <b>Dokun:</b> taş döner.", "↔️ <b>Sağa sola kaydır:</b> sütun seç.", "👇 <b>Aşağı hızlı kaydır:</b> taş düşer. İstersen Bırak düğmesine bas.", "✋ Parmağını kaldırınca taş yerinde bekler, acele yok.", "Oyna"],
@@ -2110,7 +2282,7 @@ function showAchievements(){
 $('mStats').onclick=showStats;
 function homeSettings(){
  open(`<h2 id="dT">${t('homeSettings')}</h2><label class="home-setting">${t('volume')} <output id="homeSoundValue">${sound?volume:0}%</output><input id="homeSound" type="range" min="0" max="100" value="${sound?volume:0}"></label><label class="home-setting">${t('homeMusic')} <output id="homeMusicValue">${musicVolume}%</output><input id="homeMusic" type="range" min="0" max="100" value="${musicVolume}"></label>`,
- [[t('language'),()=>open(`<h2 id="dT">${t('chooseLang')}</h2>`,Object.entries(LANGS).map(([k,n])=>[n,()=>{save('lang',k);applyLang(k);homeSettings()},k!==lang?1:0]))],[t('help'),help,1],[t('close'),null,1]]);
+ [[t('language'),()=>open(`<h2 id="dT">${t('chooseLang')}</h2>`,Object.entries(LANGS).map(([k,n])=>[n,()=>{save('lang',k);applyLang(k);homeSettings()},k!==lang?1:0]))],[t('help'),help,1],[privacyText().title,()=>showPrivacy(homeSettings),1],[t('close'),null,1]]);
  $('homeSound').oninput=e=>{const input=document.querySelector('.volume:not(.music-volume)');input.value=e.target.value;input.dispatchEvent(new Event('input'));$('homeSoundValue').textContent=e.target.value+'%'};
  $('homeMusic').oninput=e=>{const input=document.querySelector('.music-volume');input.value=e.target.value;input.dispatchEvent(new Event('input'));$('homeMusicValue').textContent=e.target.value+'%'};
 }
@@ -2252,8 +2424,8 @@ function showSplash(next){
 /* ---------- Başlat ---------- */
 function boot(d){
   applyLang(pickLang());
-  const webTestRun='65';
-  $('buildVersion').textContent=/^\d+$/.test(webTestRun)?"v1.10.2":'v1.10.2';
+  const webTestRun='66';
+  $('buildVersion').textContent=/^\d+$/.test(webTestRun)?"v1.10.3":'v1.10.3';
   $('buildVersion').textContent+=' · QA';
   snd();const ro=new ResizeObserver(size);ro.observe($('stage'));ro.observe($('msg'));const nextRO=new ResizeObserver(()=>{if(!$('app').hidden&&S)drawNext()});nextRO.observe($('next'));window.visualViewport?.addEventListener('resize',size);requestAnimationFrame(frame);
   document.fonts&&document.fonts.load('20px Lalezar').then(()=>{size()}).catch(()=>{});
