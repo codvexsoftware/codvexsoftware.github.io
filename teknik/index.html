@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#122940">
+<meta name="description" content="MEDULA Asistan teknik özeti: Python 3.12, Tkinter, SQLite, Windows DPAPI, Ed25519 imzalı güncellemeler ve Windows CI.">
+<title>MEDULA Asistan — Teknik özet</title>
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<style>
+:root{--navy:#122940;--accent:#23dfcc;--ink:#142a40;--muted:#506276;--paper:#f4f7f8;--line:#dce4e8;--radius:12px;color-scheme:light;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);line-height:1.6}
+a{color:inherit}
+.shell{width:min(1040px,100% - 32px);margin-inline:auto}
+header{background:var(--navy);color:#fff}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.top img{height:40px;width:auto;display:block}
+.top a.back{font-size:.9rem;color:#cfe3ea;text-decoration:none}
+.top a.back:hover{color:#fff}
+.hero{padding:40px 0 64px}
+.eyebrow{margin:0 0 12px;font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700;text-transform:uppercase}
+h1{margin:0 0 16px;font-size:clamp(2rem,6vw,3.2rem);line-height:1.1}
+h1 span{color:var(--accent)}
+.lead{margin:0;max-width:62ch;color:#cfe3ea;font-size:1.08rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:32px}
+.fact{border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:14px 16px;background:rgba(255,255,255,.05)}
+.fact b{display:block;font-size:1.5rem;color:#fff}
+.fact span{font-size:.85rem;color:#b9d0d8}
+main{padding:48px 0 64px}
+section{margin-bottom:48px}
+h2{margin:0 0 6px;font-size:1.5rem}
+.sub{margin:0 0 20px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.card h3{margin:0 0 8px;font-size:1.02rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tag{font-size:.8rem;padding:3px 10px;border-radius:99px;background:#e6f6f4;color:#0b6b62;border:1px solid #bfe9e4;font-weight:600}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:.94rem}
+th,td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{width:34%;font-weight:600;background:#fafcfc}
+tr:last-child th,tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#eef3f5;padding:1px 6px;border-radius:5px}
+.note{margin-top:20px;padding:14px 18px;border-left:4px solid var(--accent);background:#fff;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);font-size:.93rem}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:.88rem}
+@media (max-width:560px){th,td{display:block;width:100%}th{border-bottom:0;padding-bottom:0;background:#fff}td{padding-top:2px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="shell">
+    <div class="top">
+      <a href="../" aria-label="Ana sayfa"><img src="../assets/wordmark.svg" width="195" height="48" alt="CODVEX SOFTWARE"></a>
+      <a class="back" href="../">← Tanıtım sayfası</a>
+    </div>
+    <div class="hero">
+      <p class="eyebrow">Geliştiriciler için</p>
+      <h1>MEDULA Asistan<br><span>teknik özet</span></h1>
+      <p class="lead">Optik mağazaları için Windows masaüstü yazılımı. Python ile yazıldı, güncellemeleri imzalıdır. Bu sayfa kullandığımız teknolojileri ve mühendislik yaklaşımını özetler.</p>
+      <div class="facts" aria-label="Sayısal özet">
+        <div class="fact"><b>Python 3.12</b><span>ana dil</span></div>
+        <div class="fact"><b>≈15,6 bin</b><span>satır uygulama kodu</span></div>
+        <div class="fact"><b>191</b><span>birim test</span></div>
+        <div class="fact"><b>0.2.50</b><span>güncel pilot sürüm</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <section>
+    <h2>Teknoloji</h2>
+    <p class="sub">Bağımlılıkları sınırlı tuttuk, her biri bir ihtiyaca karşılık geliyor.</p>
+    <table>
+      <tr><th>Dil ve çalışma zamanı</th><td>Python 3.12 (x64)</td></tr>
+      <tr><th>Arayüz</th><td>Tkinter, üzerine kurulu kendi arayüz kütüphanemiz (<code>codvex_ui</code>, <code>cv_ui</code>): ortak arama kutuları, tarih aralığı takvimi, durum bildirimleri</td></tr>
+      <tr><th>Yerel veri</th><td>SQLite arşiv; kayıt içeriği Windows DPAPI ile korunur, kimlik HMAC tabanlıdır</td></tr>
+      <tr><th>Kimlik bilgileri</th><td>Windows Kimlik Yöneticisi (<code>keyring</code>); şifre dosyada ya da kodda tutulmaz</td></tr>
+      <tr><th>PDF ve görsel</th><td>PDFium (önizleme, yazdırma), Pillow</td></tr>
+      <tr><th>Paketleme</th><td>PyInstaller; kendi kurulum sihirbazı ve kaldırıcı</td></tr>
+      <tr><th>Test ve CI</th><td><code>unittest</code>, GitHub Actions üzerinde Windows derlemesi</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Mimari</h2>
+    <p class="sub">Arayüz, iş mantığı, veri ve dağıtım ayrı modüllerde.</p>
+    <div class="grid">
+      <div class="card"><h3>Uygulama ve ekranlar</h3><p><code>main.py</code> ana pencere ve akış. Reçete ve kayıt ekranları <code>codvex_recete</code> ve <code>codvex_kayitlar</code> modüllerinde.</p></div>
+      <div class="card"><h3>Yerel arşiv</h3><p><code>archive_store</code> yerel SQLite kaydı, DPAPI ile korunan içerik, tarih aralığı filtreleri ve arama.</p></div>
+      <div class="card"><h3>Güncelleme</h3><p><code>cv_update</code> ve <code>delta_audit</code>: imzalı paket doğrulama, hash tabanlı delta indirme, geri dönüş.</p></div>
+      <div class="card"><h3>Kurulum</h3><p><code>Kurulum_Olustur_v2</code> ve <code>install_maintenance</code>: kurulum başına benzersiz kimlik, başlat menüsü ve kısayol, arşivi koruyan kaldırıcı.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Güvenli güncelleme hattı</h2>
+    <p class="sub">En çok emek verdiğimiz bölüm.</p>
+    <div class="grid">
+      <div class="card"><h3>Ed25519 imza</h3><p>Her güncelleme; ürün, sürüm, hedef kurulum kimliği, SHA-256 özeti ve adresi kapsayan bir mesajla imzalanır. İstemci imzayı doğrulamadan paketi uygulamaz.</p></div>
+      <div class="card"><h3>Hedefli dağıtım</h3><p>Güncelleme tüm kurulumlara ya da yalnızca tek bir kurulum kimliğine gönderilebilir. İmza anahtarı depoda değil, CI gizli alanında durur.</p></div>
+      <div class="card"><h3>Delta güncelleme</h3><p>Değişmeyen çalışma zamanı dosyaları yerelden kopyalanır, yalnızca değişenler indirilir. Tahmini transfer 96 MiB sınırını aşarsa yayın ilerlemez.</p></div>
+      <div class="card"><h3>Hata toleransı</h3><p>Açılışta 12 saniye aşılırsa kurulu sürüm açılır, indirme arka planda sürer. Ağ hatasında kurulu sürüm ve geri dönüş korunur.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Mühendislik yaklaşımı</h2>
+    <div class="tags" aria-label="Etiketler">
+      <span class="tag">Windows masaüstü</span><span class="tag">İmzalı güncelleme</span><span class="tag">DPAPI ile saklama</span><span class="tag">Windows CI</span><span class="tag">Hızlı sürüm döngüsü</span>
+    </div>
+    <div class="note">Kaynak kod özel bir depoda tutulur. Mimariyi, kodun belirli bölümlerini ya da güncelleme hattını konuşmak isterseniz, ilgili kısımları görüşerek paylaşırız.</div>
+  </section>
+</main>
+
+<footer>
+  <div class="shell">CODVEX MEDULA Asistan bağımsız bir yazılımdır, SGK’nın resmî uygulaması değildir. Pilot aşamasındadır. Sayıların kaynağı: 0.2.50 sürümü.</div>
+</footer>
+</body>
+</html>

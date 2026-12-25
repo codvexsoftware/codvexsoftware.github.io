@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#122940">
+<meta name="description" content="MEDULA Asistan nasıl kullanılır? Örnek verilerle hazırlanmış etkileşimli ekran turu: sayfalar, sekmeler ve satırlar.">
+<title>MEDULA Asistan — Nasıl kullanılır</title>
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<style>
+:root{--navy:#122940;--accent:#23dfcc;--teal:#14707f;--ink:#142a40;--muted:#506276;--paper:#f4f7f8;--line:#dce4e8;--radius:12px;color-scheme:light;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);line-height:1.55}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.shell{width:min(1120px,100% - 32px);margin-inline:auto}
+header{background:var(--navy);color:#fff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+.top img{height:40px;width:auto;display:block}
+.top-actions{display:flex;align-items:center;gap:14px}
+.back{font-size:.9rem;color:#cfe3ea;text-decoration:none}
+.back:hover{color:#fff}
+.help-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;border-radius:99px;padding:7px 14px 7px 8px;cursor:pointer;font-weight:600;font-size:.92rem}
+.help-btn:hover{background:rgba(255,255,255,.16)}
+.info{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--navy);font:700 15px/1 Georgia,serif;font-style:italic}
+.hero{padding:20px 0 44px}
+.eyebrow{margin:0 0 10px;font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700;text-transform:uppercase}
+h1{margin:0 0 12px;font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.1}
+h1 span{color:var(--accent)}
+.lead{margin:0;max-width:64ch;color:#cfe3ea}
+main{padding:28px 0 56px}
+.screens{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.screens button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;cursor:pointer;font-weight:600;font-size:.94rem}
+.screens button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:24px;align-items:start}
+.stage{position:relative;aspect-ratio:1060/810;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 8px 28px rgba(18,41,64,.1)}
+.stage img{display:block;width:100%;height:100%}
+.spot{position:absolute;padding:0;border:2px dashed rgba(35,223,204,.95);background:rgba(35,223,204,.10);border-radius:8px;cursor:pointer;transition:background .15s,border-color .15s}
+.spot:hover{background:rgba(35,223,204,.22)}
+.spot[aria-current="true"]{border:2px solid var(--teal);background:rgba(20,112,127,.18);box-shadow:0 0 0 3px rgba(35,223,204,.5)}
+.spot b{position:absolute;left:-9px;top:-11px;min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:var(--navy);color:#fff;font-size:.8rem;line-height:24px;text-align:center;border:2px solid #fff}
+.spot[aria-current="true"] b{background:var(--teal)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.panel .step{margin:0 0 4px;color:var(--teal);font-weight:700;font-size:.85rem}
+.panel h2{margin:0 0 8px;font-size:1.25rem}
+.panel p{margin:0;color:var(--muted)}
+.nav{display:flex;gap:8px;margin-top:16px}
+.nav button{flex:1;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:9px;cursor:pointer;font-weight:600}
+.nav button:hover:not(:disabled){background:#e6f6f4}
+.nav button:disabled{opacity:.45;cursor:default}
+.list{margin:16px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.list li button{display:flex;gap:10px;width:100%;text-align:left;border:0;background:none;padding:9px 4px;cursor:pointer;border-bottom:1px solid var(--line);font-size:.93rem}
+.list li button:hover{background:var(--paper)}
+.list li button[aria-current="true"]{font-weight:700;color:var(--teal)}
+.list .n{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:.75rem;font-weight:700}
+.list button[aria-current="true"] .n{background:var(--teal)}
+.hint{margin:16px 0 0;color:var(--muted);font-size:.9rem}
+.note{margin-top:28px;padding:14px 18px;border-left:4px solid var(--accent);background:#fff;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);font-size:.92rem}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:.88rem}
+
+/* Uygulama içi yardım penceresi önizlemesi */
+dialog{border:0;padding:0;border-radius:14px;width:min(860px,calc(100% - 24px));max-height:calc(100dvh - 24px);box-shadow:0 24px 70px rgba(10,24,38,.45);color:var(--ink);overflow:hidden}
+dialog::backdrop{background:rgba(10,24,38,.6)}
+.dlg{display:flex;flex-direction:column;max-height:calc(100dvh - 24px)}
+.dlg-head{display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;padding:14px 18px}
+.dlg-head h2{margin:0;font-size:1.1rem;flex:1}
+.dlg-head .close{border:0;background:none;color:#fff;font-size:1.5rem;line-height:1;cursor:pointer;padding:4px 8px;border-radius:8px}
+.dlg-head .close:hover{background:rgba(255,255,255,.14)}
+.dlg-body{display:grid;grid-template-columns:200px 1fr;min-height:0;overflow:hidden}
+.dlg-nav{background:var(--paper);border-right:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:6px;overflow:auto}
+.dlg-nav button{text-align:left;border:0;background:none;padding:9px 12px;border-radius:9px;cursor:pointer;font-weight:600}
+.dlg-nav button:hover{background:#e6eef0}
+.dlg-nav button[aria-selected="true"]{background:var(--navy);color:#fff}
+.dlg-main{padding:20px 24px;overflow:auto}
+.dlg-main h3{margin:0 0 6px;font-size:1.3rem}
+.dlg-main .intro{margin:0 0 14px;color:var(--muted)}
+.dlg-main ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.dlg-main li{display:grid;grid-template-columns:26px 1fr;gap:10px}
+.dlg-main li .n{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-size:.78rem;font-weight:700;margin-top:2px}
+.dlg-main li b{display:block}
+.dlg-main li span{color:var(--muted);font-size:.94rem}
+.dlg-foot{padding:12px 18px;border-top:1px solid var(--line);background:#fafcfc;display:flex;justify-content:flex-end}
+.dlg-foot button{border:0;background:var(--teal);color:#fff;font-weight:700;padding:9px 22px;border-radius:9px;cursor:pointer}
+@media (max-width:860px){.layout{grid-template-columns:1fr}}
+@media (max-width:620px){.dlg-body{grid-template-columns:1fr}.dlg-nav{flex-direction:row;border-right:0;border-bottom:1px solid var(--line)}.dlg-nav button{white-space:nowrap}.top-actions .back{display:none}}
+@media (prefers-reduced-motion:reduce){.spot{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="shell">
+    <div class="top">
+      <a href="../" aria-label="Ana sayfa"><img src="../assets/wordmark.svg" width="195" height="48" alt="CODVEX SOFTWARE"></a>
+      <div class="top-actions">
+        <a class="back" href="../">← Tanıtım sayfası</a>
+        <button class="help-btn" id="help-open" type="button" aria-haspopup="dialog"><span class="info" aria-hidden="true">i</span>Nasıl kullanılır</button>
+      </div>
+    </div>
+    <div class="hero">
+      <p class="eyebrow">Ekran turu</p>
+      <h1>MEDULA Asistan<br><span>nasıl kullanılır?</span></h1>
+      <p class="lead">Bir ekran seçin, numaralı alanlara dokunun. Sayfaların, sekmelerin ve satırların ne işe yaradığını örnek verilerle gösteriyoruz.</p>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <div class="screens" id="screens" role="group" aria-label="Ekran seçimi"></div>
+  <div class="layout">
+    <div class="stage" id="stage"></div>
+    <aside class="panel" aria-live="polite">
+      <p class="step" id="p-step"></p>
+      <h2 id="p-title"></h2>
+      <p id="p-text"></p>
+      <div class="nav"><button type="button" id="prev">← Önceki</button><button type="button" id="next">Sonraki →</button></div>
+      <ul class="list" id="list"></ul>
+      <p class="hint">Sağ üstteki <b>ⓘ Nasıl kullanılır</b> düğmesi, uygulamaya eklemeyi planladığımız yardım penceresinin önizlemesini açar.</p>
+    </aside>
+  </div>
+  <div class="note">Bu sayfadaki tüm ekranlar <b>örnek verilerle çizilmiştir</b> (sürüm 0.2.25 temel alınmıştır); gerçek hasta ya da reçete bilgisi içermez. Hak Sorgulama ve MEDULA Kayıtları sayfalarının örnek ekranları sonraki güncellemede eklenecektir.</div>
+</main>
+
+<footer>
+  <div class="shell">CODVEX MEDULA Asistan bağımsız bir yazılımdır, SGK’nın resmî uygulaması değildir. Pilot aşamasındadır.</div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <div class="dlg">
+    <div class="dlg-head"><span class="info" aria-hidden="true">i</span><h2 id="dlg-title">Nasıl kullanılır</h2><button class="close" type="button" id="dlg-x" aria-label="Kapat">×</button></div>
+    <div class="dlg-body">
+      <div class="dlg-nav" id="dlg-nav" role="tablist" aria-label="Sayfalar"></div>
+      <div class="dlg-main" id="dlg-main" role="tabpanel"></div>
+    </div>
+    <div class="dlg-foot"><button type="button" id="dlg-close">Kapat</button></div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  "use strict";
+  var W = 1060, H = 810;
+  // Koordinatlar ekran çizimlerinin 1060x810 görünüm kutusuna göredir.
+  var DATA = [
+    { id:"recete", tab:"E-Reçete Sorgula", img:"../assets/recete.svg",
+      alt:"E-Reçete Sorgula ekranı, örnek veri",
+      intro:"Reçeteyi bulduğunuz, cam değerlerini ve ürünleri kontrol ettiğiniz ana sayfa.",
+      spots:[
+        {x:28,y:88,w:520,h:40,t:"Dört ana sayfa",d:"E-Reçete Sorgula, Reçeteler, Hak Sorgulama ve Özet. Açık olan sayfa lacivert görünür."},
+        {x:866,y:88,w:166,h:40,t:"Bağlantı durumu",d:"Üst köşedeki rozet bağlantının durumunu gösterir. Yeşil “Bağlı”, sorguya hazır olduğunuzu söyler."},
+        {x:46,y:228,w:256,h:186,t:"Reçeteyi bulun",d:"T.C. kimlik no ve e-reçete numarasını yazıp Reçete Sorgula’ya basın. Yeni bir reçeteye geçmek için Yeni Sorgu düğmesini kullanın."},
+        {x:340,y:228,w:666,h:182,t:"Reçete özeti",d:"Ad soyad, reçete tarihi, hastane, doktor ve tanı bilgileri burada görünür."},
+        {x:28,y:448,w:1004,h:38,t:"Durum mesajı",d:"İşlemin sonucu bu çizgide yazar; örneğin reçete ve hak bilgilerinin hazır olduğu."},
+        {x:28,y:503,w:620,h:38,t:"Reçete sekmeleri",d:"Reçete Bilgileri: cam değerleri ve ürün alanları. Geçmiş Ürünler: önceki ürünler. Hak Sorgulama: hak bilgisi. Reçete Kaydet: kaydetme adımı."},
+        {x:48,y:606,w:500,h:144,t:"Cam değerleri",d:"Uzak gözlük için sağ ve sol gözün SPH, CYL, AX, ADD ve prizma/baz değerleri."},
+        {x:564,y:606,w:446,h:144,t:"Ürün karekodları",d:"Çerçeve ve cam karekodlarını okutarak ürünleri reçeteyle eşleştirirsiniz. Şimdilik yalnızca uzak gözlük kaydedilebilir."}
+      ]},
+    { id:"onay", tab:"Kayıt onayı", img:"../assets/onay.svg",
+      alt:"Reçete Kaydı Onayı penceresi, örnek veri",
+      intro:"Reçeteyi kaydetmeden önce her şeyi son kez gösteren onay penceresi. Siz onaylamadan hiçbir kayıt gönderilmez.",
+      spots:[
+        {x:299,y:280,w:462,h:66,t:"Kimi kaydettiğinizi doğrulayın",d:"Hasta adı, T.C. kimlik no ve e-reçete numarası kayıttan önce bir kez daha gösterilir."},
+        {x:299,y:377,w:462,h:40,t:"Tarihleri kontrol edin",d:"Reçete, müracaat ve teslim tarihleri. Tarihler geçersizse kayıttan önce uyarı verilir."},
+        {x:299,y:455,w:462,h:62,t:"Kaydedilecek ürünler",d:"Hangi çerçeve ve camların kaydedileceği işaretli olarak listelenir."},
+        {x:468,y:575,w:294,h:40,t:"Karar sizin",d:"Vazgeç hiçbir şey göndermez. Reçeteyi Kaydet işlemi başlatır."}
+      ]},
+    { id:"arsiv", tab:"Reçeteler", img:"../assets/arsiv.svg",
+      alt:"Yerel Reçeteler listesi, örnek veri",
+      intro:"Daha önce sorguladığınız ve kaydettiğiniz reçetelerin listesi.",
+      spots:[
+        {x:28,y:152,w:332,h:36,t:"İki liste",d:"Yerel Reçeteler: bu bilgisayardaki arşiviniz. MEDULA Kayıtları: MEDULA’daki kayıtlar."},
+        {x:28,y:207,w:427,h:40,t:"Arama",d:"T.C. kimlik no, ad soyad veya e-reçete numarasını yazdıkça liste daralır."},
+        {x:470,y:207,w:412,h:40,t:"Tarih aralığı",d:"Takvimden başlangıç ve bitiş tarihini seçin. Tarihleri Temizle filtreyi kaldırır."},
+        {x:28,y:258,w:427,h:34,t:"Hızlı filtreler",d:"Tümü, Kayıtlı ve Yalnızca Sorgu. Her filtrenin yanında kaç reçete olduğu görünür."},
+        {x:28,y:309,w:1004,h:396,t:"Satırlar",d:"Her satır bir reçetedir. Yeşil ve onay işaretli satırlar kayıtlı reçetelerdir. Satırlar aylara göre gruplanır, sorgu tarihine göre sıralanır. Karekod Kaydı sütunundaki VAR, ürün karekodunun kaydedildiğini gösterir."},
+        {x:815,y:724,w:217,h:40,t:"Ayrıntıyı açın",d:"Bir satırı seçip Seçili Reçeteyi Görüntüle’ye basın; kayıt ayrıntısı açılır."}
+      ]},
+    { id:"ozet", tab:"Özet", img:"../assets/ozet.svg",
+      alt:"Özet sayfası, örnek veri",
+      intro:"Seçtiğiniz dönemde kaç reçete ve hak sorgusu yaptığınızı gösteren aylık özet.",
+      spots:[
+        {x:104,y:207,w:188,h:38,t:"Dönem",d:"Özetini görmek istediğiniz ayı seçin."},
+        {x:931,y:207,w:101,h:38,t:"Yenile",d:"Rakamları arşivden yeniden hesaplar."},
+        {x:28,y:262,w:1004,h:70,t:"Sayım kuralı",d:"Tekil: aynı reçete bir dönem içinde yalnızca bir kez sayılır. Takip başlangıç tarihi de burada yazar."},
+        {x:28,y:315,w:1004,h:232,t:"Göstergeler",d:"Tekil reçeteler, başarılı sorgular, tekrar sorguları, hak sorguları, bugünün ve önceki ayın rakamları ve toplam arşiv."},
+        {x:28,y:563,w:1004,h:226,t:"Günlük sorgular",d:"Ay boyunca arşive kaydedilen başarılı sorguların günlük dağılımı."}
+      ]}
+  ];
+
+  var $ = function(id){ return document.getElementById(id); };
+  var cur = -1, step = 0; // -1: ilk çağrıda ekranın mutlaka çizilmesi için
+
+  function el(tag, attrs, text){
+    var e = document.createElement(tag);
+    if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function pct(v, total){ return (v / total * 100).toFixed(3) + "%"; }
+
+  function renderScreens(){
+    var box = $("screens"); box.textContent = "";
+    DATA.forEach(function(s, i){
+      var b = el("button", {type:"button", "aria-pressed": String(i === cur)}, (i + 1) + ". " + s.tab);
+      b.addEventListener("click", function(){ go(i, 0); });
+      box.appendChild(b);
+    });
+  }
+  function renderStage(){
+    var s = DATA[cur], st = $("stage"); st.textContent = "";
+    var img = el("img", {src:s.img, alt:s.alt, width:W, height:H, draggable:"false"});
+    st.appendChild(img);
+    s.spots.forEach(function(p, i){
+      var b = el("button", {type:"button", "class":"spot", "aria-label":(i + 1) + ". " + p.t, "aria-current": String(i === step)});
+      b.style.left = pct(p.x, W); b.style.top = pct(p.y, H);
+      b.style.width = pct(p.w, W); b.style.height = pct(p.h, H);
+      b.appendChild(el("b", {"aria-hidden":"true"}, String(i + 1)));
+      b.addEventListener("click", function(){ go(cur, i); });
+      st.appendChild(b);
+    });
+  }
+  function renderPanel(){
+    var s = DATA[cur], p = s.spots[step];
+    $("p-step").textContent = s.tab + " · " + (step + 1) + " / " + s.spots.length;
+    $("p-title").textContent = p.t;
+    $("p-text").textContent = p.d;
+    $("prev").disabled = (cur === 0 && step === 0);
+    $("next").disabled = (cur === DATA.length - 1 && step === s.spots.length - 1);
+    var ul = $("list"); ul.textContent = "";
+    s.spots.forEach(function(q, i){
+      var li = el("li"), b = el("button", {type:"button", "aria-current": String(i === step)});
+      b.appendChild(el("span", {"class":"n"}, String(i + 1)));
+      b.appendChild(el("span", null, q.t));
+      b.addEventListener("click", function(){ go(cur, i); });
+      li.appendChild(b); ul.appendChild(li);
+    });
+  }
+  function go(c, s){
+    var changed = c !== cur;
+    cur = c; step = s;
+    if (changed){ renderScreens(); renderStage(); }
+    else {
+      var spots = $("stage").querySelectorAll(".spot");
+      for (var i = 0; i < spots.length; i++) spots[i].setAttribute("aria-current", String(i === step));
+    }
+    renderPanel();
+    try { history.replaceState(null, "", "#" + DATA[cur].id); } catch (e) {}
+  }
+  $("prev").addEventListener("click", function(){
+    if (step > 0) go(cur, step - 1);
+    else if (cur > 0) go(cur - 1, DATA[cur - 1].spots.length - 1);
+  });
+  $("next").addEventListener("click", function(){
+    if (step < DATA[cur].spots.length - 1) go(cur, step + 1);
+    else if (cur < DATA.length - 1) go(cur + 1, 0);
+  });
+
+  /* Yardım penceresi önizlemesi: aynı veriyi kullanır. */
+  var dlg = $("dlg"), dsel = 0;
+  function renderDlg(){
+    var nav = $("dlg-nav"); nav.textContent = "";
+    DATA.forEach(function(s, i){
+      var b = el("button", {type:"button", role:"tab", "aria-selected": String(i === dsel)}, s.tab);
+      b.addEventListener("click", function(){ dsel = i; renderDlg(); });
+      nav.appendChild(b);
+    });
+    var s = DATA[dsel], m = $("dlg-main"); m.textContent = "";
+    m.appendChild(el("h3", null, s.tab));
+    m.appendChild(el("p", {"class":"intro"}, s.intro));
+    var ol = el("ol");
+    s.spots.forEach(function(p, i){
+      var li = el("li");
+      li.appendChild(el("span", {"class":"n"}, String(i + 1)));
+      var box = el("div"); box.appendChild(el("b", null, p.t)); box.appendChild(el("span", null, p.d));
+      li.appendChild(box); ol.appendChild(li);
+    });
+    m.appendChild(ol);
+  }
+  $("help-open").addEventListener("click", function(){
+    dsel = cur; renderDlg();
+    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+  });
+  function closeDlg(){ if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
+  $("dlg-x").addEventListener("click", closeDlg);
+  $("dlg-close").addEventListener("click", closeDlg);
+  dlg.addEventListener("click", function(e){ if (e.target === dlg) closeDlg(); });
+
+  function fromHash(){
+    var i = DATA.map(function(s){ return s.id; }).indexOf((location.hash || "").replace("#", ""));
+    return i < 0 ? 0 : i;
+  }
+  window.addEventListener("hashchange", function(){
+    var i = fromHash();
+    if (i !== cur) go(i, 0);
+  });
+  go(fromHash(), 0);
+})();
+</script>
+</body>
+</html>
